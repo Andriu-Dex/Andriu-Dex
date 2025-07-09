@@ -2,7 +2,7 @@
 
 import React from "react";
 import { IPersonalInfo } from "@/types/portfolio";
-import "./HeroSection.css";
+import styles from "./HeroSection.module.css";
 
 interface IHeroSectionProps {
   personalInfo: IPersonalInfo;
@@ -21,44 +21,44 @@ export const HeroSection: React.FC<IHeroSectionProps> = ({ personalInfo }) => {
   };
 
   return (
-    <section className="hero-container-hs" id="home">
-      <div className="hero-content-hs">
-        <div className="hero-text-container-hs">
-          <div className="hero-greeting-hs">
-            <span className="hero-wave-hs">👋</span>
+    <section className={styles.heroContainer} id="home">
+      <div className={styles.heroContent}>
+        <div className={styles.heroTextContainer}>
+          <div className={styles.heroGreeting}>
+            <span className={styles.heroWave}>👋</span>
             <span>Hello, I'm</span>
           </div>
 
-          <h1 className="hero-name-hs">{personalInfo.name}</h1>
+          <h1 className={styles.heroName}>{personalInfo.name}</h1>
 
-          <h2 className="hero-title-hs">{personalInfo.title}</h2>
+          <h2 className={styles.heroTitle}>{personalInfo.title}</h2>
 
-          <p className="hero-description-hs">{personalInfo.description}</p>
+          <p className={styles.heroDescription}>{personalInfo.description}</p>
 
-          <div className="hero-buttons-hs">
-            <button onClick={handleContactMe} className="hero-btn-primary-hs">
+          <div className={styles.heroButtons}>
+            <button onClick={handleContactMe} className={styles.heroBtnPrimary}>
               Contact Me
             </button>
 
             <button
               onClick={handleDownloadCV}
-              className="hero-btn-secondary-hs"
+              className={styles.heroBtnSecondary}
             >
               Download CV
             </button>
           </div>
 
-          <div className="hero-social-links-hs">
+          <div className={styles.heroSocialLinks}>
             {personalInfo.contact.github && (
               <a
                 href={personalInfo.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hero-social-link-hs"
+                className={styles.heroSocialLink}
                 aria-label="GitHub Profile"
               >
                 <svg
-                  className="hero-social-icon-hs"
+                  className={styles.heroSocialIcon}
                   viewBox="0 0 24 24"
                   fill="currentColor"
                 >
@@ -72,11 +72,11 @@ export const HeroSection: React.FC<IHeroSectionProps> = ({ personalInfo }) => {
                 href={personalInfo.contact.linkedIn}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hero-social-link-hs"
+                className={styles.heroSocialLink}
                 aria-label="LinkedIn Profile"
               >
                 <svg
-                  className="hero-social-icon-hs"
+                  className={styles.heroSocialIcon}
                   viewBox="0 0 24 24"
                   fill="currentColor"
                 >
@@ -87,11 +87,11 @@ export const HeroSection: React.FC<IHeroSectionProps> = ({ personalInfo }) => {
 
             <a
               href={`mailto:${personalInfo.contact.email}`}
-              className="hero-social-link-hs"
+              className={styles.heroSocialLink}
               aria-label="Send Email"
             >
               <svg
-                className="hero-social-icon-hs"
+                className={styles.heroSocialIcon}
                 viewBox="0 0 24 24"
                 fill="currentColor"
               >
@@ -101,23 +101,23 @@ export const HeroSection: React.FC<IHeroSectionProps> = ({ personalInfo }) => {
           </div>
         </div>
 
-        <div className="hero-image-container-hs">
-          <div className="hero-image-wrapper-hs">
+        <div className={styles.heroImageContainer}>
+          <div className={styles.heroImageWrapper}>
             <img
               src={personalInfo.avatarUrl}
               alt={`${personalInfo.name} - Profile`}
-              className="hero-image-hs"
+              className={styles.heroImage}
             />
-            <div className="hero-image-glow-hs"></div>
+            <div className={styles.heroImageGlow}></div>
           </div>
         </div>
       </div>
 
-      <div className="hero-scroll-indicator-hs">
-        <div className="hero-scroll-mouse-hs">
-          <div className="hero-scroll-wheel-hs"></div>
+      <div className={styles.heroScrollIndicator}>
+        <div className={styles.heroScrollMouse}>
+          <div className={styles.heroScrollWheel}></div>
         </div>
-        <span className="hero-scroll-text-hs">Scroll Down</span>
+        <span className={styles.heroScrollText}>Scroll Down</span>
       </div>
     </section>
   );

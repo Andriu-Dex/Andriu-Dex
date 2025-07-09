@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { IContactInfo } from "@/types/portfolio";
-import "./ContactSection.css";
+import styles from "./ContactSection.module.css";
 
 interface IContactSectionProps {
   contactInfo: IContactInfo;
@@ -63,7 +63,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
     {
       icon: (
         <svg
-          className="contact-method-icon-cs"
+          className={styles.contactMethodIcon}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -85,7 +85,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
           {
             icon: (
               <svg
-                className="contact-method-icon-cs"
+                className={styles.contactMethodIcon}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -107,7 +107,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
     {
       icon: (
         <svg
-          className="contact-method-icon-cs"
+          className={styles.contactMethodIcon}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -133,42 +133,45 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
   ];
 
   return (
-    <section className="contact-container-cs" id="contact">
-      <div className="contact-content-cs">
-        <div className="contact-header-cs">
-          <h2 className="contact-title-cs">Get In Touch</h2>
-          <div className="contact-title-underline-cs"></div>
-          <p className="contact-subtitle-cs">
+    <section className={styles.contactContainer} id="contact">
+      <div className={styles.contactContent}>
+        <div className={styles.contactHeader}>
+          <h2 className={styles.contactTitle}>Get In Touch</h2>
+          <div className={styles.contactTitleUnderline}></div>
+          <p className={styles.contactSubtitle}>
             Have a project in mind or want to collaborate? I'd love to hear from
             you!
           </p>
         </div>
 
-        <div className="contact-grid-cs">
+        <div className={styles.contactGrid}>
           {/* Contact Information */}
-          <div className="contact-info-card-cs">
-            <h3 className="contact-info-title-cs">Let's Connect</h3>
-            <p className="contact-info-description-cs">
+          <div className={styles.contactInfo}>
+            <h3 className={styles.contactInfoTitle}>Let's Connect</h3>
+            <p className={styles.contactInfoDescription}>
               Feel free to reach out through any of these channels. I'll get
               back to you as soon as possible.
             </p>
 
-            <div className="contact-methods-cs">
+            <div className={styles.contactMethods}>
               {contactMethods.map((method, index) => (
-                <div key={index} className="contact-method-cs">
-                  <div className="contact-method-icon-wrapper-cs">
+                <div key={index} className={styles.contactMethod}>
+                  <div className={styles.contactMethodIconWrapper}>
                     {method.icon}
                   </div>
-                  <div className="contact-method-info-cs">
-                    <span className="contact-method-label-cs">
+                  <div className={styles.contactMethodInfo}>
+                    <span className={styles.contactMethodLabel}>
                       {method.label}
                     </span>
                     {method.href ? (
-                      <a href={method.href} className="contact-method-link-cs">
+                      <a
+                        href={method.href}
+                        className={styles.contactMethodLink}
+                      >
                         {method.value}
                       </a>
                     ) : (
-                      <span className="contact-method-value-cs">
+                      <span className={styles.contactMethodValue}>
                         {method.value}
                       </span>
                     )}
@@ -178,19 +181,19 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
             </div>
 
             {/* Social Links */}
-            <div className="contact-social-cs">
-              <h4 className="contact-social-title-cs">Follow Me</h4>
-              <div className="contact-social-links-cs">
+            <div className={styles.contactSocial}>
+              <h4 className={styles.contactSocialTitle}>Follow Me</h4>
+              <div className={styles.contactSocialLinks}>
                 {contactInfo.github && (
                   <a
                     href={contactInfo.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="contact-social-link-cs"
+                    className={styles.contactSocialLink}
                     title="GitHub"
                   >
                     <svg
-                      className="contact-social-icon-cs"
+                      className={styles.contactSocialIcon}
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
@@ -204,11 +207,11 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
                     href={contactInfo.linkedIn}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="contact-social-link-cs"
+                    className={styles.contactSocialLink}
                     title="LinkedIn"
                   >
                     <svg
-                      className="contact-social-icon-cs"
+                      className={styles.contactSocialIcon}
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
@@ -221,13 +224,13 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
           </div>
 
           {/* Contact Form */}
-          <div className="contact-form-card-cs">
-            <h3 className="contact-form-title-cs">Send Message</h3>
+          <div className={styles.contactFormCard}>
+            <h3 className={styles.contactFormTitle}>Send Message</h3>
 
-            <form onSubmit={handleSubmit} className="contact-form-cs">
-              <div className="contact-form-row-cs">
-                <div className="contact-form-group-cs">
-                  <label htmlFor="name" className="contact-form-label-cs">
+            <form onSubmit={handleSubmit} className={styles.contactForm}>
+              <div className={styles.contactFormRow}>
+                <div className={styles.contactFormGroup}>
+                  <label htmlFor="name" className={styles.contactFormLabel}>
                     Name *
                   </label>
                   <input
@@ -237,13 +240,13 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="contact-form-input-cs"
+                    className={styles.contactFormInput}
                     placeholder="Your full name"
                   />
                 </div>
 
-                <div className="contact-form-group-cs">
-                  <label htmlFor="email" className="contact-form-label-cs">
+                <div className={styles.contactFormGroup}>
+                  <label htmlFor="email" className={styles.contactFormLabel}>
                     Email *
                   </label>
                   <input
@@ -253,15 +256,15 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="contact-form-input-cs"
+                    className={styles.contactFormInput}
                     placeholder="your.email@example.com"
                     suppressHydrationWarning
                   />
                 </div>
               </div>
 
-              <div className="contact-form-group-cs">
-                <label htmlFor="subject" className="contact-form-label-cs">
+              <div className={styles.contactFormGroup}>
+                <label htmlFor="subject" className={styles.contactFormLabel}>
                   Subject *
                 </label>
                 <input
@@ -271,13 +274,13 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
                   value={formData.subject}
                   onChange={handleInputChange}
                   required
-                  className="contact-form-input-cs"
+                  className={styles.contactFormInput}
                   placeholder="What's this about?"
                 />
               </div>
 
-              <div className="contact-form-group-cs">
-                <label htmlFor="message" className="contact-form-label-cs">
+              <div className={styles.contactFormGroup}>
+                <label htmlFor="message" className={styles.contactFormLabel}>
                   Message *
                 </label>
                 <textarea
@@ -287,7 +290,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
                   onChange={handleInputChange}
                   required
                   rows={5}
-                  className="contact-form-textarea-cs"
+                  className={styles.contactFormTextarea}
                   placeholder="Tell me about your project or just say hello!"
                 />
               </div>
@@ -295,18 +298,18 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`contact-form-submit-cs ${
-                  isSubmitting ? "contact-form-submit-loading-cs" : ""
+                className={`${styles.contactFormSubmit} ${
+                  isSubmitting ? styles.contactFormSubmitLoading : ""
                 }`}
               >
                 {isSubmitting ? (
                   <>
                     <svg
-                      className="contact-form-spinner-cs"
+                      className={styles.contactFormSpinner}
                       viewBox="0 0 24 24"
                     >
                       <circle
-                        className="contact-form-spinner-circle-cs"
+                        className={styles.contactFormSpinnerCircle}
                         cx="12"
                         cy="12"
                         r="10"
@@ -323,13 +326,13 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
               </button>
 
               {submitStatus === "success" && (
-                <div className="contact-form-success-cs">
+                <div className={styles.contactFormSuccess}>
                   <p>Thank you! Your message has been sent successfully.</p>
                 </div>
               )}
 
               {submitStatus === "error" && (
-                <div className="contact-form-error-cs">
+                <div className={styles.contactFormError}>
                   <p>
                     Sorry, there was an error sending your message. Please try
                     again.

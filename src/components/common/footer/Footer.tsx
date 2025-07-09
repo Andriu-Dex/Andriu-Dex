@@ -2,7 +2,7 @@
 
 import React from "react";
 import { IContactInfo } from "@/types/portfolio";
-import "./Footer.css";
+import styles from "./Footer.module.css";
 
 interface IFooterProps {
   contactInfo: IContactInfo;
@@ -19,7 +19,7 @@ export const Footer: React.FC<IFooterProps> = ({ contactInfo }) => {
             url: contactInfo.github,
             icon: (
               <svg
-                className="footer-social-icon-ft"
+                className={styles.footerSocialIcon}
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >
@@ -36,7 +36,7 @@ export const Footer: React.FC<IFooterProps> = ({ contactInfo }) => {
             url: contactInfo.linkedIn,
             icon: (
               <svg
-                className="footer-social-icon-ft"
+                className={styles.footerSocialIcon}
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >
@@ -63,32 +63,32 @@ export const Footer: React.FC<IFooterProps> = ({ contactInfo }) => {
   };
 
   return (
-    <footer className="footer-container-ft">
-      <div className="footer-content-ft">
-        <div className="footer-main-ft">
-          <div className="footer-grid-ft">
+    <footer className={styles.footerContainer}>
+      <div className={styles.footerContent}>
+        <div className={styles.footerMain}>
+          <div className={styles.footerGrid}>
             {/* Brand Section */}
-            <div className="footer-brand-ft">
-              <h3 className="footer-logo-ft">
-                Andriu<span className="footer-logo-accent-ft">Dex</span>
+            <div className={styles.footerBrand}>
+              <h3 className={styles.footerLogo}>
+                Andriu<span className={styles.footerLogoAccent}>Dex</span>
               </h3>
-              <p className="footer-description-ft">
+              <p className={styles.footerDescription}>
                 Full-stack developer passionate about creating innovative web
                 solutions and bringing ideas to life through code.
               </p>
 
               {/* Social Links */}
               {socialLinks.length > 0 && (
-                <div className="footer-social-ft">
-                  <h4 className="footer-social-title-ft">Connect with me</h4>
-                  <div className="footer-social-links-ft">
+                <div className={styles.footerSocial}>
+                  <h4 className={styles.footerSocialTitle}>Connect with me</h4>
+                  <div className={styles.footerSocialLinks}>
                     {socialLinks.map((link) => (
                       <a
                         key={link.name}
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="footer-social-link-ft"
+                        className={styles.footerSocialLink}
                         title={link.name}
                       >
                         {link.icon}
@@ -100,14 +100,14 @@ export const Footer: React.FC<IFooterProps> = ({ contactInfo }) => {
             </div>
 
             {/* Quick Links */}
-            <div className="footer-links-ft">
-              <h4 className="footer-links-title-ft">Quick Links</h4>
-              <ul className="footer-links-list-ft">
+            <div className={styles.footerLinks}>
+              <h4 className={styles.footerLinksTitle}>Quick Links</h4>
+              <ul className={styles.footerLinksList}>
                 {quickLinks.map((link) => (
                   <li key={link.name}>
                     <button
                       onClick={() => handleScrollToSection(link.href)}
-                      className="footer-link-ft"
+                      className={styles.footerLink}
                     >
                       {link.name}
                     </button>
@@ -117,12 +117,12 @@ export const Footer: React.FC<IFooterProps> = ({ contactInfo }) => {
             </div>
 
             {/* Contact Info */}
-            <div className="footer-contact-ft">
-              <h4 className="footer-contact-title-ft">Get in Touch</h4>
-              <div className="footer-contact-info-ft">
-                <div className="footer-contact-item-ft">
+            <div className={styles.footerContact}>
+              <h4 className={styles.footerContactTitle}>Get in Touch</h4>
+              <div className={styles.footerContactInfo}>
+                <div className={styles.footerContactItem}>
                   <svg
-                    className="footer-contact-icon-ft"
+                    className={styles.footerContactIcon}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -136,16 +136,16 @@ export const Footer: React.FC<IFooterProps> = ({ contactInfo }) => {
                   </svg>
                   <a
                     href={`mailto:${contactInfo.email}`}
-                    className="footer-contact-link-ft"
+                    className={styles.footerContactLink}
                   >
                     {contactInfo.email}
                   </a>
                 </div>
 
                 {contactInfo.phone && (
-                  <div className="footer-contact-item-ft">
+                  <div className={styles.footerContactItem}>
                     <svg
-                      className="footer-contact-icon-ft"
+                      className={styles.footerContactIcon}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -159,16 +159,16 @@ export const Footer: React.FC<IFooterProps> = ({ contactInfo }) => {
                     </svg>
                     <a
                       href={`tel:${contactInfo.phone}`}
-                      className="footer-contact-link-ft"
+                      className={styles.footerContactLink}
                     >
                       {contactInfo.phone}
                     </a>
                   </div>
                 )}
 
-                <div className="footer-contact-item-ft">
+                <div className={styles.footerContactItem}>
                   <svg
-                    className="footer-contact-icon-ft"
+                    className={styles.footerContactIcon}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -186,7 +186,7 @@ export const Footer: React.FC<IFooterProps> = ({ contactInfo }) => {
                       d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                     />
                   </svg>
-                  <span className="footer-contact-text-ft">
+                  <span className={styles.footerContactText}>
                     {contactInfo.location}
                   </span>
                 </div>
@@ -196,15 +196,15 @@ export const Footer: React.FC<IFooterProps> = ({ contactInfo }) => {
         </div>
 
         {/* Bottom Section */}
-        <div className="footer-bottom-ft">
-          <div className="footer-bottom-content-ft">
-            <p className="footer-copyright-ft">
+        <div className={styles.footerBottom}>
+          <div className={styles.footerBottomContent}>
+            <p className={styles.footerCopyright}>
               © {currentYear} AndriuDex. All rights reserved.
             </p>
 
-            <div className="footer-bottom-links-ft">
-              <span className="footer-bottom-text-ft">
-                Built with ❤️ using Next.js & Tailwind CSS
+            <div className={styles.footerBottomLinks}>
+              <span className={styles.footerBottomText}>
+                Built with ❤️ using Next.js & CSS Modules
               </span>
             </div>
           </div>
@@ -212,11 +212,11 @@ export const Footer: React.FC<IFooterProps> = ({ contactInfo }) => {
           {/* Back to Top Button */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="footer-back-to-top-ft"
+            className={styles.footerBackToTop}
             title="Back to top"
           >
             <svg
-              className="footer-back-to-top-icon-ft"
+              className={styles.footerBackToTopIcon}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

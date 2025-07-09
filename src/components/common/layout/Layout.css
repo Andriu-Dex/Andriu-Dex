@@ -1,9 +1,0 @@
-/* Layout Component Styles - Suffix: ly */
-
-.layout-container-ly {
-  @apply min-h-screen flex flex-col;
-}
-
-.layout-main-ly {
-  @apply flex-1;
-}

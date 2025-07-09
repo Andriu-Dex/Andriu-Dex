@@ -1,8 +1,8 @@
 import React from "react";
-import { Header } from "../Header/Header";
-import { Footer } from "../Footer/Footer";
+import { Header } from "../header/header";
+import { Footer } from "../footer/Footer";
 import { IContactInfo } from "@/types/portfolio";
-import "./Layout.css";
+import styles from "./Layout.module.css";
 
 interface ILayoutProps {
   children: React.ReactNode;
@@ -11,9 +11,9 @@ interface ILayoutProps {
 
 export const Layout: React.FC<ILayoutProps> = ({ children, contactInfo }) => {
   return (
-    <div className="layout-container-ly">
+    <div className={styles.layoutContainer}>
       <Header />
-      <main className="layout-main-ly">{children}</main>
+      <main className={styles.layoutMain}>{children}</main>
       <Footer contactInfo={contactInfo} />
     </div>
   );

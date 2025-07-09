@@ -1,0 +1,11 @@
+/* Layout Component Styles - CSS Modules */
+
+.layoutContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layoutMain {
+  flex: 1;
+}

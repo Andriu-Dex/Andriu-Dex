@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import "./header.css";
+import styles from "./Header.module.css";
 
 interface IHeaderProps {
   className?: string;
@@ -17,19 +17,19 @@ export const Header: React.FC<IHeaderProps> = ({ className = "" }) => {
   ];
 
   return (
-    <header className={`header-container-hc ${className}`}>
-      <nav className="header-nav-hc">
-        <div className="header-brand-hc">
-          <a href="#home" className="header-logo-hc">
-            Andriu<span className="header-accent-hc">Dev</span>
+    <header className={`${styles.headerContainer} ${className}`}>
+      <nav className={styles.headerNav}>
+        <div className={styles.headerBrand}>
+          <a href="#home" className={styles.headerLogo}>
+            Andriu<span className={styles.headerAccent}>Dev</span>
           </a>
         </div>
 
-        <div className="header-menu-hc">
-          <ul className="header-nav-list-hc">
+        <div className={styles.headerMenu}>
+          <ul className={styles.headerNavList}>
             {navigationItems.map((item) => (
-              <li key={item.href} className="header-nav-item-hc">
-                <a href={item.href} className="header-nav-link-hc">
+              <li key={item.href} className={styles.headerNavItem}>
+                <a href={item.href} className={styles.headerNavLink}>
                   {item.label}
                 </a>
               </li>
@@ -38,10 +38,10 @@ export const Header: React.FC<IHeaderProps> = ({ className = "" }) => {
         </div>
 
         <button
-          className="header-mobile-toggle-hc"
+          className={styles.headerMobileToggle}
           aria-label="Toggle mobile menu"
         >
-          <span className="header-hamburger-hc"></span>
+          <span className={styles.headerHamburger}></span>
         </button>
       </nav>
     </header>

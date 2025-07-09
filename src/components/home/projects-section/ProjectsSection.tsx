@@ -2,7 +2,7 @@
 
 import React from "react";
 import { IProject } from "@/types/portfolio";
-import "./ProjectsSection.css";
+import styles from "./ProjectsSection.module.css";
 
 interface IProjectsSectionProps {
   projects: IProject[];
@@ -25,26 +25,26 @@ export const ProjectsSection: React.FC<IProjectsSectionProps> = ({
     featured = false,
   }) => (
     <div
-      className={`project-card-ps ${
-        featured ? "project-card-featured-ps" : ""
+      className={`${styles.projectCard} ${
+        featured ? styles.projectCardFeatured : ""
       }`}
     >
-      <div className="project-image-container-ps">
+      <div className={styles.projectImageContainer}>
         <img
           src={project.imageUrl}
           alt={project.title}
-          className="project-image-ps"
+          className={styles.projectImage}
         />
-        <div className="project-overlay-ps">
-          <div className="project-links-ps">
+        <div className={styles.projectImageOverlay}>
+          <div className={styles.projectLinks}>
             {project.liveUrl && (
               <button
                 onClick={() => handleProjectClick(project.liveUrl)}
-                className="project-link-btn-ps project-live-btn-ps"
+                className={styles.projectOverlayButton}
                 title="View Live Demo"
               >
                 <svg
-                  className="project-link-icon-ps"
+                  className={styles.projectLinkIcon}
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -77,13 +77,13 @@ export const ProjectsSection: React.FC<IProjectsSectionProps> = ({
         </div>
       </div>
 
-      <div className="project-content-ps">
-        <h3 className="project-title-ps">{project.title}</h3>
-        <p className="project-description-ps">{project.description}</p>
+      <div className={styles.projectContent}>
+        <h3 className={styles.projectName}>{project.title}</h3>
+        <p className={styles.projectDescription}>{project.description}</p>
 
-        <div className="project-technologies-ps">
+        <div className={styles.projectTechStack}>
           {project.technologies.map((tech, index) => (
-            <span key={index} className="project-tech-tag-ps">
+            <span key={index} className={styles.projectTech}>
               {tech}
             </span>
           ))}
@@ -93,12 +93,12 @@ export const ProjectsSection: React.FC<IProjectsSectionProps> = ({
   );
 
   return (
-    <section className="projects-container-ps" id="projects">
-      <div className="projects-content-ps">
-        <div className="projects-header-ps">
-          <h2 className="projects-title-ps">My Projects</h2>
-          <div className="projects-title-underline-ps"></div>
-          <p className="projects-subtitle-ps">
+    <section className={styles.projectsContainer} id="projects">
+      <div className={styles.projectsContent}>
+        <div className={styles.projectsHeader}>
+          <h2 className={styles.projectsTitle}>My Projects</h2>
+          <div className={styles.projectsTitleUnderline}></div>
+          <p className={styles.projectsSubtitle}>
             Here are some of my recent projects that showcase my skills and
             experience
           </p>
@@ -106,9 +106,9 @@ export const ProjectsSection: React.FC<IProjectsSectionProps> = ({
 
         {/* Featured Projects */}
         {featuredProjects.length > 0 && (
-          <div className="projects-section-ps">
-            <h3 className="projects-section-title-ps">Featured Projects</h3>
-            <div className="projects-grid-featured-ps">
+          <div className={styles.projectsSection}>
+            <h3 className={styles.projectsSectionTitle}>Featured Projects</h3>
+            <div className={styles.projectsGrid}>
               {featuredProjects.map((project) => (
                 <ProjectCard
                   key={project.id}
@@ -122,9 +122,9 @@ export const ProjectsSection: React.FC<IProjectsSectionProps> = ({
 
         {/* Other Projects */}
         {otherProjects.length > 0 && (
-          <div className="projects-section-ps">
-            <h3 className="projects-section-title-ps">Other Projects</h3>
-            <div className="projects-grid-ps">
+          <div className={styles.projectsSection}>
+            <h3 className={styles.projectsSectionTitle}>Other Projects</h3>
+            <div className={styles.projectsGrid}>
               {otherProjects.map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}
@@ -133,8 +133,8 @@ export const ProjectsSection: React.FC<IProjectsSectionProps> = ({
         )}
 
         {projects.length === 0 && (
-          <div className="projects-empty-ps">
-            <p className="projects-empty-text-ps">
+          <div className={styles.projectsEmpty}>
+            <p className={styles.projectsEmptyText}>
               Projects will be showcased here soon!
             </p>
           </div>

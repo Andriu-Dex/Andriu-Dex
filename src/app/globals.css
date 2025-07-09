@@ -1,5 +1,4 @@
-@import "tailwindcss/preflight";
-@import "tailwindcss/utilities";
+/* Global styles for CSS Modules project */
 
 :root {
   --background: #ffffff;

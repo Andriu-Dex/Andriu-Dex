@@ -1,6 +1,6 @@
 import React from "react";
 import { IPersonalInfo, ISkill } from "@/types/portfolio";
-import "./AboutSection.css";
+import styles from "./AboutSection.module.css";
 
 interface IAboutSectionProps {
   personalInfo: IPersonalInfo;
@@ -19,18 +19,18 @@ export const AboutSection: React.FC<IAboutSectionProps> = ({
     return acc;
   }, {} as Record<string, ISkill[]>);
 
-  const getSkillLevelWidth = (level: string): string => {
+  const getSkillLevelClass = (level: string): string => {
     switch (level) {
       case "expert":
-        return "w-full";
+        return styles.skillExpert;
       case "advanced":
-        return "w-4/5";
+        return styles.skillAdvanced;
       case "intermediate":
-        return "w-3/5";
+        return styles.skillIntermediate;
       case "beginner":
-        return "w-2/5";
+        return styles.skillBeginner;
       default:
-        return "w-1/2";
+        return styles.skillIntermediate;
     }
   };
 
@@ -50,61 +50,61 @@ export const AboutSection: React.FC<IAboutSectionProps> = ({
   };
 
   return (
-    <section className="about-container-as" id="about">
-      <div className="about-content-as">
-        <div className="about-header-as">
-          <h2 className="about-title-as">About Me</h2>
-          <div className="about-title-underline-as"></div>
+    <section className={styles.aboutContainer} id="about">
+      <div className={styles.aboutContent}>
+        <div className={styles.aboutHeader}>
+          <h2 className={styles.aboutTitle}>About Me</h2>
+          <div className={styles.aboutTitleUnderline}></div>
         </div>
 
-        <div className="about-grid-as">
+        <div className={styles.aboutGrid}>
           {/* Personal Info */}
-          <div className="about-info-card-as">
-            <div className="about-info-header-as">
-              <h3 className="about-info-title-as">Get to know me!</h3>
+          <div className={styles.aboutInfoCard}>
+            <div className={styles.aboutInfoHeader}>
+              <h3 className={styles.aboutInfoTitle}>Get to know me!</h3>
             </div>
 
-            <div className="about-description-as">
-              <p className="about-text-as">{personalInfo.description}</p>
+            <div className={styles.aboutDescription}>
+              <p className={styles.aboutText}>{personalInfo.description}</p>
 
-              <p className="about-text-as">
+              <p className={styles.aboutText}>
                 I'm passionate about creating efficient, scalable, and
                 user-friendly applications. I enjoy working with modern
                 technologies and constantly learning new skills to stay
                 up-to-date with industry trends.
               </p>
 
-              <p className="about-text-as">
+              <p className={styles.aboutText}>
                 When I'm not coding, you can find me exploring new technologies,
                 contributing to open-source projects, or sharing knowledge with
                 the developer community.
               </p>
             </div>
 
-            <div className="about-contact-info-as">
-              <div className="about-contact-item-as">
-                <span className="about-contact-label-as">Location:</span>
-                <span className="about-contact-value-as">
+            <div className={styles.aboutContactInfo}>
+              <div className={styles.aboutContactItem}>
+                <span className={styles.aboutContactLabel}>Location:</span>
+                <span className={styles.aboutContactValue}>
                   {personalInfo.contact.location}
                 </span>
               </div>
 
-              <div className="about-contact-item-as">
-                <span className="about-contact-label-as">Email:</span>
+              <div className={styles.aboutContactItem}>
+                <span className={styles.aboutContactLabel}>Email:</span>
                 <a
                   href={`mailto:${personalInfo.contact.email}`}
-                  className="about-contact-link-as"
+                  className={styles.aboutContactLink}
                 >
                   {personalInfo.contact.email}
                 </a>
               </div>
 
               {personalInfo.contact.phone && (
-                <div className="about-contact-item-as">
-                  <span className="about-contact-label-as">Phone:</span>
+                <div className={styles.aboutContactItem}>
+                  <span className={styles.aboutContactLabel}>Phone:</span>
                   <a
                     href={`tel:${personalInfo.contact.phone}`}
-                    className="about-contact-link-as"
+                    className={styles.aboutContactLink}
                   >
                     {personalInfo.contact.phone}
                   </a>
@@ -114,37 +114,37 @@ export const AboutSection: React.FC<IAboutSectionProps> = ({
           </div>
 
           {/* Skills */}
-          <div className="about-skills-card-as">
-            <div className="about-skills-header-as">
-              <h3 className="about-skills-title-as">My Skills</h3>
+          <div className={styles.aboutSkillsCard}>
+            <div className={styles.aboutSkillsHeader}>
+              <h3 className={styles.aboutSkillsTitle}>My Skills</h3>
             </div>
 
-            <div className="about-skills-content-as">
+            <div className={styles.aboutSkillsContent}>
               {Object.entries(skillsByCategory).map(
                 ([category, categorySkills]) => (
-                  <div key={category} className="about-skill-category-as">
-                    <h4 className="about-category-title-as">
+                  <div key={category} className={styles.aboutSkillCategory}>
+                    <h4 className={styles.aboutCategoryTitle}>
                       {getCategoryTitle(category)}
                     </h4>
 
-                    <div className="about-skills-list-as">
+                    <div className={styles.aboutSkillsList}>
                       {categorySkills.map((skill) => (
-                        <div key={skill.id} className="about-skill-item-as">
-                          <div className="about-skill-header-as">
-                            <span className="about-skill-name-as">
+                        <div key={skill.id} className={styles.aboutSkillItem}>
+                          <div className={styles.aboutSkillHeader}>
+                            <span className={styles.aboutSkillName}>
                               {skill.name}
                             </span>
-                            <span className="about-skill-level-as">
+                            <span className={styles.aboutSkillLevel}>
                               {skill.level}
                             </span>
                           </div>
 
-                          <div className="about-skill-progress-as">
-                            <div className="about-skill-progress-bg-as">
+                          <div className={styles.aboutSkillProgress}>
+                            <div className={styles.aboutSkillProgressBg}>
                               <div
-                                className={`about-skill-progress-fill-as ${getSkillLevelWidth(
-                                  skill.level
-                                )}`}
+                                className={`${
+                                  styles.aboutSkillProgressFill
+                                } ${getSkillLevelClass(skill.level)}`}
                               ></div>
                             </div>
                           </div>
