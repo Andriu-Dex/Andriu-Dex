@@ -1,0 +1,117 @@
+/* Hero Section Component Styles - Suffix: hs */
+
+.hero-container-hs {
+  @apply min-h-screen flex flex-col justify-center items-center relative px-4 sm:px-6 lg:px-8 pt-16 pb-20;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.hero-content-hs {
+  @apply max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center;
+}
+
+.hero-text-container-hs {
+  @apply text-center lg:text-left order-2 lg:order-1;
+}
+
+.hero-greeting-hs {
+  @apply flex items-center justify-center lg:justify-start gap-2 text-white/90 text-lg mb-4;
+}
+
+.hero-wave-hs {
+  @apply text-2xl animate-pulse;
+}
+
+.hero-name-hs {
+  @apply text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-title-hs {
+  @apply text-xl sm:text-2xl lg:text-3xl font-semibold text-blue-200 mb-6;
+}
+
+.hero-description-hs {
+  @apply text-lg text-white/80 max-w-2xl mb-8 leading-relaxed;
+}
+
+.hero-buttons-hs {
+  @apply flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8;
+}
+
+.hero-btn-primary-hs {
+  @apply bg-white text-blue-600 font-semibold px-8 py-3 rounded-full transition-all duration-300 hover:bg-blue-50 hover:shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600;
+}
+
+.hero-btn-secondary-hs {
+  @apply border-2 border-white text-white font-semibold px-8 py-3 rounded-full transition-all duration-300 hover:bg-white hover:text-blue-600 hover:shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600;
+}
+
+.hero-social-links-hs {
+  @apply flex gap-4 justify-center lg:justify-start;
+}
+
+.hero-social-link-hs {
+  @apply w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:bg-white hover:text-blue-600 hover:scale-110 backdrop-blur-sm;
+}
+
+.hero-social-icon-hs {
+  @apply w-5 h-5;
+}
+
+.hero-image-container-hs {
+  @apply flex justify-center order-1 lg:order-2;
+}
+
+.hero-image-wrapper-hs {
+  @apply relative w-80 h-80 lg:w-96 lg:h-96;
+}
+
+.hero-image-hs {
+  @apply w-full h-full object-cover rounded-full border-4 border-white/20 shadow-2xl relative z-10;
+}
+
+.hero-image-glow-hs {
+  @apply absolute inset-0 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 opacity-20 blur-xl animate-pulse;
+}
+
+.hero-scroll-indicator-hs {
+  @apply absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 text-white/70 animate-bounce;
+}
+
+.hero-scroll-mouse-hs {
+  @apply w-6 h-10 border-2 border-white/70 rounded-full relative;
+}
+
+.hero-scroll-wheel-hs {
+  @apply w-1 h-3 bg-white/70 rounded-full absolute top-2 left-1/2 transform -translate-x-1/2 animate-pulse;
+}
+
+.hero-scroll-text-hs {
+  @apply text-sm font-medium;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .hero-container-hs {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .hero-name-hs {
+    @apply text-3xl;
+  }
+  
+  .hero-title-hs {
+    @apply text-xl;
+  }
+  
+  .hero-description-hs {
+    @apply text-base;
+  }
+  
+  .hero-image-wrapper-hs {
+    @apply w-64 h-64;
+  }
+}

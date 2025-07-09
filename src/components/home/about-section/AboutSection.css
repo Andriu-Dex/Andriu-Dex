@@ -1,0 +1,206 @@
+/* About Section Component Styles - Suffix: as */
+
+.about-container-as {
+  @apply py-20 px-4 sm:px-6 lg:px-8 bg-gray-50;
+}
+
+.about-content-as {
+  @apply max-w-7xl mx-auto;
+}
+
+.about-header-as {
+  @apply text-center mb-16;
+}
+
+.about-title-as {
+  @apply text-4xl md:text-5xl font-bold text-gray-900 mb-4;
+}
+
+.about-title-underline-as {
+  @apply w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full;
+}
+
+.about-grid-as {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16;
+}
+
+.about-info-card-as {
+  @apply bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300;
+}
+
+.about-info-header-as {
+  @apply mb-6;
+}
+
+.about-info-title-as {
+  @apply text-2xl font-bold text-gray-900 mb-2;
+}
+
+.about-description-as {
+  @apply space-y-4 mb-8;
+}
+
+.about-text-as {
+  @apply text-gray-600 leading-relaxed;
+}
+
+.about-contact-info-as {
+  @apply space-y-3;
+}
+
+.about-contact-item-as {
+  @apply flex flex-col sm:flex-row sm:items-center gap-2;
+}
+
+.about-contact-label-as {
+  @apply font-semibold text-gray-900 min-w-20;
+}
+
+.about-contact-value-as {
+  @apply text-gray-600;
+}
+
+.about-contact-link-as {
+  @apply text-blue-600 hover:text-blue-800 transition-colors duration-200 hover:underline;
+}
+
+.about-skills-card-as {
+  @apply bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300;
+}
+
+.about-skills-header-as {
+  @apply mb-6;
+}
+
+.about-skills-title-as {
+  @apply text-2xl font-bold text-gray-900 mb-2;
+}
+
+.about-skills-content-as {
+  @apply space-y-8;
+}
+
+.about-skill-category-as {
+  @apply space-y-4;
+}
+
+.about-category-title-as {
+  @apply text-lg font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-200;
+}
+
+.about-skills-list-as {
+  @apply space-y-4;
+}
+
+.about-skill-item-as {
+  @apply space-y-2;
+}
+
+.about-skill-header-as {
+  @apply flex justify-between items-center;
+}
+
+.about-skill-name-as {
+  @apply font-medium text-gray-700;
+}
+
+.about-skill-level-as {
+  @apply text-sm text-gray-500 capitalize;
+}
+
+.about-skill-progress-as {
+  @apply w-full;
+}
+
+.about-skill-progress-bg-as {
+  @apply w-full h-2 bg-gray-200 rounded-full overflow-hidden;
+}
+
+.about-skill-progress-fill-as {
+  @apply h-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-full transition-all duration-1000 ease-out;
+}
+
+/* Animation on scroll */
+.about-skill-progress-fill-as {
+  animation: fillProgress 1.5s ease-out forwards;
+}
+
+@keyframes fillProgress {
+  from {
+    width: 0;
+  }
+  to {
+    width: inherit;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .about-container-as {
+    @apply bg-gray-900;
+  }
+
+  .about-title-as {
+    @apply text-white;
+  }
+
+  .about-info-card-as,
+  .about-skills-card-as {
+    @apply bg-gray-800 shadow-2xl;
+  }
+
+  .about-info-title-as,
+  .about-skills-title-as {
+    @apply text-white;
+  }
+
+  .about-text-as,
+  .about-contact-value-as {
+    @apply text-gray-300;
+  }
+
+  .about-contact-label-as {
+    @apply text-gray-200;
+  }
+
+  .about-contact-link-as {
+    @apply text-blue-400 hover:text-blue-300;
+  }
+
+  .about-category-title-as {
+    @apply text-gray-200 border-gray-600;
+  }
+
+  .about-skill-name-as {
+    @apply text-gray-300;
+  }
+
+  .about-skill-level-as {
+    @apply text-gray-400;
+  }
+
+  .about-skill-progress-bg-as {
+    @apply bg-gray-600;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .about-container-as {
+    @apply py-16;
+  }
+
+  .about-title-as {
+    @apply text-3xl;
+  }
+
+  .about-info-card-as,
+  .about-skills-card-as {
+    @apply p-6;
+  }
+
+  .about-info-title-as,
+  .about-skills-title-as {
+    @apply text-xl;
+  }
+}
