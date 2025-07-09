@@ -1,4 +1,4 @@
-<h2 align="left">Hi 🔥✅! Hola Mi nombre es Andriu y soy Ingeniero En Software ! 🔥✅</h2>
+<h2 align="left">🔥✅! Hola Mi nombre es Andriu y soy Ingeniero En Software ! 🔥✅</h2>
 
 ###
 
