@@ -102,12 +102,21 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
       <h1>Editor del portafolio</h1>
       <p>Edita tu sitio y genera el currículum con los mismos datos.</p>
     </div>
-    <div className={styles.layout}>
+    <div className={styles.toolbar}>
       <nav className={styles.tabs} aria-label="Secciones del editor">
         {sections.map(item=><button type="button" key={item} aria-current={item===section?'page':undefined}
-          onClick={()=>{setSection(item);setMessage(undefined);}}>{item}<span aria-hidden="true">↗</span></button>)}
+          onClick={()=>{setSection(item);setMessage(undefined);}}>{item}</button>)}
       </nav>
-      <form className={styles.form} onSubmit={save} noValidate onChange={clearPreview}>
+      <div className={styles.save}>
+        <span className={styles.saveState} data-dirty={dirty} role="status">{dirty?'Cambios pendientes':'Al día'}</span>
+        <button className={styles.primary} type="submit" form="portfolio-editor" disabled={!dirty || Boolean(operation)}>
+          {operation==='save'?'Guardando…':local?'Guardar cambios':'Publicar cambios'}
+        </button>
+      </div>
+    </div>
+    {message && <p className={styles.feedback} role={message.error?'alert':'status'}>{message.text}</p>}
+    <div className={styles.layout}>
+      <form id="portfolio-editor" className={styles.form} onSubmit={save} noValidate onChange={clearPreview}>
         <div className={styles.heading}><h2>{section}</h2></div>
         <fieldset className={styles.fields} disabled={Boolean(operation)}>
           <section hidden={section!=='Perfil'} className={styles.section}>
@@ -118,10 +127,16 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
                 {!photo && !profile.photo && <span aria-hidden="true">AD</span>}
               </div>
               <div>
-                <label><span>Foto de perfil</span><input type="file" accept="image/jpeg,image/png,image/webp"
-                  onChange={event=>{const file=event.target.files?.[0];setPhoto(file ? {file,url:URL.createObjectURL(file)} : undefined);event.target.value='';}}/></label>
-                <p>JPEG, PNG o WebP de hasta 2 MB.</p>
-                {(photo || profile.photo) && <button type="button" onClick={()=>{setPhoto(undefined);updateProfile({photo:''});}}>Quitar foto</button>}
+                <h3>Foto de perfil</h3>
+                <p>{photo?.file.name || 'JPEG, PNG o WebP de hasta 2 MB.'}</p>
+                <div className={styles.photoActions}>
+                  <label className={styles.fileButton}>
+                    <span>{photo || profile.photo ? 'Cambiar foto' : 'Subir foto'}</span>
+                    <input type="file" accept="image/jpeg,image/png,image/webp"
+                      onChange={event=>{const file=event.target.files?.[0];if (file) setPhoto({file,url:URL.createObjectURL(file)});event.target.value='';}}/>
+                  </label>
+                  {(photo || profile.photo) && <button type="button" onClick={()=>{setPhoto(undefined);updateProfile({photo:''});}}>Quitar foto</button>}
+                </div>
               </div>
             </div>
             <Field label="Nombre público" value={profile.name} change={name=>updateProfile({name})}/>
@@ -183,23 +198,21 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
             {pdfUrl && <iframe className={styles.preview} title="Vista previa del currículum" src={pdfUrl}/>}
           </section>
         </fieldset>
-        <div className={styles.save}>
-          <p role="status">{dirty?"Cambios pendientes":"Al día"}</p>
-          {message && <p role={message.error?'alert':'status'}>{message.text}</p>}
-          <button className={styles.primary} type="submit" disabled={!dirty || Boolean(operation)}>
-            {operation==='save'?'Guardando…':local?'Guardar cambios':'Publicar cambios'}
-          </button>
-        </div>
       </form>
       <aside className={styles.sitePreview} aria-label="Vista previa del portafolio">
-        <h2>Vista previa del borrador</h2>
+        <h2>Vista previa</h2>
         <div className={styles.siteControls}>
           <label>Idioma <select value={siteLanguage} onChange={event=>setSiteLanguage(event.target.value==='en'?'en':'es')}>
             <option value="es">Español</option><option value="en">Inglés</option>
           </select></label>
-          <label><input type="checkbox" checked={compact} onChange={event=>setCompact(event.target.checked)}/> Vista móvil</label>
+          <div className={styles.devices} role="group" aria-label="Tamaño de la vista previa">
+            <button type="button" aria-pressed={!compact} onClick={()=>setCompact(false)}>Amplia</button>
+            <button type="button" aria-pressed={compact} onClick={()=>setCompact(true)}>Móvil</button>
+          </div>
         </div>
+        <div className={styles.stage}>
         <div className={styles.siteSample} data-compact={compact} lang={siteLanguage}>
+          <div className={styles.sampleChrome} aria-hidden="true"><i/><i/><i/><span>andriu-dex.vercel.app</span></div>
           <div className={styles.sampleHero}>
             <strong>{profile.name}</strong>
             <p>{profile.role[siteLanguage]}</p>
@@ -215,6 +228,7 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
               <p>{project.description[siteLanguage]}</p>
             </article>)}
           </div>
+        </div>
         </div>
       </aside>
     </div>
