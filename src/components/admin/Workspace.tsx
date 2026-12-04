@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect,useState,type FormEvent} from 'react';
+import {useEffect,useRef,useState,type FormEvent} from 'react';
 import type {ContentLocale, Portfolio} from '@/data/portfolio-schema';
 import {Field,Items,ListField,Translation} from './Fields';
 import styles from './Admin.module.css';
@@ -15,6 +15,7 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
   const [section,setSection] = useState<(typeof sections)[number]>('Perfil');
   const [photo,setPhoto] = useState<{file:File; url:string}>();
   const [pdfUrl,setPdfUrl] = useState('');
+  const previewDialog = useRef<HTMLDialogElement>(null);
   const [compact,setCompact] = useState(false);
   const [siteLanguage,setSiteLanguage] = useState<ContentLocale>('es');
   const [language,setLanguage] = useState<ContentLocale>('es');
@@ -95,6 +96,38 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
       setOperation(undefined);
     }
   }
+
+  const previewControls = (<div className={styles.siteControls}>
+          <label>Idioma <select value={siteLanguage} onChange={event=>setSiteLanguage(event.target.value==='en'?'en':'es')}>
+            <option value="es">Español</option><option value="en">Inglés</option>
+          </select></label>
+          <div className={styles.devices} role="group" aria-label="Tamaño de la vista previa">
+            <button type="button" aria-pressed={!compact} onClick={()=>setCompact(false)}>Amplia</button>
+            <button type="button" aria-pressed={compact} onClick={()=>setCompact(true)}>Móvil</button>
+          </div>
+        </div>);
+
+  const previewStage = (<div className={styles.stage}>
+        <div className={styles.siteSample} data-compact={compact} lang={siteLanguage}
+          tabIndex={0} aria-label="Contenido del borrador">
+          <div className={styles.sampleChrome} aria-hidden="true"><i/><i/><i/><span>andriu-dex.vercel.app</span></div>
+          <div className={styles.sampleHero}>
+            <strong>{profile.name}</strong>
+            <p>{profile.role[siteLanguage]}</p>
+            <p>{profile.intro[siteLanguage]}</p>
+          </div>
+          <div className={styles.sampleBody}>
+            {(photo?.url || profile.photo) && <div className={styles.avatar} role="img" aria-label="Foto de perfil"
+              style={{backgroundImage:`url("${photo?.url || profile.photo}")`}}/>}
+            <p>{profile.bio[siteLanguage]}</p>
+            {projects.map((project,index)=><article key={index}>
+              <strong>{project.title || 'Nuevo proyecto'}</strong>
+              {index===0 && <small>{siteLanguage==='es'?'Destacado':'Featured'}</small>}
+              <p>{project.description[siteLanguage]}</p>
+            </article>)}
+          </div>
+        </div>
+        </div>);
 
   return <div className={styles.workspace}>
     <div className={styles.intro}>
@@ -200,37 +233,26 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
         </fieldset>
       </form>
       <aside className={styles.sitePreview} aria-label="Vista previa del portafolio">
-        <h2>Vista previa</h2>
-        <div className={styles.siteControls}>
-          <label>Idioma <select value={siteLanguage} onChange={event=>setSiteLanguage(event.target.value==='en'?'en':'es')}>
-            <option value="es">Español</option><option value="en">Inglés</option>
-          </select></label>
-          <div className={styles.devices} role="group" aria-label="Tamaño de la vista previa">
-            <button type="button" aria-pressed={!compact} onClick={()=>setCompact(false)}>Amplia</button>
-            <button type="button" aria-pressed={compact} onClick={()=>setCompact(true)}>Móvil</button>
-          </div>
+        <div className={styles.previewHeading}>
+          <h2>Vista previa</h2>
+          <button className={styles.previewAction} type="button" aria-haspopup="dialog"
+            onClick={()=>previewDialog.current?.showModal()}>
+            Ampliar <span aria-hidden="true">⤢</span>
+          </button>
         </div>
-        <div className={styles.stage}>
-        <div className={styles.siteSample} data-compact={compact} lang={siteLanguage}>
-          <div className={styles.sampleChrome} aria-hidden="true"><i/><i/><i/><span>andriu-dex.vercel.app</span></div>
-          <div className={styles.sampleHero}>
-            <strong>{profile.name}</strong>
-            <p>{profile.role[siteLanguage]}</p>
-            <p>{profile.intro[siteLanguage]}</p>
-          </div>
-          <div className={styles.sampleBody}>
-            {(photo?.url || profile.photo) && <div className={styles.avatar} role="img" aria-label="Foto de perfil"
-              style={{backgroundImage:`url("${photo?.url || profile.photo}")`}}/>}
-            <p>{profile.bio[siteLanguage]}</p>
-            {projects.map((project,index)=><article key={index}>
-              <strong>{project.title || 'Nuevo proyecto'}</strong>
-              {index===0 && <small>{siteLanguage==='es'?'Destacado':'Featured'}</small>}
-              <p>{project.description[siteLanguage]}</p>
-            </article>)}
-          </div>
-        </div>
-        </div>
+        {previewControls}
+        {previewStage}
       </aside>
+      <dialog ref={previewDialog} className={styles.previewDialog} aria-labelledby="expanded-preview-title">
+        <div className={styles.dialogHeader}>
+          <h2 id="expanded-preview-title">Vista previa del borrador</h2>
+          <button className={styles.previewAction} type="button" onClick={()=>previewDialog.current?.close()}>
+            Cerrar <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        {previewControls}
+        {previewStage}
+      </dialog>
     </div>
   </div>;
 }
