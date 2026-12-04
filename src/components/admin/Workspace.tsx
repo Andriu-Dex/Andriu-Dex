@@ -85,10 +85,15 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
     setMessage(undefined);
     setOperation('preview');
     try {
-      const response = await fetch('/api/admin/preview',{
-        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locale:language,portfolio:prepare()}),
-      });
-      if (!response.ok) throw new Error('Completa los campos requeridos para generar la vista previa.');
+      const form = new FormData();
+      form.set('locale',language);
+      form.set('portfolio',JSON.stringify(prepare()));
+      if (photo) form.set('photo',photo.file);
+      const response = await fetch('/api/admin/preview',{method:'POST',body:form});
+      if (!response.ok) {
+        const error = await response.json().catch(() => null);
+        throw new Error(error?.message ?? 'No se pudo generar la vista previa.');
+      }
       setPdfUrl(URL.createObjectURL(await response.blob()));
     } catch (error) {
       setMessage({error:true,text:error instanceof Error ? error.message : 'No se pudo abrir el PDF.'});

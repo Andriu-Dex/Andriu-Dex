@@ -15,14 +15,14 @@ export function ResumePreview({locale}: {locale: ContentLocale}) {
 
   return <>
     <button
-      className={styles.trigger}
+      className={`button outline ${styles.trigger}`}
       type="button"
       aria-haspopup="dialog"
       onClick={() => {
         dialog.current?.showModal();
         setOpen(true);
       }}
-    >{t('Ver CV','View résumé')}</button>
+    >{t('Ver CV','View résumé')} <span className={styles.eye} aria-hidden="true"/></button>
 
     <dialog ref={dialog} className={styles.dialog} aria-labelledby={titleId} onClose={() => setOpen(false)}>
       <div className={styles.heading}>

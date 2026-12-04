@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: {agentUpgrade: false},
   serverExternalPackages: ['pdfkit'],
+  outputFileTracingIncludes: {
+    '/cv/*': ['./public/uploads/*', './public/profile.webp'],
+    '/api/admin/preview': ['./public/uploads/*', './public/profile.webp'],
+  },
   async redirects() {
     return [
       {source:'/Andriu-Dex-CV-es.pdf', destination:'/cv/es', permanent:false},
