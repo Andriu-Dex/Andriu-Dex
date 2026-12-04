@@ -6,6 +6,7 @@ import {profile, projects} from '@/data/content';
 import {ResumePreview} from './ResumePreview';
 import about from './About.module.css';
 import closing from './Closing.module.css';
+import journey from './Journey.module.css';
 
 const whatsapp = 'https://wa.me/593969008396';
 
@@ -23,6 +24,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   const navigation = [
     ['projects', t('Proyectos', 'Work')],
     ['about', t('Sobre mí', 'About')],
+    ['experience', t('Trayectoria', 'Experience')],
     ['skills', t('Habilidades', 'Skills')],
     ['contact', t('Contacto', 'Contact')],
   ];
@@ -134,7 +136,6 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
             </div>
             <figcaption className={about.caption}>
               <strong>{name}</strong>
-              <span>{profile.education[lang]}</span>
               {profile.location && <span>{profile.location}</span>}
               {process.env.NODE_ENV === 'development' && <Link className="text-link" href="/admin">{t('Editar perfil', 'Edit profile')}</Link>}
             </figcaption>
@@ -142,39 +143,55 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
 
           <div className={about.details}>
             <p className={about.bio}>{profile.bio[lang]}</p>
-            {profile.experience.map(entry => <div className={about.experience} key={entry.organization+entry.period}>
-              <h3>{entry.title[lang]} · {entry.organization}</h3>
-              <p>{entry.period} | {entry.description[lang]}</p>
-            </div>)}
-            {profile.certifications.map(entry => <div className={about.experience} key={entry.name}>
-              <h3>{entry.name}</h3>
-              <p>{entry.issuer} | {entry.date}</p>
-            </div>)}
-            {profile.languages && <div className={about.experience}>
-              <h3>{t('Idiomas','Languages')}</h3>
-              <p>{profile.languages[lang]}</p>
-            </div>}
-            {profile.availability && <div className={about.experience}>
-              <h3>{t('Modalidad','Work arrangement')}</h3>
-              <p>{profile.availability[lang]}</p>
-            </div>}
+            <dl className={about.facts}>
+              <div><dt>{t('Formación','Education')}</dt><dd>{profile.education[lang]}</dd></div>
+              {profile.languages && <div><dt>{t('Idiomas','Languages')}</dt><dd>{profile.languages[lang]}</dd></div>}
+              {profile.availability && <div><dt>{t('Modalidad','Work arrangement')}</dt><dd>{profile.availability[lang]}</dd></div>}
+            </dl>
             <div className={about.resume}>
-              <h3>{t('Currículum', 'Résumé')}</h3>
-              <div className={about.downloads}>
-                <a lang="es" href="/cv/es" download aria-label="Descargar CV en español">Español <span aria-hidden="true">↓</span></a>
-                <a lang="en" href="/cv/en" download aria-label="Download résumé in English">English <span aria-hidden="true">↓</span></a>
-              </div>
-            </div>
-            <div className={about.resume}>
-              <h3>{t('Carpeta para imprimir','Printable folder')}</h3>
-              <div className={about.downloads}>
-                <a lang="es" href="/folder/es" download aria-label="Descargar carpeta profesional en español">Español <span aria-hidden="true">↓</span></a>
-                <a lang="en" href="/folder/en" download aria-label="Download professional folder in English">English <span aria-hidden="true">↓</span></a>
-              </div>
+              {[
+                ['cv', t('Currículum', 'Résumé')],
+                ['folder', t('Carpeta para imprimir', 'Printable folder')],
+              ].map(([path, label]) => <div className={about.download} key={path}>
+                <h3>{label}</h3>
+                <div className={about.downloads}>
+                  <a lang="es" href={`/${path}/es`} download aria-label={`${label}: Español`}>Español <span aria-hidden="true">↓</span></a>
+                  <a lang="en" href={`/${path}/en`} download aria-label={`${label}: English`}>English <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>)}
             </div>
           </div>
         </div>
       </section>
+
+      {(profile.experience.length > 0 || profile.certifications.length > 0) && (
+        <section className={`section ${journey.section}`} id="experience" aria-labelledby="experience-heading">
+          <div className={`wrap ${journey.layout}`}>
+            <div className={journey.heading}>
+              <h2 id="experience-heading">{t('Trayectoria','Experience')}</h2>
+              <p>{t('Proyectos para clientes reales, la universidad y la comunidad, junto con mi formación complementaria.',
+                'Work for real clients, my university and the community, alongside my additional training.')}</p>
+            </div>
+            {profile.experience.length > 0 && <ol className={journey.timeline}>
+              {profile.experience.map(entry => <li key={entry.organization+entry.period}>
+                <p className={journey.period}>{entry.period}</p>
+                <h3>{entry.title[lang]}</h3>
+                <p className={journey.organization}>{entry.organization}</p>
+                <p>{entry.description[lang]}</p>
+              </li>)}
+            </ol>}
+            {profile.certifications.length > 0 && <aside className={journey.certifications} aria-labelledby="certifications-heading">
+              <h3 id="certifications-heading">{t('Cursos y certificaciones','Courses and certifications')}</h3>
+              <ul>
+                {profile.certifications.map(entry => <li key={entry.name}>
+                  <strong>{entry.name}</strong>
+                  <span>{entry.issuer} · {entry.date}</span>
+                </li>)}
+              </ul>
+            </aside>}
+          </div>
+        </section>
+      )}
 
       <section className={`section ${closing.capabilities}`} id="skills" aria-labelledby="skills-heading">
         <div className="wrap">

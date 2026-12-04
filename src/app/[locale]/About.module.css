@@ -32,16 +32,27 @@
 }
 .label::before { content: ""; width: 24px; height: 2px; background: var(--orange); }
 
-.bio, .experience p {
+.bio {
   max-width: 52ch;
   color: #dfdcf5;
   line-height: 1.68;
   font-size: clamp(1rem, 1.4vw, 1.17rem);
 }
 .bio { margin-top: clamp(17px, 2.2vw, 31px); }
-.experience { margin-top: 17px; }
-.experience h3 { font-size: 1.12rem; letter-spacing: -.02em; }
-.experience p { margin-top: 6px; }
+.facts {
+  display: grid;
+  margin: clamp(22px, 2.6vw, 34px) 0 0;
+  border-top: 1px solid #b0a5ed65;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 13px;
+  border-bottom: 1px solid #b0a5ed38;
+}
+.facts dt { color: #b9b0ec; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: 2px; }
+.facts dd { margin: 0; color: #fff; line-height: 1.5; }
 
 .identity { grid-column: 1; grid-row: 1 / 3; min-width: 0; margin: 0; }
 .portraitStage {
@@ -104,16 +115,22 @@
 .caption span, .caption a { color: #dfdcf5; font-size: .92rem; }
 
 .resume {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 38px);
+}
+.download {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 18px;
-  border-top: 1px solid #b0a5ed65;
-  margin-top: clamp(24px, 3vw, 43px);
-  padding-top: 17px;
+  gap: 10px 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #ffffff0d;
+  border: 1px solid #b0a5ed38;
 }
-.resume h3 { font-size: 1.12rem; letter-spacing: -.025em; }
+.download h3 { font-size: 1.12rem; letter-spacing: -.025em; }
 .downloads { display: flex; flex-wrap: wrap; gap: 8px; }
 .downloads a {
   display: inline-flex;
@@ -135,7 +152,7 @@
   .opening, .details { grid-column: 1; }
   .details { grid-row: 3; }
   .identity { grid-column: 1; grid-row: 2; width: min(100%, 480px); }
-  .opening h2 {
- max-width: 17ch; }
+  .opening h2 { max-width: 17ch; }
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .bio { margin-top: 0; }
 }
