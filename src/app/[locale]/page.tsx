@@ -40,33 +40,57 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div className="wrap hero-inner">
           <div className="intro">
             <p className="role">{profile.role[lang]}</p>
-            <h1>{name}<span>.</span></h1>
+            <h1>{name}</h1>
             <p className="lede">{profile.intro[lang]}</p>
             <div className="actions">
               <a className="button orange" href="#projects">{t('Ver proyectos', 'Explore work')} <span aria-hidden="true">↓</span></a>
               <a className="button outline" href={cv} download>{t('Descargar CV', 'Download résumé')} <span aria-hidden="true">↧</span></a>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-grid"/>
-            <div className="art-frame"><Image src="/knot.webp" priority alt="" width={1200} height={915} sizes="(max-width: 740px) 90vw, 48vw"/></div>
-            <span className="art-corner cross-top">+</span><span className="art-corner cross-bottom">+</span>
-          </div>
+          {projects.length > 0 && (
+            <aside className="work-index" aria-labelledby="work-index-heading">
+              <div className="work-index-inner">
+                <h2 id="work-index-heading">{t('Explora mi trabajo', 'Explore my work')}</h2>
+                <ul>
+                  {projects.slice(0,3).map(project => (
+                    <li key={project.repo}>
+                      <a href={'#project-'+project.repo}>
+                        <span>
+                          <strong>{project.title}</strong>
+                          <span className="index-summary">{project.summary[lang]}</span>
+                        </span>
+                        <span className="index-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+          )}
         </div>
       </section>
 
       <section className="wrap section" id="projects">
         <div className="section-head">
           <h2>{t('Proyectos seleccionados', 'Selected work')}</h2>
-          <a className="text-link" href={github+'?tab=repositories'}>{t('Todos en GitHub', 'All on GitHub')} ↗</a>
+          <a className="section-link" href={github+'?tab=repositories'}>{t('Todos en GitHub', 'All on GitHub')} ↗</a>
         </div>
         <div className="projects">
-          {projects.map((project, index) => <article className={'project project-'+(index === 0 ? 0 : index % 2 ? 1 : 2)} key={project.repo}>
-            <div className="project-art" aria-hidden="true">
-              <span className="glyph">{project.symbol}</span>
-              <span className="flow">{project.workflow[lang]}</span>
+          {projects.map((project, index) => <article className={'project project-'+(index === 0 ? 0 : index % 2 ? 1 : 2)}
+            id={'project-'+project.repo} key={project.repo} data-project={project.repo} tabIndex={-1}>
+            <div className="project-art">
+              <div className="project-mark" aria-hidden="true"><i/><i/><i/></div>
+              <div className="project-flow">
+                <p>{t('Flujo de trabajo', 'Workflow')}</p>
+                <ol>
+                  {project.workflow[lang].split('→').map((step, position) => (
+                    <li key={position}>{step.trim()}</li>
+                  ))}
+                </ol>
+              </div>
             </div>
             <div className="project-body">
+              {index === 0 && <p className="project-featured">{t('Proyecto destacado', 'Featured project')}</p>}
               <h3>{project.title}</h3>
               <p className="project-summary">{project.summary[lang]}</p>
               <p>{project.description[lang]}</p>
@@ -123,30 +147,40 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         </div>
       </section>
 
-      <section className="wrap section" id="skills">
-        <div className="section-head"><h2>{t('Habilidades técnicas', 'Technical skills')}</h2></div>
-        <div className="skills">
-          {(profile.skills ?? []).map(skill => <article key={skill.title.es}>
-            <h3>{skill.title[lang]}</h3>
-            <p>{skill.description[lang]}</p>
-            <ul className="tags">{skill.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
-          </article>)}
+      <section className="section stack" id="skills">
+        <div className="wrap">
+          <div className="section-head"><h2>{t('Habilidades técnicas', 'Technical skills')}</h2></div>
+          <div className="skills">
+            {(profile.skills ?? []).map(skill => <article key={skill.title.es}>
+              <h3>{skill.title[lang]}</h3>
+              <p>{skill.description[lang]}</p>
+              <ul className="tags">{skill.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+            </article>)}
+          </div>
         </div>
       </section>
 
       <section className="contact section" id="contact">
         <div className="wrap contact-inner">
-          <h2>{t('Hablemos.', 'Let’s talk.')}</h2>
-          <div>
+          <div className="contact-copy">
+            <h2>{t('Hablemos', 'Let’s talk')}</h2>
             <p>{t('¿Tienes un proyecto, una vacante o una idea para colaborar?', 'Have a project, role or idea for a collaboration?')}</p>
-            <div className="actions">
-              <a className="button orange" href={'mailto:'+email}>{t('Escríbeme', 'Email me')} ↗</a>
-              <a className="button outline" href={github}>GitHub ↗</a>
-            </div>
+          </div>
+          <div className="contact-actions">
+            <a className="button orange" href={'mailto:'+email}>
+              <span>{t('Escríbeme', 'Email me')}<small>{email}</small></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a className="button outline" href={github}>GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
     </main>
-    <footer className="wrap footer"><span>{name}</span><a href="#content">{t('Volver arriba', 'Back to top')} ↑</a></footer>
+    <footer className="site-footer">
+      <div className="wrap footer">
+        <a className="brand" href={'/'+locale}><span aria-hidden="true">A/</span> {name}</a>
+        <a className="text-link" href="#content">{t('Volver arriba', 'Back to top')} ↑</a>
+      </div>
+    </footer>
   </>;
 }

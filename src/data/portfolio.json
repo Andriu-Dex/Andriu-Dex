@@ -103,6 +103,39 @@
       ]
     },
     {
+      "title": "UTAPED",
+      "repo": "utaped",
+      "symbol": "U",
+      "workflow": {
+        "es": "Elaboración → Revisión → Firma",
+        "en": "Drafting → Review → Signing"
+      },
+      "summary": {
+        "es": "Gestión documental académica",
+        "en": "Academic document management"
+      },
+      "description": {
+        "es": "Sistema para elaborar, revisar y archivar planes de trabajo e informes finales académicos.",
+        "en": "A system for drafting, reviewing and archiving academic work plans and final reports."
+      },
+      "features": {
+        "es": [
+          "Organiza la revisión secuencial y las firmas digitales de los documentos.",
+          "Incluye pruebas de integración del backend y de aceptación de extremo a extremo."
+        ],
+        "en": [
+          "Organizes sequential document review and digital signatures.",
+          "Includes backend integration tests and end-to-end acceptance tests."
+        ]
+      },
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Docker"
+      ]
+    },
+    {
       "title": "GeoRutex",
       "repo": "georutex",
       "symbol": "⌖",
@@ -164,6 +197,38 @@
         "Next.js",
         "TypeScript",
         "PostgreSQL"
+      ]
+    },
+    {
+      "title": "FaceNexus",
+      "repo": "face-nexus",
+      "symbol": "F",
+      "workflow": {
+        "es": "Captura → Reconocimiento → Decisión",
+        "en": "Capture → Recognition → Decision"
+      },
+      "summary": {
+        "es": "Prototipo de reconocimiento facial",
+        "en": "Facial recognition prototype"
+      },
+      "description": {
+        "es": "Proyecto académico que explora el reconocimiento facial para un prototipo de control de acceso físico con ESP32.",
+        "en": "An academic project exploring facial recognition for a physical access-control prototype with ESP32."
+      },
+      "features": {
+        "es": [
+          "Cuenta con una interfaz de simulación y pruebas documentadas de cámara y hardware.",
+          "La validación del reconocimiento es preliminar. El rendimiento final está en evaluación."
+        ],
+        "en": [
+          "Includes a simulation interface and documented camera and hardware tests.",
+          "Recognition validation is preliminary. Final performance is still under evaluation."
+        ]
+      },
+      "tags": [
+        "Python",
+        "OpenCV",
+        "ESP32"
       ]
     }
   ]
