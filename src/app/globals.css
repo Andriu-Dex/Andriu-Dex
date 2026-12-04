@@ -61,14 +61,12 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.55rem); letter-spacing: -.05em; line-height
 .glyph { font: italic bold clamp(5rem, 13vw, 9rem)/.85 Georgia, serif; }
 .flow { font: 650 .87rem "Segoe UI", sans-serif; background: #ffffffdf; color: #211b42; border-radius: 6px; padding: 7px 11px; }
 .project-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(20px, 3vw, 42px); flex: 1; }
-.project-body p, .skills p, .about p, .contact p { color: var(--muted); line-height: 1.65; }
+.project-body p, .skills p, .contact p { color: var(--muted); line-height: 1.65; }
 .project-body .project-summary { font-weight: 700; color: var(--ink); }
 .project-body a { margin-top: auto; padding-block: 7px; }
 .tags { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 5px 0; gap: 7px; }
 .tags li { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 5px 9px; font: .81rem ui-monospace, Consolas, monospace; }
-.about { background: #dcd9fb; }
-.about-grid, .contact-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 25px; }
-.about p { margin: 17px 0; max-width: 58ch; }
+.contact-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 25px; }
 .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
 .skills article { padding: 24px clamp(12px, 2.5vw, 32px); }
 .skills article + article { border-left: 1px solid var(--line); }
@@ -136,7 +134,7 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.55rem); letter-spacing: -.05em; line-height
   .header-inner { flex-wrap: wrap; gap: 10px; padding-block: 9px; }
   nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
   nav a { font-size: .8rem; padding-block: 5px; }
-  .hero-inner, .project-0, .about-grid, .contact-inner, .skills, .projects { grid-template-columns: 1fr; }
+  .hero-inner, .project-0, .contact-inner, .skills, .projects { grid-template-columns: 1fr; }
   .hero-inner { min-height: 0; gap: 32px; padding-bottom: 38px; }
   h1 { font-size: clamp(5.3rem, 17vw, 8rem); }
   .hero-art { max-width: 500px; width: 100%; margin-inline: auto; }
@@ -152,18 +150,6 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.55rem); letter-spacing: -.05em; line-height
 .project-details summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .project-details ul { padding-left: 20px; margin: 9px 0 0; color: var(--muted); line-height: 1.55; }
 .project-details li + li { margin-top: 6px; }
-.resume-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; background: var(--paper); border-left: 4px solid var(--blue); }
-.resume-panel h4 { margin: 0; font-size: 1.05rem; }
-.resume-panel p { margin: 3px 0 0; font-size: .9rem; }
-.resume-links { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.about-identity { display: grid; justify-items: start; gap: 19px; }
-.profile-photo { width: clamp(140px, 22vw, 220px); aspect-ratio: 1; object-fit: cover; border-radius: 18px; box-shadow: 6px 6px 0 var(--blue); }
-.profile-placeholder { position: relative; overflow: hidden; background: radial-gradient(circle at 38% 30%, #776ee7, #3023a0 72%); }
-.profile-placeholder::before, .profile-placeholder::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); background: #e2ddff; }
-.profile-placeholder::before { top: 21%; width: 31%; aspect-ratio: 1; border-radius: 50%; }
-.profile-placeholder::after { bottom: -9%; width: 70%; height: 52%; border-radius: 48% 48% 0 0; }
 
 .intro h1 { max-width: 8ch; overflow-wrap: anywhere; }
-.experience-entry h4 { margin-bottom: 0; }
-.experience-entry p { margin-top: 5px; }

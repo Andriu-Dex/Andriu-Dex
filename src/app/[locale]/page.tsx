@@ -3,6 +3,7 @@ import {stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import Image from 'next/image';
 import {profile, projects} from '@/data/content';
+import about from './About.module.css';
 
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
@@ -80,32 +81,42 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         </div>
       </section>
 
-      <section className="about section" id="about">
-        <div className="wrap about-grid">
-          <div className="about-identity">
-            <h2>{t('Sobre mí', 'About me')}</h2>
-            {photo ? (
-              <Image className="profile-photo" src={photo} alt={t('Retrato de ', 'Portrait of ')+name} width={220} height={220} unoptimized/>
-            ) : (
-              <div className="profile-photo profile-placeholder" role="img" aria-label={t('Silueta de perfil provisional', 'Temporary profile silhouette')}/>
-            )}
-            {process.env.NODE_ENV === 'development' && <Link className="text-link" href="/admin">{t('Editar perfil', 'Edit profile')}</Link>}
+      <section className={`section ${about.section}`} id="about" aria-labelledby="about-heading">
+        <div className={`wrap ${about.layout}`}>
+          <div className={about.opening}>
+            <p className={about.label}>{t('Sobre mí', 'About me')}</p>
+            <h2 id="about-heading">{t('Conecto interfaces, datos y procesos.', 'I connect interfaces, data and workflows.')}</h2>
           </div>
-          <div>
-            <h3>{profile.education[lang]}</h3>
-            <p>{profile.bio[lang]}</p>
-            {(profile.experience ?? []).map(entry => <div className="experience-entry" key={entry.organization+entry.period}>
-              <h4>{entry.title[lang]} · {entry.organization}</h4>
+
+          <figure className={about.identity}>
+            <div className={about.portraitStage}>
+              <div className={about.portraitFrame}>
+                {photo ? (
+                  <Image className={about.portrait} src={photo} alt={t('Retrato de ', 'Portrait of ')+name}
+                    width={800} height={800} unoptimized/>
+                ) : (
+                  <div className={about.placeholder} role="img" aria-label={t('Silueta de perfil provisional', 'Temporary profile silhouette')}/>
+                )}
+              </div>
+            </div>
+            <figcaption className={about.caption}>
+              <strong>{name}</strong>
+              <span>{profile.education[lang]}</span>
+              {process.env.NODE_ENV === 'development' && <Link className="text-link" href="/admin">{t('Editar perfil', 'Edit profile')}</Link>}
+            </figcaption>
+          </figure>
+
+          <div className={about.details}>
+            <p className={about.bio}>{profile.bio[lang]}</p>
+            {profile.experience.map(entry => <div className={about.experience} key={entry.organization+entry.period}>
+              <h3>{entry.title[lang]} · {entry.organization}</h3>
               <p>{entry.period} | {entry.description[lang]}</p>
             </div>)}
-            <div className="resume-panel">
-              <div>
-                <h4>{t('Currículum profesional', 'Professional résumé')}</h4>
-                <p>{t('Formación, habilidades y proyectos. Formato PDF.', 'Education, skills and projects. PDF format.')}</p>
-              </div>
-              <div className="resume-links">
-                <a className="text-link" lang="es" href="/cv/es" download>Español ↓</a>
-                <a className="text-link" lang="en" href="/cv/en" download>English ↓</a>
+            <div className={about.resume}>
+              <h3>{t('Currículum', 'Résumé')}</h3>
+              <div className={about.downloads}>
+                <a lang="es" href="/cv/es" download aria-label="Descargar CV en español">Español <span aria-hidden="true">↓</span></a>
+                <a lang="en" href="/cv/en" download aria-label="Download résumé in English">English <span aria-hidden="true">↓</span></a>
               </div>
             </div>
           </div>
