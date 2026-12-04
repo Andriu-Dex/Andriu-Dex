@@ -33,7 +33,10 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <nav aria-label={t('Navegación principal', 'Main navigation')}>
           {navigation.map(([id, label]) => <a key={id} href={'#'+id}>{label}</a>)}
         </nav>
-        <a className="language" href={es?'/en':'/es'} hrefLang={es?'en':'es'} lang={es?'en':'es'} aria-label={t('View in English','Ver en español')}>{es?'EN':'ES'} ↗</a>
+        <div className="language-switch" role="group" aria-label={t('Idioma del portafolio','Portfolio language')}>
+          <a href="/es" hrefLang="es" lang="es" aria-current={es ? 'page' : undefined}>Español</a>
+          <a href="/en" hrefLang="en" lang="en" aria-current={es ? undefined : 'page'}>English</a>
+        </div>
       </div>
     </header>
     <main id="content">
