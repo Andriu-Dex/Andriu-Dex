@@ -15,6 +15,8 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
   const [section,setSection] = useState<(typeof sections)[number]>('Perfil');
   const [photo,setPhoto] = useState<{file:File; url:string}>();
   const [pdfUrl,setPdfUrl] = useState('');
+  const [compact,setCompact] = useState(false);
+  const [siteLanguage,setSiteLanguage] = useState<ContentLocale>('es');
   const [language,setLanguage] = useState<ContentLocale>('es');
   const [operation,setOperation] = useState<'save'|'preview'>();
   const [message,setMessage] = useState<{text:string;error?:boolean}>();
@@ -24,6 +26,23 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
 
   useEffect(()=>()=>{if (photo) URL.revokeObjectURL(photo.url);},[photo])
   useEffect(()=>()=>{if (pdfUrl) URL.revokeObjectURL(pdfUrl);},[pdfUrl]);
+
+  useEffect(()=>{
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };
+    const warnOnLink = (event: MouseEvent) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      if (link && !link.target && link.origin === location.origin && link.pathname !== location.pathname
+        && !window.confirm('Tienes cambios pendientes. ¿Salir del editor?')) event.preventDefault();
+    };
+    window.addEventListener('beforeunload',warn);
+    document.addEventListener('click',warnOnLink,true);
+    return ()=>{
+      window.removeEventListener('beforeunload',warn);
+      document.removeEventListener('click',warnOnLink,true);
+    };
+  },[dirty]);
 
   function clearPreview() { setPdfUrl(''); }
 
@@ -89,7 +108,7 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
           onClick={()=>{setSection(item);setMessage(undefined);}}>{item}<span aria-hidden="true">↗</span></button>)}
       </nav>
       <form className={styles.form} onSubmit={save} noValidate onChange={clearPreview}>
-        <div className={styles.heading}><h2>{section}</h2><span>{dirty?'Cambios pendientes':'Al día'}</span></div>
+        <div className={styles.heading}><h2>{section}</h2></div>
         <fieldset className={styles.fields} disabled={Boolean(operation)}>
           <section hidden={section!=='Perfil'} className={styles.section}>
             <div className={styles.photo}>
@@ -115,7 +134,7 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
             <Translation label="Sobre mí" value={profile.bio} change={bio=>updateProfile({bio})} multiline/>
           </section>
           <section hidden={section!=='Proyectos'} className={styles.section}>
-            <Items title="Proyectos del portafolio" items={projects} heading={project=>project.title}
+            <Items order title="Proyectos del portafolio" items={projects} heading={project=>project.title}
               create={()=>({title:'',repo:'',symbol:'↗',workflow:bilingual(),summary:bilingual(),description:bilingual(),features:{es:[],en:[]},tags:[]})}
               change={projects=>{setDraft({...draft,projects});clearPreview();}}>
               {(project,update)=><>
@@ -165,12 +184,39 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
           </section>
         </fieldset>
         <div className={styles.save}>
+          <p role="status">{dirty?"Cambios pendientes":"Al día"}</p>
           {message && <p role={message.error?'alert':'status'}>{message.text}</p>}
           <button className={styles.primary} type="submit" disabled={!dirty || Boolean(operation)}>
             {operation==='save'?'Guardando…':local?'Guardar cambios':'Publicar cambios'}
           </button>
         </div>
       </form>
+      <aside className={styles.sitePreview} aria-label="Vista previa del portafolio">
+        <h2>Vista previa del borrador</h2>
+        <div className={styles.siteControls}>
+          <label>Idioma <select value={siteLanguage} onChange={event=>setSiteLanguage(event.target.value==='en'?'en':'es')}>
+            <option value="es">Español</option><option value="en">Inglés</option>
+          </select></label>
+          <label><input type="checkbox" checked={compact} onChange={event=>setCompact(event.target.checked)}/> Vista móvil</label>
+        </div>
+        <div className={styles.siteSample} data-compact={compact} lang={siteLanguage}>
+          <div className={styles.sampleHero}>
+            <strong>{profile.name}</strong>
+            <p>{profile.role[siteLanguage]}</p>
+            <p>{profile.intro[siteLanguage]}</p>
+          </div>
+          <div className={styles.sampleBody}>
+            {(photo?.url || profile.photo) && <div className={styles.avatar} role="img" aria-label="Foto de perfil"
+              style={{backgroundImage:`url("${photo?.url || profile.photo}")`}}/>}
+            <p>{profile.bio[siteLanguage]}</p>
+            {projects.map((project,index)=><article key={index}>
+              <strong>{project.title || 'Nuevo proyecto'}</strong>
+              {index===0 && <small>{siteLanguage==='es'?'Destacado':'Featured'}</small>}
+              <p>{project.description[siteLanguage]}</p>
+            </article>)}
+          </div>
+        </div>
+      </aside>
     </div>
   </div>;
 }
