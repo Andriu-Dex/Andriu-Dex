@@ -5,6 +5,7 @@ import Image from 'next/image';
 import {profile, projects} from '@/data/content';
 import {ResumePreview} from './ResumePreview';
 import about from './About.module.css';
+import closing from './Closing.module.css';
 
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
@@ -152,39 +153,71 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         </div>
       </section>
 
-      <section className="section stack" id="skills">
+      <section className={`section ${closing.capabilities}`} id="skills" aria-labelledby="skills-heading">
         <div className="wrap">
-          <div className="section-head"><h2>{t('Habilidades técnicas', 'Technical skills')}</h2></div>
-          <div className="skills">
-            {(profile.skills ?? []).map(skill => <article key={skill.title.es}>
-              <h3>{skill.title[lang]}</h3>
-              <p>{skill.description[lang]}</p>
-              <ul className="tags">{skill.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
-            </article>)}
+          <div className={closing.skillsHeading}>
+            <h2 id="skills-heading">{t('Habilidades técnicas','Technical skills')}</h2>
+            <p>{t('De una interfaz editorial a un prototipo de visión por computadora. Así aplico las tecnologías en mis proyectos.',
+              'From publishing interfaces to a computer vision prototype. Here’s how I use these technologies in my projects.')}</p>
+          </div>
+          <div className={closing.skillsList}>
+            {profile.skills.map(skill => {
+              const evidence = projects
+                .map(project => ({project, matches:project.tags.filter(tag=>skill.tools.includes(tag)).length}))
+                .sort((first,second)=>second.matches-first.matches)[0];
+              return <article className={closing.skill} key={skill.title.es}>
+                <h3>{skill.title[lang]}</h3>
+                <div>
+                  <p>{skill.description[lang]}</p>
+                  <ul className="tags">{skill.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+                </div>
+                {evidence && evidence.matches > 0 && <a className={closing.evidence} href={'#project-'+evidence.project.repo}>
+                  <span>{t('En práctica','In practice')}<strong>{evidence.project.title}</strong></span>
+                  <span aria-hidden="true">↗</span>
+                </a>}
+              </article>;
+            })}
           </div>
         </div>
       </section>
 
-      <section className="contact section" id="contact">
-        <div className="wrap contact-inner">
-          <div className="contact-copy">
-            <h2>{t('Hablemos', 'Let’s talk')}</h2>
-            <p>{t('¿Tienes un proyecto, una vacante o una idea para colaborar?', 'Have a project, role or idea for a collaboration?')}</p>
+      <section className={`section ${closing.contact}`} id="contact" aria-labelledby="contact-heading">
+        <div className={`wrap ${closing.contactFrame}`}>
+          <div>
+            <h2 id="contact-heading">{t('Hablemos','Let’s talk')}</h2>
+            <p>{t('Si tienes un proyecto, estás formando un equipo o quieres comentar alguno de mis repositorios, cuéntame qué estás preparando.',
+              'If you’re planning a project, building a team or want to discuss one of my repositories, tell me what you’re working on.')}</p>
           </div>
-          <div className="contact-actions">
-            <a className="button orange" href={'mailto:'+email}>
-              <span>{t('Escríbeme', 'Email me')}<small>{email}</small></span>
-              <span aria-hidden="true">↗</span>
+          <div className={closing.contactLinks}>
+            <a className={closing.email} href={'mailto:'+email}>
+              <span><strong>{t('Escríbeme por correo','Send me an email')}</strong><span>{email}</span></span>
+              <span className={closing.contactArrow} aria-hidden="true">↗</span>
             </a>
-            <a className="button outline" href={github}>GitHub <span aria-hidden="true">↗</span></a>
+            <a className={closing.github} href={github}>{t('Visita mi perfil de GitHub','Visit my GitHub profile')} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
     </main>
-    <footer className="site-footer">
-      <div className="wrap footer">
-        <a className="brand" href={'/'+locale}><span aria-hidden="true">A/</span> {name}</a>
-        <a className="text-link" href="#content">{t('Volver arriba', 'Back to top')} ↑</a>
+    <footer className={closing.footer}>
+      <div className={`wrap ${closing.footerInner}`}>
+        <div className={closing.footerIdentity}>
+          <a className="brand" href={'/'+locale}><span aria-hidden="true">A/</span> {name}</a>
+          <p>{profile.role[lang]}</p>
+        </div>
+        <div className={closing.footerGroup}>
+          <h2>{t('Portafolio','Portfolio')}</h2>
+          <ul>
+            {navigation.map(([id,label])=><li key={id}><a href={'#'+id}>{label}</a></li>)}
+          </ul>
+        </div>
+        <div className={closing.footerGroup}>
+          <h2>{t('Currículum','Résumé')}</h2>
+          <ul>
+            <li><a lang="es" href="/cv/es" download aria-label="Descargar CV en español">Español <span aria-hidden="true">↓</span></a></li>
+            <li><a lang="en" href="/cv/en" download aria-label="Download résumé in English">English <span aria-hidden="true">↓</span></a></li>
+          </ul>
+        </div>
+        <a className={closing.up} href="#content">{t('Volver arriba','Back to top')} <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
   </>;

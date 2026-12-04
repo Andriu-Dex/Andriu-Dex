@@ -28,8 +28,8 @@
           "en": "Frontend"
         },
         "description": {
-          "es": "Interfaces web y publicación de contenido.",
-          "en": "Web interfaces and content publishing."
+          "es": "Diseño interfaces web y flujos editoriales con formularios, validación y estados de revisión.",
+          "en": "I design web interfaces and publishing workflows with forms, validation and review states."
         },
         "tools": [
           "React",
@@ -44,13 +44,15 @@
           "en": "Backend"
         },
         "description": {
-          "es": "Datos, permisos y lógica de aplicación.",
-          "en": "Data, permissions and application logic."
+          "es": "Modelo datos e implemento permisos, reglas de negocio e integraciones entre servicios.",
+          "en": "I model data and implement permissions, business rules and integrations between services."
         },
         "tools": [
           "Node.js",
           "Python",
-          "PostgreSQL"
+          "PostgreSQL",
+          "Java",
+          "Spring Boot"
         ]
       },
       {
@@ -59,13 +61,28 @@
           "en": "Tooling"
         },
         "description": {
-          "es": "Control de versiones y entornos reproducibles.",
-          "en": "Version control and repeatable environments."
+          "es": "Versiono cambios y preparo entornos reproducibles para instalar, probar y revisar los proyectos.",
+          "en": "I track changes and build repeatable environments for installing, testing and reviewing projects."
         },
         "tools": [
           "Git",
           "GitHub",
           "Docker"
+        ]
+      },
+      {
+        "title": {
+          "es": "Visión por computadora",
+          "en": "Computer vision"
+        },
+        "description": {
+          "es": "Prototipo flujos de captura y reconocimiento facial, con pruebas de cámara y hardware.",
+          "en": "I prototype facial capture and recognition workflows, with camera and hardware testing."
+        },
+        "tools": [
+          "Python",
+          "OpenCV",
+          "ESP32"
         ]
       }
     ]
