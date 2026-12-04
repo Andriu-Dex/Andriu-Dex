@@ -3,7 +3,7 @@
     "name": "Andriu Dex",
     "email": "andriudex@gmail.com",
     "github": "https://github.com/Andriu-Dex",
-    "photo": "",
+    "photo": "/uploads/retrato-9c72d5e1-7f93-4898-a7dc-47c75f81d35a.webp",
     "role": {
       "es": "Desarrollador de software",
       "en": "Software developer"
@@ -12,13 +12,13 @@
       "es": "Diseño y construyo aplicaciones web, desde la interfaz hasta los datos que la hacen funcionar.",
       "en": "I design and build web apps, from the interface to the data that powers it."
     },
-    "education": {
-      "es": "Estudiante de Ingeniería de Software",
-      "en": "Software engineering student"
-    },
     "bio": {
       "es": "Me interesa cómo se conectan las decisiones de diseño con lo que ocurre detrás de una pantalla. En mis proyectos he explorado la trazabilidad de requisitos, el seguimiento de recorridos por GPS y los flujos de revisión editorial.",
       "en": "I’m interested in how design decisions connect with what happens behind a screen. My projects explore requirements traceability, GPS route monitoring and editorial review workflows."
+    },
+    "education": {
+      "es": "Estudiante de Ingeniería de Software",
+      "en": "Software engineering student"
     },
     "experience": [],
     "skills": [
@@ -74,10 +74,19 @@
     {
       "title": "CASEFlow AI",
       "repo": "caseflow-ai",
-      "tags": [
-        "TypeScript",
-        "Docker"
-      ],
+      "symbol": "ƒ",
+      "workflow": {
+        "es": "Requisitos → Diseño → Código",
+        "en": "Requirements → Design → Code"
+      },
+      "summary": {
+        "es": "Del requisito al software",
+        "en": "From requirements to software"
+      },
+      "description": {
+        "es": "Plataforma de ingeniería que conecta requisitos, diseño y generación de aplicaciones con trazabilidad entre etapas.",
+        "en": "An engineering platform connecting requirements, design and application generation with traceability across stages."
+      },
       "features": {
         "es": [
           "Organiza requisitos, diseño y generación de aplicaciones en un flujo con trazabilidad.",
@@ -88,28 +97,27 @@
           "Supports multiple projects and workspaces. Integration with AI providers is optional."
         ]
       },
-      "workflow": {
-        "es": "Requisitos → Diseño → Código",
-        "en": "Requirements → Design → Code"
-      },
-      "symbol": "ƒ",
-      "summary": {
-        "es": "Del requisito al software",
-        "en": "From requirements to software"
-      },
-      "description": {
-        "es": "Plataforma de ingeniería que conecta requisitos, diseño y generación de aplicaciones con trazabilidad entre etapas.",
-        "en": "An engineering platform connecting requirements, design and application generation with traceability across stages."
-      }
+      "tags": [
+        "TypeScript",
+        "Docker"
+      ]
     },
     {
       "title": "GeoRutex",
       "repo": "georutex",
-      "tags": [
-        "Python",
-        "Odoo",
-        "PostgreSQL"
-      ],
+      "symbol": "⌖",
+      "workflow": {
+        "es": "GPS → Rutas → Indicadores",
+        "en": "GPS → Routes → Metrics"
+      },
+      "summary": {
+        "es": "Inteligencia de rutas",
+        "en": "Route intelligence"
+      },
+      "description": {
+        "es": "Seguimiento GPS de flotas para evaluar puntualidad, paradas y desvíos en recorridos programados.",
+        "en": "GPS fleet monitoring for evaluating punctuality, stops and deviations on scheduled routes."
+      },
       "features": {
         "es": [
           "Recibe posiciones GPS desde Traccar Client y las vincula a recorridos programados.",
@@ -120,28 +128,28 @@
           "Computes punctuality, stops, deviations and signal losses for the analytics dashboard."
         ]
       },
-      "workflow": {
-        "es": "GPS → Rutas → Indicadores",
-        "en": "GPS → Routes → Metrics"
-      },
-      "symbol": "⌖",
-      "summary": {
-        "es": "Inteligencia de rutas",
-        "en": "Route intelligence"
-      },
-      "description": {
-        "es": "Seguimiento GPS de flotas para evaluar puntualidad, paradas y desvíos en recorridos programados.",
-        "en": "GPS fleet monitoring for evaluating punctuality, stops and deviations on scheduled routes."
-      }
+      "tags": [
+        "Python",
+        "Odoo",
+        "PostgreSQL"
+      ]
     },
     {
       "title": "DevNova",
       "repo": "devnova-blog-platform",
-      "tags": [
-        "Next.js",
-        "TypeScript",
-        "PostgreSQL"
-      ],
+      "symbol": "N.",
+      "workflow": {
+        "es": "Borrador → Revisión → Publicación",
+        "en": "Draft → Review → Publication"
+      },
+      "summary": {
+        "es": "Publicación editorial",
+        "en": "Editorial publishing"
+      },
+      "description": {
+        "es": "Blog institucional con edición en Markdown, revisión de artículos y permisos para autores y administradores.",
+        "en": "An institutional blog with Markdown editing, article review and separate author and administrator roles."
+      },
       "features": {
         "es": [
           "Permite redactar en Markdown y enviar artículos a revisión antes de publicar.",
@@ -152,19 +160,11 @@
           "Separates author and administrator permissions. Integrates PostgreSQL and Cloudinary."
         ]
       },
-      "workflow": {
-        "es": "Borrador → Revisión → Publicación",
-        "en": "Draft → Review → Publication"
-      },
-      "symbol": "N.",
-      "summary": {
-        "es": "Publicación editorial",
-        "en": "Editorial publishing"
-      },
-      "description": {
-        "es": "Blog institucional con edición en Markdown, revisión de artículos y permisos para autores y administradores.",
-        "en": "An institutional blog with Markdown editing, article review and separate author and administrator roles."
-      }
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL"
+      ]
     }
   ]
 }
