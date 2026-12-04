@@ -2,7 +2,7 @@
 
 ## Editor del portafolio
 
-El panel en `/admin` permite editar perfil, foto, proyectos, habilidades y experiencia en español e inglés. El sitio público y los PDF usan `src/data/portfolio.json`. El PDF puede previsualizarse con cambios sin guardar.
+El panel en `/admin` permite editar perfil, foto, contacto, proyectos (con enlace a demo), habilidades, experiencia, idiomas y certificaciones en español e inglés. El sitio público y los PDF usan `src/data/portfolio.json`. El PDF puede previsualizarse con cambios sin guardar.
 
 ### Probar localmente
 

@@ -177,11 +177,19 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
                 </div>
               </div>
             </div>
-            <Field label="Nombre público" value={profile.name} change={name=>updateProfile({name})}/>
+            <div className="editor-pair">
+              <Field label="Nombre público" value={profile.name} change={name=>updateProfile({name})}/>
+              <Field label="Nombre legal (solo en el CV)" value={profile.legalName ?? ''} change={legalName=>updateProfile({legalName})} optional/>
+            </div>
             <div className="editor-pair">
               <Field label="Correo público" type="email" value={profile.email} change={email=>updateProfile({email})}/>
               <Field label="Perfil de GitHub" type="url" value={profile.github} change={github=>updateProfile({github})}/>
             </div>
+            <div className="editor-pair">
+              <Field label="Perfil de LinkedIn" type="url" value={profile.linkedin ?? ''} change={linkedin=>updateProfile({linkedin})} optional/>
+              <Field label="Sitio del portafolio" type="url" value={profile.website ?? ''} change={website=>updateProfile({website})} optional/>
+            </div>
+            <Field label="Ubicación" value={profile.location ?? ''} change={location=>updateProfile({location})} optional/>
             <Translation label="Rol profesional" value={profile.role} change={role=>updateProfile({role})}/>
             <Translation label="Presentación" value={profile.intro} change={intro=>updateProfile({intro})} multiline/>
             <Translation label="Sobre mí" value={profile.bio} change={bio=>updateProfile({bio})} multiline/>
@@ -193,7 +201,9 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
               {(project,update)=><>
                 <div className="editor-pair"><Field label="Nombre" value={project.title} change={title=>update({...project,title})}/>
                   <Field label="Repositorio de GitHub" value={project.repo} change={repo=>update({...project,repo})}/></div>
-                <Field label="Símbolo de portada" value={project.symbol} change={symbol=>update({...project,symbol})}/>
+                <div className="editor-pair"><Field label="Símbolo de portada" value={project.symbol} change={symbol=>update({...project,symbol})}/>
+                  <Field label="Demo en línea" type="url" value={project.demo ?? ''} change={demo=>update({...project,demo})} optional/></div>
+                <label><input type="checkbox" checked={project.inResume !== false} onChange={event=>update({...project,inResume:event.target.checked})}/> <span>Incluir en el CV</span></label>
                 <Translation label="Flujo de trabajo" value={project.workflow} change={workflow=>update({...project,workflow})}/>
                 <Translation label="Subtítulo" value={project.summary} change={summary=>update({...project,summary})}/>
                 <Translation label="Descripción" value={project.description} change={description=>update({...project,description})} multiline/>
@@ -207,6 +217,8 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
           </section>
           <section hidden={section!=='Currículum'} className={styles.section}>
             <Translation label="Formación" value={profile.education} change={education=>updateProfile({education})}/>
+            <Translation label="Idiomas" value={profile.languages ?? bilingual()} change={languages=>updateProfile({languages})}/>
+            <Translation label="Modalidad de trabajo" value={profile.availability ?? bilingual()} change={availability=>updateProfile({availability})}/>
             <Items title="Experiencia" items={profile.experience} heading={entry=>entry.organization}
               create={()=>({organization:'',period:'',title:bilingual(),description:bilingual()})}
               change={experience=>{updateProfile({experience});clearPreview();}}>
@@ -215,6 +227,15 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
                 <Field label="Período" value={entry.period} change={period=>update({...entry,period})}/></div>
                 <Translation label="Puesto" value={entry.title} change={title=>update({...entry,title})}/>
                 <Translation label="Descripción" value={entry.description} change={description=>update({...entry,description})} multiline/>
+              </>}
+            </Items>
+            <Items title="Cursos y certificaciones" items={profile.certifications} heading={entry=>entry.name}
+              create={()=>({name:'',issuer:'',date:''})}
+              change={certifications=>{updateProfile({certifications});clearPreview();}}>
+              {(entry,update)=><>
+                <Field label="Nombre" value={entry.name} change={name=>update({...entry,name})}/>
+                <div className="editor-pair"><Field label="Institución" value={entry.issuer} change={issuer=>update({...entry,issuer})}/>
+                <Field label="Fecha" value={entry.date} change={date=>update({...entry,date})}/></div>
               </>}
             </Items>
             <Items title="Habilidades" items={profile.skills} heading={skill=>skill.title.es}

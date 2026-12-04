@@ -1,26 +1,67 @@
 {
   "profile": {
     "name": "Andriu Dex",
+    "legalName": "Steven Eduardo Paredes Medina",
     "email": "andriudex@gmail.com",
     "github": "https://github.com/Andriu-Dex",
+    "linkedin": "",
+    "website": "https://andriu-dex.vercel.app",
+    "location": "Ambato, Ecuador",
     "photo": "/uploads/retrato-9c72d5e1-7f93-4898-a7dc-47c75f81d35a.webp",
     "role": {
-      "es": "Ingeniero de Software",
-      "en": "Software Engineer"
+      "es": "Desarrollador de software",
+      "en": "Software Developer"
     },
     "intro": {
       "es": "Diseño y construyo aplicaciones web, desde la interfaz hasta los datos que la hacen funcionar.",
       "en": "I design and build web apps, from the interface to the data that powers it."
     },
     "bio": {
-      "es": "Trabajo en aplicaciones web que organizan información y automatizan flujos de trabajo. Mis proyectos incluyen trazabilidad de requisitos en CASEFlow AI, revisión y firma de documentos en UTAPED, y seguimiento de rutas con datos GPS en GeoRutex.",
-      "en": "I work on web applications that organize information and automate workflows. My projects include requirements traceability in CASEFlow AI, document review and signing in UTAPED, and GPS route monitoring in GeoRutex."
+      "es": "Estudiante de Ingeniería de Software en la Universidad Técnica de Ambato. Desarrollo aplicaciones web completas: levanto requisitos, modelo datos, programo frontend y backend, y despliego. He construido sistemas para un restaurante, para la facultad FISEI y para una junta de agua y riego, además de proyectos propios como CASEFlow AI y GeoRutex.",
+      "en": "Software Engineering student at Universidad Técnica de Ambato. I build full web applications: I gather requirements, model data, write frontend and backend code, and deploy. I have built systems for a restaurant, for the FISEI faculty and for a community water and irrigation board, as well as my own projects such as CASEFlow AI and GeoRutex."
     },
     "education": {
-      "es": "Título en Ingeniería de Software",
-      "en": "Degree in Software Engineering"
+      "es": "Ingeniería de Software, Universidad Técnica de Ambato (7.º semestre aprobado, graduación prevista en 2027)",
+      "en": "Software Engineering degree, Universidad Técnica de Ambato (7th semester completed, expected graduation 2027)"
     },
-    "experience": [],
+    "experience": [
+      {
+        "organization": "Restaurante Mateos",
+        "period": "09/2026 – 12/2026",
+        "title": {
+          "es": "Desarrollador de software independiente",
+          "en": "Freelance Software Developer"
+        },
+        "description": {
+          "es": "Desarrollé RestGest Mateos, el sistema web del restaurante, de principio a fin: levantamiento de requisitos, diseño, código y despliegue. React y NestJS con Prisma sobre PostgreSQL y Docker.",
+          "en": "Built RestGest Mateos, the restaurant’s web system, end to end: requirements gathering, design, code and deployment. React and NestJS with Prisma on PostgreSQL and Docker."
+        }
+      },
+      {
+        "organization": "FISEI, Universidad Técnica de Ambato",
+        "period": "10/2026 – 12/2026",
+        "title": {
+          "es": "Desarrollador de software",
+          "en": "Software Developer"
+        },
+        "description": {
+          "es": "Desarrollé UTAPED en solitario: un sistema para elaborar, revisar secuencialmente, firmar y archivar planes de trabajo e informes académicos de la facultad. Java, Spring Boot y PostgreSQL, con pruebas de integración y de extremo a extremo.",
+          "en": "Built UTAPED on my own: a system for drafting, sequentially reviewing, signing and archiving the faculty’s academic work plans and reports. Java, Spring Boot and PostgreSQL, with integration and end-to-end tests."
+        }
+      },
+      {
+        "organization": "Junta de Agua y Riego La Jones, Patate",
+        "period": "08/2026 – 11/2026",
+        "title": {
+          "es": "Desarrollador de software (vinculación con la sociedad, en equipo)",
+          "en": "Software Developer (community outreach project, team)"
+        },
+        "description": {
+          "es": "Participé en el sistema de gestión de la junta: padrón de socios con lotes georreferenciados, turnos de riego sin solapamientos, asambleas con asistencia y multas automáticas, y caja con comprobantes en PDF. Angular, Node.js, Express y MySQL.",
+          "en": "Contributed to the board’s management system: member registry with geolocated plots, conflict-free irrigation schedules, meetings with attendance and automatic fines, and a cash desk issuing PDF receipts. Angular, Node.js, Express and MySQL."
+        }
+      }
+    ],
     "skills": [
       {
         "title": {
@@ -84,6 +125,31 @@
           "OpenCV",
           "ESP32"
         ]
+      }
+    ],
+    "languages": {
+      "es": "Español (nativo) · Inglés B1 (Universidad Técnica de Ambato)",
+      "en": "Spanish (native) · English B1 (Universidad Técnica de Ambato)"
+    },
+    "availability": {
+      "es": "Disponible para trabajo remoto, presencial o híbrido",
+      "en": "Open to remote, on-site or hybrid work"
+    },
+    "certifications": [
+      {
+        "name": "Introduction to Internet of Things",
+        "issuer": "Cisco Networking Academy",
+        "date": "2024"
+      },
+      {
+        "name": "Emerging Research Frontiers in Computer Science, Electronics, and Industrial Engineering (CSEI 2023, 40 h)",
+        "issuer": "Universidad Técnica de Ambato, FISEI",
+        "date": "2023"
+      },
+      {
+        "name": "Introducción a la Programación con Java (20 h)",
+        "issuer": "Club de Software UTA",
+        "date": "2022"
       }
     ]
   },
@@ -182,7 +248,8 @@
         "Python",
         "Odoo",
         "PostgreSQL"
-      ]
+      ],
+      "inResume": false
     },
     {
       "title": "DevNova",
@@ -214,7 +281,8 @@
         "Next.js",
         "TypeScript",
         "PostgreSQL"
-      ]
+      ],
+      "demo": "https://devnova-blog-platform.vercel.app"
     },
     {
       "title": "FaceNexus",
@@ -246,7 +314,76 @@
         "Python",
         "OpenCV",
         "ESP32"
-      ]
+      ],
+      "inResume": false
+    },
+    {
+      "title": "DexFlow",
+      "repo": "dexflow",
+      "symbol": "D",
+      "workflow": {
+        "es": "Pendiente → En curso → Hecho",
+        "en": "To do → In progress → Done"
+      },
+      "summary": {
+        "es": "Gestión de tareas colaborativa",
+        "en": "Collaborative task management"
+      },
+      "description": {
+        "es": "Aplicación de gestión de tareas con tablero Kanban y vista de tabla, pensada para organizar trabajo personal y en equipo.",
+        "en": "A task management app with a Kanban board and a table view, built for organizing personal and team work."
+      },
+      "features": {
+        "es": [
+          "Tablero Kanban con arrastrar y soltar y vista de tabla con edición en línea.",
+          "Tableros compartidos con roles, invitaciones, comentarios y adjuntos. Exporta e importa en JSON con validación."
+        ],
+        "en": [
+          "Drag-and-drop Kanban board and a table view with inline editing.",
+          "Shared boards with roles, invitations, comments and attachments. JSON export and import with validation."
+        ]
+      },
+      "tags": [
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "PostgreSQL"
+      ],
+      "demo": "https://dexflow.vercel.app"
+    },
+    {
+      "title": "AcademicEvents",
+      "repo": "AcademicEvents",
+      "symbol": "A",
+      "workflow": {
+        "es": "Evento → Inscripción → Certificado",
+        "en": "Event → Registration → Certificate"
+      },
+      "summary": {
+        "es": "Eventos académicos de la FISEI",
+        "en": "Academic events for FISEI"
+      },
+      "description": {
+        "es": "Sistema para gestionar eventos académicos de la facultad: creación, inscripciones con control de cupos y certificados.",
+        "en": "A system for managing the faculty’s academic events: creation, capacity-checked registrations and certificates."
+      },
+      "features": {
+        "es": [
+          "Proyecto en equipo; fui el principal contribuidor del repositorio.",
+          "Roles con JWT, inscripciones con control de cupos, certificados PDF con código de verificación y notificaciones en tiempo real."
+        ],
+        "en": [
+          "Team project; I was the repository’s main contributor.",
+          "JWT-based roles, capacity-checked registrations, PDF certificates with verification codes and real-time notifications."
+        ]
+      },
+      "tags": [
+        "React",
+        "Node.js",
+        "Express",
+        "PostgreSQL"
+      ],
+      "demo": "https://academic-events-self.vercel.app"
     }
   ]
 }

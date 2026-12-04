@@ -51,10 +51,11 @@ function drawPortrait(doc: PDFKit.PDFDocument, x: number, y: number, portrait: B
 export async function renderResume({profile, projects}: Portfolio, locale: ContentLocale, draftPhoto?: File) {
   const portrait = await preparePortrait(profile.photo,draftPhoto);
   const t = (es: string, en: string) => locale === 'es' ? es : en;
+  const name = profile.legalName || profile.name;
   const doc = new PDFDocument({
     size:'A4',
     margins:{top:42,bottom:36,left:margin,right:margin},
-    info:{Title:profile.name+' | CV',Author:profile.name},
+    info:{Title:name+' | CV',Author:name},
   });
   const chunks: Buffer[] = [];
   const data = new Promise<Buffer>((resolve,reject) => {
@@ -65,13 +66,15 @@ export async function renderResume({profile, projects}: Portfolio, locale: Conte
 
   const width = doc.page.width-margin*2;
   const headerWidth = width-135;
-  const nameSize = profile.name.length > 36 ? 27 : 35;
+  const nameSize = name.length > 36 ? 27 : 35;
+  const link = (url: string) => ({label:url.replace(/^https:\/\/(?:www\.)?/,'').replace(/\/$/,''), href:url});
   const contactLines = [
+    ...(profile.location ? [{label:profile.location}] : []),
     {label:profile.email, href:'mailto:'+profile.email},
-    {label:profile.github.replace(/^https:\/\//,''), href:profile.github},
+    ...[profile.website, profile.linkedin, profile.github].filter((url): url is string => !!url).map(link),
   ];
   const nameHeight = doc.font('Helvetica-Bold').fontSize(nameSize)
-    .heightOfString(profile.name,{width:headerWidth});
+    .heightOfString(name,{width:headerWidth});
   const roleHeight = doc.font('Helvetica').fontSize(14)
     .heightOfString(profile.role[locale],{width:headerWidth});
   const contactHeight = contactLines.reduce((height,line) =>
@@ -81,11 +84,11 @@ export async function renderResume({profile, projects}: Portfolio, locale: Conte
   doc.rect(0,0,doc.page.width,headerHeight).fill(navy);
   doc.rect(margin,28,26,3).fill(orange);
   doc.font('Helvetica-Bold').fontSize(nameSize).fillColor('#ffffff')
-    .text(profile.name,margin,41,{width:headerWidth});
+    .text(name,margin,41,{width:headerWidth});
   doc.font('Helvetica').fontSize(14).fillColor(lilac)
     .text(profile.role[locale],{width:headerWidth}).moveDown(.4);
   for (const line of contactLines) {
-    doc.fontSize(9.5).text(line.label,{width:headerWidth,link:line.href,lineGap:3});
+    doc.fontSize(9.5).text(line.label,{width:headerWidth,link:'href' in line ? line.href : undefined,lineGap:3});
   }
   drawPortrait(doc, doc.page.width-margin-51, headerHeight/2, portrait);
   doc.x = margin;
@@ -109,6 +112,14 @@ export async function renderResume({profile, projects}: Portfolio, locale: Conte
   heading(t('Perfil y formación','Profile and Education'));
   doc.font('Helvetica-Bold').fontSize(11).fillColor(ink).text(profile.education[locale]).moveDown(.22);
   paragraph(profile.bio[locale]);
+  for (const [label, value] of [
+    [t('Idiomas: ','Languages: '), profile.languages?.[locale]],
+    [t('Modalidad: ','Work arrangement: '), profile.availability?.[locale]],
+  ]) {
+    if (!value) continue;
+    doc.moveDown(.2).font('Helvetica-Bold').fontSize(10.5).fillColor(ink).text(label!,{continued:true});
+    doc.font('Helvetica').text(value);
+  }
 
   if (profile.experience?.length) {
     heading(t('Experiencia profesional','Professional Experience'));
@@ -121,14 +132,19 @@ export async function renderResume({profile, projects}: Portfolio, locale: Conte
     }
   }
 
-  if (projects.length) {
+  const resumeProjects = projects.filter(project => project.inResume !== false);
+  if (resumeProjects.length) {
     heading(t('Proyectos seleccionados','Selected Projects'));
-    for (const project of projects) {
+    for (const project of resumeProjects) {
       ensureSpace(56);
       const lineTop = doc.y;
       doc.font('Helvetica-Bold').fontSize(12).fillColor(ink)
-        .text(project.title,margin,lineTop,{width:width-85});
+        .text(project.title,margin,lineTop,{width:width-120});
       const titleBottom = doc.y;
+      if (project.demo) {
+        doc.font('Helvetica').fontSize(9).fillColor(accent)
+          .text('Demo',margin+width-110,lineTop+2,{width:30,align:'right',link:project.demo});
+      }
       doc.font('Helvetica').fontSize(9).fillColor(accent)
         .text(t('Repositorio','Repository'),margin+width-74,lineTop+2,{
           width:74,align:'right',link:profile.github.replace(/\/$/,'')+'/'+project.repo,
@@ -145,6 +161,15 @@ export async function renderResume({profile, projects}: Portfolio, locale: Conte
         paragraph(project.description[locale]);
       }
       doc.moveDown(.68);
+    }
+  }
+
+  if (profile.certifications.length) {
+    heading(t('Cursos y certificaciones','Courses and Certifications'));
+    for (const entry of profile.certifications) {
+      ensureSpace(30);
+      doc.font('Helvetica-Bold').fontSize(10.5).fillColor(ink).text(entry.name,{lineGap:2});
+      doc.font('Helvetica').fontSize(9.5).fillColor(muted).text(entry.issuer+' · '+entry.date).moveDown(.35);
     }
   }
 

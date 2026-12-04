@@ -107,6 +107,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
                 <ul>{project.features[lang].map(feature => <li key={feature}>{feature}</li>)}</ul>
               </details>
               <ul className="tags">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+              {project.demo && <a className="text-link" href={project.demo} target="_blank" rel="noopener noreferrer">{t('Ver demo', 'Live demo')} <span className="sr-only">{project.title}</span> <span aria-hidden="true">↗</span></a>}
               <a className="text-link" href={github+'/'+project.repo} target="_blank" rel="noopener noreferrer">{t('Ver repositorio', 'View repository')} <span className="sr-only">{project.title}</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>)}
@@ -134,6 +135,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
             <figcaption className={about.caption}>
               <strong>{name}</strong>
               <span>{profile.education[lang]}</span>
+              {profile.location && <span>{profile.location}</span>}
               {process.env.NODE_ENV === 'development' && <Link className="text-link" href="/admin">{t('Editar perfil', 'Edit profile')}</Link>}
             </figcaption>
           </figure>
@@ -144,6 +146,18 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
               <h3>{entry.title[lang]} · {entry.organization}</h3>
               <p>{entry.period} | {entry.description[lang]}</p>
             </div>)}
+            {profile.certifications.map(entry => <div className={about.experience} key={entry.name}>
+              <h3>{entry.name}</h3>
+              <p>{entry.issuer} | {entry.date}</p>
+            </div>)}
+            {profile.languages && <div className={about.experience}>
+              <h3>{t('Idiomas','Languages')}</h3>
+              <p>{profile.languages[lang]}</p>
+            </div>}
+            {profile.availability && <div className={about.experience}>
+              <h3>{t('Modalidad','Work arrangement')}</h3>
+              <p>{profile.availability[lang]}</p>
+            </div>}
             <div className={about.resume}>
               <h3>{t('Currículum', 'Résumé')}</h3>
               <div className={about.downloads}>
@@ -210,6 +224,15 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
               </span>
               <span aria-hidden="true">↗</span>
             </a>
+            {profile.linkedin && <a className={closing.contactOption} href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              <span className={closing.contactLabel}>
+                <svg className={closing.contactIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                {t('Conectemos en LinkedIn','Connect on LinkedIn')}
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>}
             <a className={closing.contactOption} href={github} target="_blank" rel="noopener noreferrer">
               <span className={closing.contactLabel}>
                 <svg className={closing.contactIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">

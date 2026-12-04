@@ -1,50 +1,23 @@
-<h2 align="left">🔥✅! Hola Mi nombre es Andriu y soy Ingeniero En Software ! 🔥✅</h2>
+# Andriu Dex
 
-###
+Desarrollador de software y estudiante de Ingeniería de Software en la Universidad Técnica de Ambato (Ecuador). Construyo aplicaciones web completas: levanto requisitos, modelo datos, programo frontend y backend, y despliego.
 
-<img align="center" height="150" src="https://png.pngtree.com/png-clipart/20240508/original/pngtree-coding-clipart-guy-in-glasses-computer-tech-cartoon-vector-illustration-png-image_15035827.png"  />
+- **Portafolio:** [andriu-dex.vercel.app](https://andriu-dex.vercel.app)
+- **Currículum:** [Español](https://andriu-dex.vercel.app/cv/es) · [English](https://andriu-dex.vercel.app/cv/en)
+- **Contacto:** andriudex@gmail.com
 
-###
+## Proyectos destacados
 
-<br clear="both">
+| Proyecto | Descripción | Tecnologías |
+|---|---|---|
+| [CASEFlow AI](https://github.com/Andriu-Dex/caseflow-ai) | Plataforma que conecta requisitos, diseño y generación de aplicaciones con trazabilidad. | TypeScript, Docker |
+| [UTAPED](https://github.com/Andriu-Dex/utaped) | Gestión documental académica para la FISEI: elaboración, revisión secuencial y firma. | Java, Spring Boot, PostgreSQL |
+| [GeoRutex](https://github.com/Andriu-Dex/georutex) | Seguimiento GPS de flotas: puntualidad, paradas y desvíos en recorridos programados. | Python, Odoo, PostgreSQL |
+| [DevNova](https://github.com/Andriu-Dex/devnova-blog-platform) | Blog institucional con revisión editorial y roles. [Demo](https://devnova-blog-platform.vercel.app) | Next.js, TypeScript, PostgreSQL |
+| [DexFlow](https://github.com/Andriu-Dex/dexflow) | Gestión de tareas con Kanban, vista de tabla y tableros compartidos. [Demo](https://dexflow.vercel.app) | JavaScript, Node.js, PostgreSQL |
+| [AcademicEvents](https://github.com/Andriu-Dex/AcademicEvents) | Eventos académicos de la FISEI con inscripciones y certificados (en equipo). [Demo](https://academic-events-self.vercel.app) | React, Node.js, PostgreSQL |
+| [RestGest Mateos](https://github.com/Andriu-Dex/rest-gest-mateos) | Sistema web para un restaurante, desarrollado de principio a fin. | React, NestJS, PostgreSQL |
 
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="30" alt="javascript logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" height="30" alt="typescript logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="30" alt="html5 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="30" alt="css3 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="30" alt="react logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="30" alt="python logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" height="30" alt="java logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" height="30" alt="vuejs logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" height="30" alt="figma logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aftereffects/aftereffects-original.svg" height="30" alt="aftereffects logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg" height="30" alt="illustrator logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" height="30" alt="photoshop logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gimp/gimp-original.svg" height="30" alt="gimp logo"  />
-</div>
+## Tecnologías
 
-###
-
-<div align="left">
-  <img src="https://img.shields.io/static/v1?message=Youtube&logo=youtube&label=&color=FF0000&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="youtube logo"  />
-  <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=E4405F&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="instagram logo"  />
-  <img src="https://img.shields.io/static/v1?message=Twitch&logo=twitch&label=&color=9146FF&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="twitch logo"  />
-  <img src="https://img.shields.io/static/v1?message=Discord&logo=discord&label=&color=7289DA&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="discord logo"  />
-  <img src="https://img.shields.io/static/v1?message=Gmail&logo=gmail&label=&color=D14836&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="gmail logo"  />
-  <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="35" alt="linkedin logo"  />
-</div>
-
-###
+React · Next.js · TypeScript · Node.js · NestJS · Java · Spring Boot · Python · PostgreSQL · Docker · Git
