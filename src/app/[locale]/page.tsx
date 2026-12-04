@@ -115,7 +115,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div className={`wrap ${about.layout}`}>
           <div className={about.opening}>
             <p className={about.label}>{t('Sobre mí', 'About me')}</p>
-            <h2 id="about-heading">{t('Conecto interfaces, datos y procesos.', 'I connect interfaces, data and workflows.')}</h2>
+            <h2 id="about-heading">{t('Diseño y desarrollo sistemas de software', 'I design and build software systems')}</h2>
           </div>
 
           <figure className={about.identity}>

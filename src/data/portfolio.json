@@ -13,12 +13,12 @@
       "en": "I design and build web apps, from the interface to the data that powers it."
     },
     "bio": {
-      "es": "Me interesa cómo se conectan las decisiones de diseño con lo que ocurre detrás de una pantalla. En mis proyectos he explorado la trazabilidad de requisitos, el seguimiento de recorridos por GPS y los flujos de revisión editorial.",
-      "en": "I’m interested in how design decisions connect with what happens behind a screen. My projects explore requirements traceability, GPS route monitoring and editorial review workflows."
+      "es": "Trabajo en aplicaciones web que organizan información y automatizan flujos de trabajo. Mis proyectos incluyen trazabilidad de requisitos en CASEFlow AI, revisión y firma de documentos en UTAPED, y seguimiento de rutas con datos GPS en GeoRutex.",
+      "en": "I work on web applications that organize information and automate workflows. My projects include requirements traceability in CASEFlow AI, document review and signing in UTAPED, and GPS route monitoring in GeoRutex."
     },
     "education": {
-      "es": "Estudiante de Ingeniería de Software",
-      "en": "Software engineering student"
+      "es": "Título en Ingeniería de Software",
+      "en": "Degree in Software Engineering"
     },
     "experience": [],
     "skills": [
