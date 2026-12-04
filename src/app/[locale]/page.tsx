@@ -3,6 +3,7 @@ import {stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import Image from 'next/image';
 import {profile, projects} from '@/data/content';
+import {ResumePreview} from './ResumePreview';
 import about from './About.module.css';
 
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
@@ -45,6 +46,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
             <div className="actions">
               <a className="button orange" href="#projects">{t('Ver proyectos', 'Explore work')} <span aria-hidden="true">↓</span></a>
               <a className="button outline" href={cv} download>{t('Descargar CV', 'Download résumé')} <span aria-hidden="true">↧</span></a>
+              <ResumePreview locale={lang}/>
             </div>
           </div>
           {projects.length > 0 && (
