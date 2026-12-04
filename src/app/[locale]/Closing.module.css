@@ -85,7 +85,7 @@
 .contact h2 { font-size: clamp(3.0rem,7vw,6.8rem); }
 .contact p { max-width: 40ch; margin-top: 15px; color: #dfd8fa; font-size: clamp(1rem,1.65vw,1.17rem); line-height: 1.6; }
 .contactLinks { display: grid; gap: 10px; }
-.email, .github {
+.email, .contactOption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -105,8 +105,8 @@
   border: 1px solid #6635249e;
   border-radius: 50%;
 }
-.github { background: #271a69; border: 1px solid #aa98e8; color: #f8f4ff; font-weight: 650; font-size: .89rem; }
-.github:hover { background: #382688; }
+.contactOption { background: #271a69; border: 1px solid #aa98e8; color: #f8f4ff; font-weight: 650; font-size: .89rem; }
+.contactOption:hover { background: #382688; }
 
 .footer { background: #17114b; color: #efebff; }
 .footerInner {

@@ -7,6 +7,8 @@ import {ResumePreview} from './ResumePreview';
 import about from './About.module.css';
 import closing from './Closing.module.css';
 
+const whatsapp = 'https://wa.me/593969008396';
+
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   const lang = locale === 'en' ? 'en' : 'es';
@@ -79,7 +81,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       <section className="wrap section" id="projects">
         <div className="section-head">
           <h2>{t('Proyectos seleccionados', 'Selected work')}</h2>
-          <a className="section-link" href={github+'?tab=repositories'}>{t('Todos en GitHub', 'All on GitHub')} ↗</a>
+          <a className="section-link" href={github+'?tab=repositories'} target="_blank" rel="noopener noreferrer">{t('Todos en GitHub', 'All on GitHub')} <span aria-hidden="true">↗</span></a>
         </div>
         <div className="projects">
           {projects.map((project, index) => <article className={'project project-'+(index === 0 ? 0 : index % 2 ? 1 : 2)}
@@ -105,7 +107,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
                 <ul>{project.features[lang].map(feature => <li key={feature}>{feature}</li>)}</ul>
               </details>
               <ul className="tags">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-              <a className="text-link" href={github+'/'+project.repo}>{t('Ver repositorio', 'View repository')} <span className="sr-only">{project.title}</span> ↗</a>
+              <a className="text-link" href={github+'/'+project.repo} target="_blank" rel="noopener noreferrer">{t('Ver repositorio', 'View repository')} <span className="sr-only">{project.title}</span> <span aria-hidden="true">↗</span></a>
             </div>
           </article>)}
         </div>
@@ -193,7 +195,8 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
               <span><strong>{t('Escríbeme por correo','Send me an email')}</strong><span>{email}</span></span>
               <span className={closing.contactArrow} aria-hidden="true">↗</span>
             </a>
-            <a className={closing.github} href={github}>{t('Visita mi perfil de GitHub','Visit my GitHub profile')} <span aria-hidden="true">↗</span></a>
+            <a className={closing.contactOption} href={whatsapp} target="_blank" rel="noopener noreferrer">{t('Hablemos por WhatsApp','Chat on WhatsApp')} <span aria-hidden="true">↗</span></a>
+            <a className={closing.contactOption} href={github} target="_blank" rel="noopener noreferrer">{t('Visita mi perfil de GitHub','Visit my GitHub profile')} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
