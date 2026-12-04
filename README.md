@@ -4,6 +4,7 @@ Desarrollador de software y estudiante de Ingeniería de Software en la Universi
 
 - **Portafolio:** [andriu-dex.vercel.app](https://andriu-dex.vercel.app)
 - **Currículum:** [Español](https://andriu-dex.vercel.app/cv/es) · [English](https://andriu-dex.vercel.app/cv/en)
+- **LinkedIn:** [linkedin.com/in/andriu-dex](https://www.linkedin.com/in/andriu-dex)
 - **Contacto:** andriudex@gmail.com
 
 ## Proyectos destacados
