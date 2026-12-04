@@ -96,7 +96,9 @@
 .email { background: var(--orange); color: #211331; padding-block: 16px; font-size: clamp(.95rem,1.4vw,1.11rem); }
 .email:hover { background: #ffc09a; }
 .email strong { display: block; margin-bottom: 4px; }
-.email span span { overflow-wrap: anywhere; font-size: .91em; }
+.emailAddress { overflow-wrap: anywhere; font-size: .91em; }
+.contactLabel { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.contactIcon { flex: 0 0 20px; width: 20px; height: 20px; }
 .contactArrow {
   display: grid;
   place-items: center;
