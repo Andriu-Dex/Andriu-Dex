@@ -189,7 +189,10 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
               <Field label="Perfil de LinkedIn" type="url" value={profile.linkedin ?? ''} change={linkedin=>updateProfile({linkedin})} optional/>
               <Field label="Sitio del portafolio" type="url" value={profile.website ?? ''} change={website=>updateProfile({website})} optional/>
             </div>
-            <Field label="Ubicación" value={profile.location ?? ''} change={location=>updateProfile({location})} optional/>
+            <div className="editor-pair">
+              <Field label="Ubicación" value={profile.location ?? ''} change={location=>updateProfile({location})} optional/>
+              <Field label="Teléfono (CV y portada)" type="tel" value={profile.phone ?? ''} change={phone=>updateProfile({phone})} optional/>
+            </div>
             <Translation label="Rol profesional" value={profile.role} change={role=>updateProfile({role})}/>
             <Translation label="Presentación" value={profile.intro} change={intro=>updateProfile({intro})} multiline/>
             <Translation label="Sobre mí" value={profile.bio} change={bio=>updateProfile({bio})} multiline/>
@@ -203,6 +206,7 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
                   <Field label="Repositorio de GitHub" value={project.repo} change={repo=>update({...project,repo})}/></div>
                 <div className="editor-pair"><Field label="Símbolo de portada" value={project.symbol} change={symbol=>update({...project,symbol})}/>
                   <Field label="Demo en línea" type="url" value={project.demo ?? ''} change={demo=>update({...project,demo})} optional/></div>
+                <Field label="Captura para el portafolio impreso (ruta en public, p. ej. /projects/dexflow.webp)" value={project.image ?? ''} change={image=>update({...project,image})} optional/>
                 <label><input type="checkbox" checked={project.inResume !== false} onChange={event=>update({...project,inResume:event.target.checked})}/> <span>Incluir en el CV</span></label>
                 <Translation label="Flujo de trabajo" value={project.workflow} change={workflow=>update({...project,workflow})}/>
                 <Translation label="Subtítulo" value={project.summary} change={summary=>update({...project,summary})}/>

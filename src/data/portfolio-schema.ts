@@ -17,6 +17,7 @@ export const portfolioSchema = z.object({
     linkedin: z.string().regex(/^https:\/\/(?:www\.)?linkedin\.com\/in\/[\w%-]+\/?$/).or(blank).optional(),
     website: optionalLink,
     location: line(120).or(blank).optional(),
+    phone: z.string().trim().regex(/^\+?[\d ()-]{7,20}$/).or(blank).optional(),
     photo: z.string().regex(/^(?:\/(?:uploads\/[a-zA-Z0-9_.-]+|profile\.webp))?$/),
     role: localized(150),
     intro: localized(440),
@@ -38,6 +39,8 @@ export const portfolioSchema = z.object({
     features: z.object({es: details, en: details}), tags, demo: optionalLink,
     // false keeps the project on the website only.
     inResume: z.boolean().optional(),
+    // Screenshot for the printed portfolio, served from public/projects.
+    image: z.string().regex(/^\/projects\/[a-zA-Z0-9_-]+\.(?:webp|jpe?g|png)$/).or(blank).optional(),
   })).max(24).refine(items => new Set(items.map(project => project.repo.toLowerCase())).size === items.length, {
     message: 'Los repositorios de los proyectos deben ser distintos.',
   }),

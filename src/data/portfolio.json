@@ -7,6 +7,7 @@
     "linkedin": "https://www.linkedin.com/in/andriu-dex",
     "website": "https://andriu-dex.vercel.app",
     "location": "Ambato, Ecuador",
+    "phone": "+593 96 900 8396",
     "photo": "/uploads/retrato-9c72d5e1-7f93-4898-a7dc-47c75f81d35a.webp",
     "role": {
       "es": "Desarrollador de software",
@@ -183,7 +184,8 @@
       "tags": [
         "TypeScript",
         "Docker"
-      ]
+      ],
+      "image": "/projects/caseflow-ai.webp"
     },
     {
       "title": "UTAPED",
@@ -216,7 +218,8 @@
         "Spring Boot",
         "PostgreSQL",
         "Docker"
-      ]
+      ],
+      "image": "/projects/utaped.webp"
     },
     {
       "title": "GeoRutex",
@@ -282,7 +285,8 @@
         "TypeScript",
         "PostgreSQL"
       ],
-      "demo": "https://devnova-blog-platform.vercel.app"
+      "demo": "https://devnova-blog-platform.vercel.app",
+      "image": "/projects/devnova.webp"
     },
     {
       "title": "FaceNexus",
@@ -349,7 +353,8 @@
         "Express",
         "PostgreSQL"
       ],
-      "demo": "https://dexflow.vercel.app"
+      "demo": "https://dexflow.vercel.app",
+      "image": "/projects/dexflow.webp"
     },
     {
       "title": "AcademicEvents",
@@ -383,7 +388,8 @@
         "Express",
         "PostgreSQL"
       ],
-      "demo": "https://academic-events-self.vercel.app"
+      "demo": "https://academic-events-self.vercel.app",
+      "image": "/projects/academic-events.webp"
     }
   ]
 }

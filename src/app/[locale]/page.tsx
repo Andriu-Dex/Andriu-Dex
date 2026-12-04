@@ -165,6 +165,13 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
                 <a lang="en" href="/cv/en" download aria-label="Download résumé in English">English <span aria-hidden="true">↓</span></a>
               </div>
             </div>
+            <div className={about.resume}>
+              <h3>{t('Carpeta para imprimir','Printable folder')}</h3>
+              <div className={about.downloads}>
+                <a lang="es" href="/folder/es" download aria-label="Descargar carpeta profesional en español">Español <span aria-hidden="true">↓</span></a>
+                <a lang="en" href="/folder/en" download aria-label="Download professional folder in English">English <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
