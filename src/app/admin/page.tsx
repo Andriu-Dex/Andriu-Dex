@@ -15,7 +15,9 @@ export default async function Admin({searchParams}: {searchParams:Promise<{auth?
     <header className={styles.masthead}>
       <Link className={styles.wordmark} href="/es"><span>A/</span> Andriu Dex</Link>
       <div className={styles.headerActions}>
-        <Link href="/es">Ver portafolio ↗</Link>
+        <Link className={styles.portfolioLink} href="/es">
+          Ver portafolio <span aria-hidden="true">↗</span>
+        </Link>
         {session?.mode === 'github' && <form action="/api/admin/logout" method="post"><button type="submit">Cerrar sesión</button></form>}
       </div>
     </header>

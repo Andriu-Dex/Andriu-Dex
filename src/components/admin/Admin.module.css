@@ -16,6 +16,21 @@
 .wordmark { font-weight: 750; white-space: nowrap; }
 .wordmark span { padding: 5px 8px; background: var(--orange); color: var(--ink); border-radius: 5px; }
 .headerActions { flex-wrap: wrap; justify-content: flex-end; font-size: .86rem; }
+.portfolioLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 750;
+  white-space: nowrap;
+}
+.portfolioLink:hover { background: #ffc29c; }
+.portfolioLink:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 .headerActions button { color: white; background: transparent; border: 1px solid #aaa7f2; border-radius: 6px; padding: 6px 9px; cursor: pointer; }
 .workspace { width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding-block: 46px 66px; }
 .intro { margin-bottom: 32px; }
