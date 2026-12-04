@@ -26,7 +26,7 @@ export const HeroSection: React.FC<IHeroSectionProps> = ({ personalInfo }) => {
         <div className={styles.heroTextContainer}>
           <div className={styles.heroGreeting}>
             <span className={styles.heroWave}>👋</span>
-            <span>Hello, I'm</span>
+            <span>Hello, I’m</span>
           </div>
 
           <h1 className={styles.heroName}>{personalInfo.name}</h1>

@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Acerca de",
+    "projects": "Proyectos",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "greeting": "¡Hola! Soy",
+    "title": "Desarrollador Full Stack",
+    "subtitle": "Especializado en crear experiencias web modernas y funcionales",
+    "cta": "Ver mi trabajo",
+    "download_cv": "Descargar CV"
+  },
+  "about": {
+    "title": "Acerca de mí",
+    "description": "Desarrollador apasionado con experiencia en tecnologías modernas",
+    "skills": "Habilidades",
+    "experience": "Experiencia"
+  },
+  "projects": {
+    "title": "Mis Proyectos",
+    "featured": "Destacados",
+    "all": "Todos",
+    "view_project": "Ver proyecto",
+    "view_code": "Ver código"
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "¡Trabajemos juntos!",
+    "name": "Nombre",
+    "email": "Email",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "success": "¡Mensaje enviado correctamente!",
+    "error": "Error al enviar el mensaje"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "retry": "Reintentar"
+  }
+}

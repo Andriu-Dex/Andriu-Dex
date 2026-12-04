@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { IContactInfo } from "@/types/portfolio";
 import styles from "./ContactSection.module.css";
 
@@ -18,7 +18,7 @@ interface IFormData {
 export const ContactSection: React.FC<IContactSectionProps> = ({
   contactInfo,
 }) => {
-  const [isClient, setIsClient] = useState(false);
+
   const [formData, setFormData] = useState<IFormData>({
     name: "",
     email: "",
@@ -31,9 +31,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
     "idle" | "success" | "error"
   >("idle");
 
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
+
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -52,7 +50,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
 
       setSubmitStatus("success");
       setFormData({ name: "", email: "", subject: "", message: "" });
-    } catch (error) {
+    } catch {
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
@@ -139,7 +137,7 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
           <h2 className={styles.contactTitle}>Get In Touch</h2>
           <div className={styles.contactTitleUnderline}></div>
           <p className={styles.contactSubtitle}>
-            Have a project in mind or want to collaborate? I'd love to hear from
+            Have a project in mind or want to collaborate? I’d love to hear from
             you!
           </p>
         </div>
@@ -147,9 +145,9 @@ export const ContactSection: React.FC<IContactSectionProps> = ({
         <div className={styles.contactGrid}>
           {/* Contact Information */}
           <div className={styles.contactInfo}>
-            <h3 className={styles.contactInfoTitle}>Let's Connect</h3>
+            <h3 className={styles.contactInfoTitle}>Let’s Connect</h3>
             <p className={styles.contactInfoDescription}>
-              Feel free to reach out through any of these channels. I'll get
+              Feel free to reach out through any of these channels. I’ll get
               back to you as soon as possible.
             </p>
 

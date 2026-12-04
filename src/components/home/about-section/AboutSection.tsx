@@ -68,14 +68,14 @@ export const AboutSection: React.FC<IAboutSectionProps> = ({
               <p className={styles.aboutText}>{personalInfo.description}</p>
 
               <p className={styles.aboutText}>
-                I'm passionate about creating efficient, scalable, and
+                I’m passionate about creating efficient, scalable, and
                 user-friendly applications. I enjoy working with modern
                 technologies and constantly learning new skills to stay
                 up-to-date with industry trends.
               </p>
 
               <p className={styles.aboutText}>
-                When I'm not coding, you can find me exploring new technologies,
+                When I’m not coding, you can find me exploring new technologies,
                 contributing to open-source projects, or sharing knowledge with
                 the developer community.
               </p>

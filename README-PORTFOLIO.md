@@ -1,5 +1,37 @@
 # AndriuDex - Developer Portfolio
 
+## Editor del portafolio
+
+El panel en `/admin` permite editar perfil, foto, proyectos, habilidades y experiencia en español e inglés. El sitio público y los PDF usan `src/data/portfolio.json`. El PDF puede previsualizarse con cambios sin guardar.
+
+### Probar localmente
+
+En PowerShell:
+
+```powershell
+$env:ADMIN_LOCAL = "1"
+npm run dev -- -H 127.0.0.1 -p 4194
+```
+
+Abre `http://127.0.0.1:4194/admin`. El acceso local solo se habilita en desarrollo, con ese indicador y una dirección de loopback. Guardar aquí escribe los archivos locales.
+
+### Activar el panel privado en Vercel
+
+1. Conecta Vercel con `Andriu-Dex/Andriu-Dex`. Usa `main` como rama de producción y confirma su URL HTTPS.
+2. En GitHub, registra una GitHub App privada desde **Settings → Developer settings → GitHub Apps**. Usa la URL de producción como página principal y añade `https://TU-DOMINIO/api/admin/callback` como URL de callback. Puedes desactivar los webhooks. Otorga **Contents: Read and write** e instálala solo en `Andriu-Dex/Andriu-Dex`.
+3. Configura estas variables de entorno de **producción** en Vercel y vuelve a desplegar:
+
+   | Variable | Valor |
+   | --- | --- |
+   | `ADMIN_ORIGIN` | Origen HTTPS exacto del sitio, sin barra final |
+   | `GITHUB_CLIENT_ID` | Client ID de la GitHub App |
+   | `GITHUB_CLIENT_SECRET` | Client secret de la GitHub App |
+   | `ADMIN_SESSION_SECRET` | Secreto aleatorio de al menos 32 caracteres. Genera uno con `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` |
+
+4. Abre `/admin` desde el mismo dominio y autoriza tu cuenta `Andriu-Dex`. Comprueba una vista previa y un guardado. El editor publica un commit de contenido en `main` y la integración de Vercel despliega ese commit. La rama debe permitir que la cuenta autorizada escriba contenido. Si la rama cambia mientras editas, el panel pide recargar para evitar sobrescribir cambios.
+
+[Registro de una GitHub App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
+
 Un portafolio moderno y profesional construido con Next.js, React, TypeScript y Tailwind CSS.
 
 ## 🚀 Tecnologías Utilizadas

@@ -1,0 +1,176 @@
+'use client';
+
+import {useEffect,useState,type FormEvent} from 'react';
+import type {ContentLocale, Portfolio} from '@/data/portfolio-schema';
+import {Field,Items,ListField,Translation} from './Fields';
+import styles from './Admin.module.css';
+
+const sections = ['Perfil','Proyectos','Currículum'] as const;
+const bilingual = () => ({es:'',en:''});
+
+export function Workspace({initial,revision,local}: {initial:Portfolio;revision:string;local:boolean}) {
+  const [saved,setSaved] = useState(initial);
+  const [draft,setDraft] = useState(initial);
+  const [sha,setSha] = useState(revision);
+  const [section,setSection] = useState<(typeof sections)[number]>('Perfil');
+  const [photo,setPhoto] = useState<{file:File; url:string}>();
+  const [pdfUrl,setPdfUrl] = useState('');
+  const [language,setLanguage] = useState<ContentLocale>('es');
+  const [operation,setOperation] = useState<'save'|'preview'>();
+  const [message,setMessage] = useState<{text:string;error?:boolean}>();
+  const dirty = Boolean(photo) || JSON.stringify(saved) !== JSON.stringify(draft);
+  const {profile,projects} = draft;
+  const updateProfile = (patch: Partial<Portfolio['profile']>) => setDraft(old=>({...old,profile:{...old.profile,...patch}}));
+
+  useEffect(()=>()=>{if (photo) URL.revokeObjectURL(photo.url);},[photo])
+  useEffect(()=>()=>{if (pdfUrl) URL.revokeObjectURL(pdfUrl);},[pdfUrl]);
+
+  function clearPreview() { setPdfUrl(''); }
+
+  function prepare() {
+    const clean = (values:string[])=>values.map(value=>value.trim()).filter(Boolean);
+    return {
+      profile:{...profile,skills:profile.skills.map(skill=>({...skill,tools:clean(skill.tools)}))},
+      projects:projects.map(project=>({...project,tags:clean(project.tags),features:{es:clean(project.features.es),en:clean(project.features.en)}})),
+    };
+  }
+
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!dirty || operation) return;
+    if (!local && !window.confirm('Se guardará un commit en GitHub y Vercel iniciará un despliegue. ¿Publicar los cambios?')) return;
+    setMessage(undefined);
+    setOperation('save');
+    try {
+      const form = new FormData();
+      form.set('portfolio',JSON.stringify(prepare()));
+      form.set('revision',sha);
+      if (photo) form.set('photo',photo.file);
+      const response = await fetch('/api/admin/content',{method:'POST',body:form});
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message ?? 'No se pudo guardar.');
+      setSha(result.revision);
+      setSaved(result.portfolio);
+      setDraft(result.portfolio);
+      setPhoto(undefined);
+      setMessage({text:local?'Cambios guardados en el proyecto local.':'Cambios guardados en GitHub. El despliegue de Vercel puede tardar unos minutos.'});
+    } catch (error) {
+      setMessage({error:true,text:error instanceof Error ? error.message : 'No se pudo guardar.'});
+    } finally {
+      setOperation(undefined);
+    }
+  }
+
+  async function preview() {
+    setMessage(undefined);
+    setOperation('preview');
+    try {
+      const response = await fetch('/api/admin/preview',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locale:language,portfolio:prepare()}),
+      });
+      if (!response.ok) throw new Error('Completa los campos requeridos para generar la vista previa.');
+      setPdfUrl(URL.createObjectURL(await response.blob()));
+    } catch (error) {
+      setMessage({error:true,text:error instanceof Error ? error.message : 'No se pudo abrir el PDF.'});
+    } finally {
+      setOperation(undefined);
+    }
+  }
+
+  return <div className={styles.workspace}>
+    <div className={styles.intro}>
+      <p className={styles.eyebrow}>{local?'Edición local':'Edición privada'}</p>
+      <h1>Editor del portafolio</h1>
+      <p>Edita tu sitio y genera el currículum con los mismos datos.</p>
+    </div>
+    <div className={styles.layout}>
+      <nav className={styles.tabs} aria-label="Secciones del editor">
+        {sections.map(item=><button type="button" key={item} aria-current={item===section?'page':undefined}
+          onClick={()=>{setSection(item);setMessage(undefined);}}>{item}<span aria-hidden="true">↗</span></button>)}
+      </nav>
+      <form className={styles.form} onSubmit={save} noValidate onChange={clearPreview}>
+        <div className={styles.heading}><h2>{section}</h2><span>{dirty?'Cambios pendientes':'Al día'}</span></div>
+        <fieldset className={styles.fields} disabled={Boolean(operation)}>
+          <section hidden={section!=='Perfil'} className={styles.section}>
+            <div className={styles.photo}>
+              <div className={styles.avatar}
+                style={photo?.url || profile.photo ? {backgroundImage:`url("${photo?.url || profile.photo}")`} : undefined}
+                role="img" aria-label={photo || profile.photo ? 'Foto de perfil' : 'Silueta de perfil'}>
+                {!photo && !profile.photo && <span aria-hidden="true">AD</span>}
+              </div>
+              <div>
+                <label><span>Foto de perfil</span><input type="file" accept="image/jpeg,image/png,image/webp"
+                  onChange={event=>{const file=event.target.files?.[0];setPhoto(file ? {file,url:URL.createObjectURL(file)} : undefined);event.target.value='';}}/></label>
+                <p>JPEG, PNG o WebP de hasta 2 MB.</p>
+                {(photo || profile.photo) && <button type="button" onClick={()=>{setPhoto(undefined);updateProfile({photo:''});}}>Quitar foto</button>}
+              </div>
+            </div>
+            <Field label="Nombre público" value={profile.name} change={name=>updateProfile({name})}/>
+            <div className="editor-pair">
+              <Field label="Correo público" type="email" value={profile.email} change={email=>updateProfile({email})}/>
+              <Field label="Perfil de GitHub" type="url" value={profile.github} change={github=>updateProfile({github})}/>
+            </div>
+            <Translation label="Rol profesional" value={profile.role} change={role=>updateProfile({role})}/>
+            <Translation label="Presentación" value={profile.intro} change={intro=>updateProfile({intro})} multiline/>
+            <Translation label="Sobre mí" value={profile.bio} change={bio=>updateProfile({bio})} multiline/>
+          </section>
+          <section hidden={section!=='Proyectos'} className={styles.section}>
+            <Items title="Proyectos del portafolio" items={projects} heading={project=>project.title}
+              create={()=>({title:'',repo:'',symbol:'↗',workflow:bilingual(),summary:bilingual(),description:bilingual(),features:{es:[],en:[]},tags:[]})}
+              change={projects=>{setDraft({...draft,projects});clearPreview();}}>
+              {(project,update)=><>
+                <div className="editor-pair"><Field label="Nombre" value={project.title} change={title=>update({...project,title})}/>
+                  <Field label="Repositorio de GitHub" value={project.repo} change={repo=>update({...project,repo})}/></div>
+                <Field label="Símbolo de portada" value={project.symbol} change={symbol=>update({...project,symbol})}/>
+                <Translation label="Flujo de trabajo" value={project.workflow} change={workflow=>update({...project,workflow})}/>
+                <Translation label="Subtítulo" value={project.summary} change={summary=>update({...project,summary})}/>
+                <Translation label="Descripción" value={project.description} change={description=>update({...project,description})} multiline/>
+                <ListField label="Tecnologías" value={project.tags} change={tags=>update({...project,tags})}/>
+                <div className="editor-pair">
+                  <ListField label="Detalles técnicos en español" value={project.features.es} change={es=>update({...project,features:{...project.features,es}})}/>
+                  <ListField label="Detalles técnicos en inglés" value={project.features.en} change={en=>update({...project,features:{...project.features,en}})}/>
+                </div>
+              </>}
+            </Items>
+          </section>
+          <section hidden={section!=='Currículum'} className={styles.section}>
+            <Translation label="Formación" value={profile.education} change={education=>updateProfile({education})}/>
+            <Items title="Experiencia" items={profile.experience} heading={entry=>entry.organization}
+              create={()=>({organization:'',period:'',title:bilingual(),description:bilingual()})}
+              change={experience=>{updateProfile({experience});clearPreview();}}>
+              {(entry,update)=><>
+                <div className="editor-pair"><Field label="Organización" value={entry.organization} change={organization=>update({...entry,organization})}/>
+                <Field label="Período" value={entry.period} change={period=>update({...entry,period})}/></div>
+                <Translation label="Puesto" value={entry.title} change={title=>update({...entry,title})}/>
+                <Translation label="Descripción" value={entry.description} change={description=>update({...entry,description})} multiline/>
+              </>}
+            </Items>
+            <Items title="Habilidades" items={profile.skills} heading={skill=>skill.title.es}
+              create={()=>({title:bilingual(),description:bilingual(),tools:[]})}
+              change={skills=>{updateProfile({skills});clearPreview();}}>
+              {(skill,update)=><>
+                <Translation label="Grupo" value={skill.title} change={title=>update({...skill,title})}/>
+                <Translation label="Descripción" value={skill.description} change={description=>update({...skill,description})} multiline/>
+                <ListField label="Tecnologías" value={skill.tools} change={tools=>update({...skill,tools})}/>
+              </>}
+            </Items>
+            <div className={styles.previewControls}>
+              <label><span>Idioma del PDF</span><select value={language} onChange={event=>setLanguage(event.target.value==='en'?'en':'es')}>
+                <option value="es">Español</option><option value="en">Inglés</option>
+              </select></label>
+              <button type="button" onClick={preview}>{operation==='preview'?'Generando…':'Previsualizar CV'}</button>
+              {pdfUrl && <a href={pdfUrl} target="_blank" rel="noreferrer">Abrir PDF ↗</a>}
+            </div>
+            {pdfUrl && <iframe className={styles.preview} title="Vista previa del currículum" src={pdfUrl}/>}
+          </section>
+        </fieldset>
+        <div className={styles.save}>
+          {message && <p role={message.error?'alert':'status'}>{message.text}</p>}
+          <button className={styles.primary} type="submit" disabled={!dirty || Boolean(operation)}>
+            {operation==='save'?'Guardando…':local?'Guardar cambios':'Publicar cambios'}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>;
+}

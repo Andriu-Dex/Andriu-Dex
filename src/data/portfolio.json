@@ -1,0 +1,170 @@
+{
+  "profile": {
+    "name": "Andriu Dex",
+    "email": "andriudex@gmail.com",
+    "github": "https://github.com/Andriu-Dex",
+    "photo": "",
+    "role": {
+      "es": "Desarrollador de software",
+      "en": "Software developer"
+    },
+    "intro": {
+      "es": "Diseño y construyo aplicaciones web, desde la interfaz hasta los datos que la hacen funcionar.",
+      "en": "I design and build web apps, from the interface to the data that powers it."
+    },
+    "education": {
+      "es": "Estudiante de Ingeniería de Software",
+      "en": "Software engineering student"
+    },
+    "bio": {
+      "es": "Me interesa cómo se conectan las decisiones de diseño con lo que ocurre detrás de una pantalla. En mis proyectos he explorado la trazabilidad de requisitos, el seguimiento de recorridos por GPS y los flujos de revisión editorial.",
+      "en": "I’m interested in how design decisions connect with what happens behind a screen. My projects explore requirements traceability, GPS route monitoring and editorial review workflows."
+    },
+    "experience": [],
+    "skills": [
+      {
+        "title": {
+          "es": "Frontend",
+          "en": "Frontend"
+        },
+        "description": {
+          "es": "Interfaces web y publicación de contenido.",
+          "en": "Web interfaces and content publishing."
+        },
+        "tools": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "CSS"
+        ]
+      },
+      {
+        "title": {
+          "es": "Backend",
+          "en": "Backend"
+        },
+        "description": {
+          "es": "Datos, permisos y lógica de aplicación.",
+          "en": "Data, permissions and application logic."
+        },
+        "tools": [
+          "Node.js",
+          "Python",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "title": {
+          "es": "Herramientas",
+          "en": "Tooling"
+        },
+        "description": {
+          "es": "Control de versiones y entornos reproducibles.",
+          "en": "Version control and repeatable environments."
+        },
+        "tools": [
+          "Git",
+          "GitHub",
+          "Docker"
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "CASEFlow AI",
+      "repo": "caseflow-ai",
+      "tags": [
+        "TypeScript",
+        "Docker"
+      ],
+      "features": {
+        "es": [
+          "Organiza requisitos, diseño y generación de aplicaciones en un flujo con trazabilidad.",
+          "Admite varios proyectos y espacios de trabajo. La integración con proveedores de IA es opcional."
+        ],
+        "en": [
+          "Connects requirements, design and application generation in a traceable workflow.",
+          "Supports multiple projects and workspaces. Integration with AI providers is optional."
+        ]
+      },
+      "workflow": {
+        "es": "Requisitos → Diseño → Código",
+        "en": "Requirements → Design → Code"
+      },
+      "symbol": "ƒ",
+      "summary": {
+        "es": "Del requisito al software",
+        "en": "From requirements to software"
+      },
+      "description": {
+        "es": "Plataforma de ingeniería que conecta requisitos, diseño y generación de aplicaciones con trazabilidad entre etapas.",
+        "en": "An engineering platform connecting requirements, design and application generation with traceability across stages."
+      }
+    },
+    {
+      "title": "GeoRutex",
+      "repo": "georutex",
+      "tags": [
+        "Python",
+        "Odoo",
+        "PostgreSQL"
+      ],
+      "features": {
+        "es": [
+          "Recibe posiciones GPS desde Traccar Client y las vincula a recorridos programados.",
+          "Calcula puntualidad, paradas, desvíos y pérdidas de señal para el panel de análisis."
+        ],
+        "en": [
+          "Receives coordinates from Traccar Client and associates them with scheduled routes.",
+          "Computes punctuality, stops, deviations and signal losses for the analytics dashboard."
+        ]
+      },
+      "workflow": {
+        "es": "GPS → Rutas → Indicadores",
+        "en": "GPS → Routes → Metrics"
+      },
+      "symbol": "⌖",
+      "summary": {
+        "es": "Inteligencia de rutas",
+        "en": "Route intelligence"
+      },
+      "description": {
+        "es": "Seguimiento GPS de flotas para evaluar puntualidad, paradas y desvíos en recorridos programados.",
+        "en": "GPS fleet monitoring for evaluating punctuality, stops and deviations on scheduled routes."
+      }
+    },
+    {
+      "title": "DevNova",
+      "repo": "devnova-blog-platform",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL"
+      ],
+      "features": {
+        "es": [
+          "Permite redactar en Markdown y enviar artículos a revisión antes de publicar.",
+          "Distingue permisos de autores y administradores. Integra PostgreSQL y Cloudinary."
+        ],
+        "en": [
+          "Lets authors write in Markdown and submit articles for review before publication.",
+          "Separates author and administrator permissions. Integrates PostgreSQL and Cloudinary."
+        ]
+      },
+      "workflow": {
+        "es": "Borrador → Revisión → Publicación",
+        "en": "Draft → Review → Publication"
+      },
+      "symbol": "N.",
+      "summary": {
+        "es": "Publicación editorial",
+        "en": "Editorial publishing"
+      },
+      "description": {
+        "es": "Blog institucional con edición en Markdown, revisión de artículos y permisos para autores y administradores.",
+        "en": "An institutional blog with Markdown editing, article review and separate author and administrator roles."
+      }
+    }
+  ]
+}
