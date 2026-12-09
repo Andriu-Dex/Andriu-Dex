@@ -56,6 +56,11 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
               <a className="button outline" href={cv} download>{t('Descargar CV', 'Download résumé')} <span aria-hidden="true">↧</span></a>
               <ResumePreview locale={lang}/>
             </div>
+            <dl className="hero-facts">
+              <div><dt>{projects.length}</dt><dd>{t('proyectos publicados','published projects')}</dd></div>
+              <div><dt>{profile.experience.length}</dt><dd>{t('sistemas para organizaciones reales','systems for real organizations')}</dd></div>
+              <div><dt>{projects.filter(project => project.demo).length}</dt><dd>{t('demos en línea','live demos')}</dd></div>
+            </dl>
           </div>
           {projects.length > 0 && (
             <aside className="work-index" aria-labelledby="work-index-heading">
@@ -65,7 +70,8 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
                   {projects.slice(0,3).map(project => (
                     <li key={project.repo}>
                       <a href={'#project-'+project.repo}>
-                        <span>
+                        {project.image && <Image className="index-thumb" src={project.image} alt="" width={160} height={100} sizes="80px"/>}
+                        <span className="index-text">
                           <strong>{project.title}</strong>
                           <span className="index-summary">{project.summary[lang]}</span>
                         </span>
@@ -88,7 +94,19 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div className="projects">
           {projects.map((project, index) => <article className={'project project-'+(index === 0 ? 0 : index % 2 ? 1 : 2)}
             id={'project-'+project.repo} key={project.repo} data-project={project.repo} tabIndex={-1}>
-            <div className="project-art">
+            {project.image ? <div className="project-art project-shot">
+              <div className="browser">
+                <div className="browser-bar" aria-hidden="true">
+                  <i/><i/><i/>
+                  <span>{(project.demo || github+'/'+project.repo).replace(/^https:\/\/(www\.)?/,'')}</span>
+                </div>
+                <Image src={project.image} alt={t('Captura de ','Screenshot of ')+project.title}
+                  width={1600} height={900} sizes={index === 0 ? '(max-width: 760px) 100vw, 640px' : '(max-width: 760px) 100vw, 560px'}/>
+              </div>
+              <ol className="flow-chips" aria-label={t('Flujo de trabajo', 'Workflow')}>
+                {project.workflow[lang].split('→').map((step, position) => <li key={position}>{step.trim()}</li>)}
+              </ol>
+            </div> : <div className="project-art">
               <div className="project-mark" aria-hidden="true"><i/><i/><i/></div>
               <div className="project-flow">
                 <p>{t('Flujo de trabajo', 'Workflow')}</p>
@@ -98,7 +116,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
                   ))}
                 </ol>
               </div>
-            </div>
+            </div>}
             <div className="project-body">
               {index === 0 && <p className="project-featured">{t('Proyecto destacado', 'Featured project')}</p>}
               <h3>{project.title}</h3>
@@ -109,8 +127,10 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
                 <ul>{project.features[lang].map(feature => <li key={feature}>{feature}</li>)}</ul>
               </details>
               <ul className="tags">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+              <div className="project-links">
               {project.demo && <a className="text-link" href={project.demo} target="_blank" rel="noopener noreferrer">{t('Ver demo', 'Live demo')} <span className="sr-only">{project.title}</span> <span aria-hidden="true">↗</span></a>}
               <a className="text-link" href={github+'/'+project.repo} target="_blank" rel="noopener noreferrer">{t('Ver repositorio', 'View repository')} <span className="sr-only">{project.title}</span> <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </article>)}
         </div>

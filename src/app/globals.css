@@ -259,7 +259,73 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.55rem); letter-spacing: -.05em; line-height
 .project-body p { color: var(--muted); line-height: 1.62; }
 .project-body .project-summary { font-weight: 700; color: var(--ink); }
 .project-body .project-featured { font-size: .83rem; font-weight: 750; color: #4a3ca2; }
-.project-body a { margin-top: auto; }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.project-links a:first-child:not(:only-child) { background: #2a1f86; border-color: #2a1f86; color: #fff; }
+.project-links a:first-child:not(:only-child):hover { background: #3a2bb0; }
+
+/* Screenshot mockup for projects that have an image. */
+/* Same art height across a row so screenshot and illustrated cards line up. */
+.project:not(.project-0) .project-art { height: 290px; min-height: 0; }
+.project:not(.project-0) .browser img { max-height: 190px; }
+.project-shot { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 16px; }
+.project-shot::before { opacity: .35; }
+[data-project="dexflow"] .project-art { color: #e8e3ff; background: radial-gradient(circle at 85% 15%, #5d48d6 0 18%, transparent 45%), #1b1452; }
+[data-project="AcademicEvents"] .project-art { color: #7a2440; background: repeating-linear-gradient(135deg, #ffe1ea 0 34px, #f6bccd 35px 36px), #ffe1ea; }
+.browser {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 22px 44px #110b4a40, 0 0 0 1px #ffffff55;
+  transition: transform .35s ease;
+}
+.project:hover .browser { transform: translateY(-4px); }
+.browser-bar { display: flex; align-items: center; gap: 6px; padding: 8px 11px; background: #efecf9; border-bottom: 1px solid #ddd8ef; }
+.browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d4cdea; }
+.browser-bar i:first-child { background: var(--orange); }
+.browser-bar span {
+  flex: 1;
+  min-width: 0;
+  margin-left: 8px;
+  padding: 3px 10px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #fff;
+  color: #6b6890;
+  font-size: .72rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.browser img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: cover; object-position: top left; }
+.project-0 .browser img { max-height: 340px; }
+.flow-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.flow-chips li {
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #ffffffe6;
+  color: #211b42;
+  font-size: .8rem;
+  font-weight: 750;
+  box-shadow: 0 3px 10px #110b4a1f;
+}
+.flow-chips li:not(:last-child)::after { content: "→"; margin-left: 8px; color: #8f86c4; }
+.project-0 .flow-chips li:last-child { background: var(--orange); }
+
+/* Hero quick facts and index thumbnails. */
+.hero-facts { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 34px 0 0; padding-top: 22px; border-top: 1px solid #b0a5ed45; }
+.hero-facts div { display: flex; align-items: baseline; gap: 9px; }
+.hero-facts dt { font-size: 1.9rem; font-weight: 800; letter-spacing: -.05em; color: var(--orange); }
+.hero-facts dd { margin: 0; max-width: 17ch; color: #cfc8f2; font-size: .85rem; line-height: 1.25; }
+.work-index a { justify-content: flex-start; }
+.index-text { flex: 1; min-width: 0; }
+.index-thumb {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 46px;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 6px;
+  border: 1px solid #a893f1;
+}
 .tags { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 4px 0; gap: 7px; }
 .tags li { border: 1px solid #dad1f3; background: #f2edfd; border-radius: 6px; padding: 5px 8px; font-size: .81rem; color: #34296e; }
 .project-details { width: 100%; padding-block: 9px; border-top: 1px solid var(--line); }
@@ -339,6 +405,8 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.55rem); letter-spacing: -.05em; line-height
   .intro h1 { font-size: clamp(4.35rem, 15vw, 7.3rem); }
   .work-index { max-width: 560px; }
   .project-0 .project-art { min-height: 215px; }
+  .index-thumb { display: none; }
+  .project:not(.project-0) .project-art { height: auto; min-height: 213px; }
   .section-head { align-items: flex-start; flex-direction: column; }
   .section, .project { scroll-margin-top: 107px; }
 }
