@@ -13,7 +13,7 @@ export default async function Admin({searchParams}: {searchParams:Promise<{auth?
   const snapshot = session && await readPortfolio(session).catch(() => null);
   return <main className={styles.shell}>
     <header className={styles.masthead}>
-      <Link className={styles.wordmark} href="/es"><span>A/</span> Andriu Dex</Link>
+      <Link className={styles.wordmark} href="/es"><span>AD</span> Andriu Dex</Link>
       <div className={styles.headerActions}>
         <Link className={styles.portfolioLink} href="/es" target="_blank" rel="noopener noreferrer">
           Ver portafolio <span aria-hidden="true">↗</span>

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import {profile, projects} from '@/data/content';
 import {Icon} from './Icon';
 import {ResumePreview} from './ResumePreview';
+import {ThemeToggle} from './ThemeToggle';
 
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
@@ -50,10 +51,13 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <nav aria-label={t('Navegación principal', 'Main navigation')}>
           {navigation.map(([id, label]) => <a key={id} href={'#'+id}>{label}</a>)}
         </nav>
+        <div className="header-tools">
+        <ThemeToggle label={t('Cambiar entre modo claro y oscuro', 'Switch between light and dark mode')}/>
         <div className="language-switch" role="group" aria-label={t('Idioma del portafolio', 'Portfolio language')}>
           {/* Plain links: a full reload keeps <html lang> in sync with the route. */}
           {(['es', 'en'] as const).map(code => <a key={code} href={'/'+code} hrefLang={code} lang={code}
             aria-label={code === 'es' ? 'Español' : 'English'} aria-current={code === lang ? 'page' : undefined}>{code.toUpperCase()}</a>)}
+        </div>
         </div>
       </div>
     </header>

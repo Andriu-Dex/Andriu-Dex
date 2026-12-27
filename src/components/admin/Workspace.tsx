@@ -3,6 +3,7 @@
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import type {ContentLocale, Portfolio} from '@/data/portfolio-schema';
 import {Field,Items,ListField,Translation} from './Fields';
+import {PhotoCropper} from './PhotoCropper';
 import styles from './Admin.module.css';
 
 const sections = ['Perfil','Proyectos','Currículum'] as const;
@@ -13,7 +14,10 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
   const [draft,setDraft] = useState(initial);
   const [sha,setSha] = useState(revision);
   const [section,setSection] = useState<(typeof sections)[number]>('Perfil');
-  const [photo,setPhoto] = useState<{file:File; url:string}>();
+  const [photo,setPhoto] = useState<{file:File; url:string; source:string}>();
+  const [cropSource,setCropSource] = useState('');
+  // A just-published photo is not served until the deployment ends, so keep showing the local copy.
+  const [published,setPublished] = useState<{path:string; url:string; source:string}>();
   const [pdfUrl,setPdfUrl] = useState('');
   const previewDialog = useRef<HTMLDialogElement>(null);
   const [compact,setCompact] = useState(false);
@@ -23,6 +27,8 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
   const [message,setMessage] = useState<{text:string;error?:boolean}>();
   const dirty = Boolean(photo) || JSON.stringify(saved) !== JSON.stringify(draft);
   const {profile,projects} = draft;
+  const recent = published?.path === profile.photo ? published : undefined;
+  const photoUrl = photo?.url || recent?.url || profile.photo;
   const updateProfile = (patch: Partial<Portfolio['profile']>) => setDraft(old=>({...old,profile:{...old.profile,...patch}}));
 
   useEffect(()=>()=>{if (photo) URL.revokeObjectURL(photo.url);},[photo])
@@ -69,6 +75,7 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
       const response = await fetch('/api/admin/content',{method:'POST',body:form});
       const result = await response.json();
       if (!response.ok) throw new Error(result.message ?? 'No se pudo guardar.');
+      if (photo) setPublished({path:result.portfolio.profile.photo,url:URL.createObjectURL(photo.file),source:photo.source});
       setSha(result.revision);
       setSaved(result.portfolio);
       setDraft(result.portfolio);
@@ -102,6 +109,12 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
     }
   }
 
+  function applyCrop(file: File) {
+    setPhoto({file,url:URL.createObjectURL(file),source:cropSource});
+    setCropSource('');
+    clearPreview();
+  }
+
   const previewControls = (<div className={styles.siteControls}>
           <label>Idioma <select value={siteLanguage} onChange={event=>setSiteLanguage(event.target.value==='en'?'en':'es')}>
             <option value="es">Español</option><option value="en">Inglés</option>
@@ -122,8 +135,8 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
             <p>{profile.intro[siteLanguage]}</p>
           </div>
           <div className={styles.sampleBody}>
-            {(photo?.url || profile.photo) && <div className={styles.avatar} role="img" aria-label="Foto de perfil"
-              style={{backgroundImage:`url("${photo?.url || profile.photo}")`}}/>}
+            {photoUrl && <div className={styles.avatar} role="img" aria-label="Foto de perfil"
+              style={{backgroundImage:`url("${photoUrl}")`}}/>}
             <p>{profile.bio[siteLanguage]}</p>
             {projects.map((project,index)=><article key={index}>
               <strong>{project.title || 'Nuevo proyecto'}</strong>
@@ -135,6 +148,7 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
         </div>);
 
   return <div className={styles.workspace}>
+    {cropSource && <PhotoCropper src={cropSource} onApply={applyCrop} onCancel={()=>setCropSource('')}/>}
     <div className={styles.intro}>
       <p className={styles.eyebrow}>{local?'Edición local':'Edición privada'}</p>
       <h1>Editor del portafolio</h1>
@@ -160,19 +174,20 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
           <section hidden={section!=='Perfil'} className={styles.section}>
             <div className={styles.photo}>
               <div className={styles.avatar}
-                style={photo?.url || profile.photo ? {backgroundImage:`url("${photo?.url || profile.photo}")`} : undefined}
+                style={photoUrl ? {backgroundImage:`url("${photoUrl}")`} : undefined}
                 role="img" aria-label={photo || profile.photo ? 'Foto de perfil' : 'Silueta de perfil'}>
                 {!photo && !profile.photo && <span aria-hidden="true">AD</span>}
               </div>
               <div>
                 <h3>Foto de perfil</h3>
-                <p>{photo?.file.name || 'JPEG, PNG o WebP de hasta 2 MB.'}</p>
+                <p>{photo ? 'Foto ajustada, pendiente de guardar.' : 'JPEG, PNG o WebP.'}</p>
                 <div className={styles.photoActions}>
                   <label className={styles.fileButton}>
                     <span>{photo || profile.photo ? 'Cambiar foto' : 'Subir foto'}</span>
                     <input type="file" accept="image/jpeg,image/png,image/webp"
-                      onChange={event=>{const file=event.target.files?.[0];if (file) setPhoto({file,url:URL.createObjectURL(file)});event.target.value='';}}/>
+                      onChange={event=>{const file=event.target.files?.[0];if (file) setCropSource(URL.createObjectURL(file));event.target.value='';}}/>
                   </label>
+                  {photoUrl && <button type="button" onClick={()=>setCropSource(photo?.source || recent?.source || photoUrl)}>Ajustar</button>}
                   {(photo || profile.photo) && <button type="button" onClick={()=>{setPhoto(undefined);updateProfile({photo:''});}}>Quitar foto</button>}
                 </div>
               </div>

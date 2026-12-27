@@ -9,15 +9,15 @@ import type {ContentLocale, Portfolio} from '@/data/portfolio-schema';
 type Document = PDFKit.PDFDocument;
 type Project = Portfolio['projects'][number];
 
-const ink = '#171533';
-const navy = '#191353';
-const accent = '#3023a0';
-const lilac = '#e5dbff';
-const orange = '#ff9d65';
-const muted = '#45435e';
-const rule = '#ded8ef';
-const soft = '#f5f2ff';
-const pill = '#e9e3ff';
+const ink = '#0d2029';
+const navy = '#0a2a36';
+const accent = '#0f766e';
+const mist = '#cdeeea';
+const highlight = '#2dd4bf';
+const muted = '#45606a';
+const rule = '#d3e4e6';
+const soft = '#eef8f8';
+const pill = '#dff3f1';
 const margin = 46;
 const pageWidth = 595.28;
 const width = pageWidth-margin*2;
@@ -44,8 +44,8 @@ async function preparePortrait(path: string, draft?: File) {
     const {format} = await image.metadata();
     if (format !== 'jpeg' && format !== 'png' && format !== 'webp') return null;
 
-    return await image.rotate().resize(360,360,{fit:'cover',position:'attention'})
-      .flatten({background:'#f7f2ff'}).jpeg({quality:88}).toBuffer();
+    return await image.rotate().resize(360,360,{fit:'cover',position:'top'})
+      .flatten({background:'#d7f0ee'}).jpeg({quality:88}).toBuffer();
   } catch {
     return null;
   }
@@ -70,13 +70,13 @@ function drawPortrait(doc: Document, x: number, y: number, portrait: Buffer | nu
   if (portrait) {
     doc.image(portrait,x-radius,y-radius,{width:radius*2,height:radius*2});
   } else {
-    doc.rect(x-radius,y-radius,radius*2,radius*2).fill('#e7ddff');
-    doc.circle(x,y-13,16).fill('#6252b0');
-    doc.ellipse(x,y+42,35,24).fill('#6252b0');
+    doc.rect(x-radius,y-radius,radius*2,radius*2).fill('#d7f0ee');
+    doc.circle(x,y-13,16).fill('#0f766e');
+    doc.ellipse(x,y+42,35,24).fill('#0f766e');
   }
   doc.restore();
-  doc.lineWidth(1).circle(x,y,radius+5).stroke('#bdb0eb');
-  doc.circle(x+43,y-32,6).fill(orange);
+  doc.lineWidth(1).circle(x,y,radius+5).stroke('#5eead4');
+  doc.circle(x+43,y-32,6).fill(highlight);
 }
 
 function createDocument(title: string, author: string) {
@@ -126,7 +126,7 @@ function drawPills(doc: Document, items: string[], x: number, y: number, maxWidt
 }
 
 function sectionLabel(doc: Document, label: string, x: number, y: number, columnWidth: number) {
-  doc.rect(x,y,16,2.4).fill(orange);
+  doc.rect(x,y,16,2.4).fill(highlight);
   doc.font('Helvetica-Bold').fontSize(9.5).fillColor(accent)
     .text(label.toUpperCase(),x+22,y-3.6,{width:columnWidth-22,characterSpacing:1.1,lineBreak:false});
   return y+16;
@@ -163,10 +163,10 @@ async function drawResume(doc: Document, {profile, projects}: Portfolio, locale:
 
   doc.rect(sideBackground,headerHeight,pageWidth-sideBackground,doc.page.height-headerHeight).fill(soft);
   doc.rect(0,0,doc.page.width,headerHeight).fill(navy);
-  doc.rect(margin,28,26,3).fill(orange);
+  doc.rect(margin,28,26,3).fill(highlight);
   doc.font('Helvetica-Bold').fontSize(nameSize).fillColor('#ffffff')
     .text(name,margin,41,{width:headerWidth});
-  doc.font('Helvetica').fontSize(14).fillColor(lilac)
+  doc.font('Helvetica').fontSize(14).fillColor(mist)
     .text(profile.role[locale],{width:headerWidth}).moveDown(.4);
   for (const line of contactLines) {
     doc.fontSize(9.5).text(line.label,{width:headerWidth,link:'href' in line ? line.href : undefined,lineGap:3});
@@ -178,7 +178,7 @@ async function drawResume(doc: Document, {profile, projects}: Portfolio, locale:
     const y = headerHeight/2-qrSize/2-7;
     doc.roundedRect(x-4,y-4,qrSize+8,qrSize+8,4).fill('#ffffff');
     doc.image(await qrCode(profile.website),x,y,{width:qrSize,link:profile.website});
-    doc.font('Helvetica').fontSize(7.5).fillColor(lilac)
+    doc.font('Helvetica').fontSize(7.5).fillColor(mist)
       .text(t('Portafolio','Portfolio'),x-10,y+qrSize+8,{width:qrSize+20,align:'center'});
   }
 
@@ -204,7 +204,7 @@ async function drawResume(doc: Document, {profile, projects}: Portfolio, locale:
       const bodyHeight = doc.font('Helvetica').fontSize(9.2).heightOfString(entry.description[locale],{width:textWidth,lineGap:2});
       ensureSpace(doc,titleHeight+bodyHeight+40);
       const top = doc.y;
-      doc.circle(margin+4,top+5,3.6).fill(index === 0 ? orange : accent);
+      doc.circle(margin+4,top+5,3.6).fill(index === 0 ? highlight : accent);
       doc.font('Helvetica-Bold').fontSize(8).fillColor(muted).text(entry.period,textX,top,{width:textWidth});
       doc.font('Helvetica-Bold').fontSize(10.4).fillColor(ink).text(entry.title[locale],textX,doc.y+2,{width:textWidth});
       doc.font('Helvetica-Bold').fontSize(9).fillColor(accent).text(entry.organization,textX,doc.y+1,{width:textWidth});
@@ -309,16 +309,16 @@ async function drawCover(doc: Document, {profile}: Portfolio, locale: ContentLoc
   const bandHeight = 380;
 
   doc.rect(0,0,pageWidth,bandHeight).fill(navy);
-  doc.save().rect(0,0,pageWidth,bandHeight).clip().lineWidth(1.2).strokeColor('#3a2aa4');
+  doc.save().rect(0,0,pageWidth,bandHeight).clip().lineWidth(1.2).strokeColor('#17505c');
   doc.circle(pageWidth-40,bandHeight-30,150).stroke();
   doc.circle(pageWidth-40,bandHeight-30,215).stroke();
   doc.restore();
-  doc.rect(margin,78,30,3.5).fill(orange);
-  doc.font('Helvetica-Bold').fontSize(10.5).fillColor(lilac)
+  doc.rect(margin,78,30,3.5).fill(highlight);
+  doc.font('Helvetica-Bold').fontSize(10.5).fillColor(mist)
     .text(t('CARPETA PROFESIONAL','PROFESSIONAL FOLDER'),margin+40,73.5,{characterSpacing:2.4,lineBreak:false});
   doc.font('Helvetica-Bold').fontSize(38).fillColor('#ffffff')
     .text(name,margin,128,{width:330,lineGap:1});
-  doc.font('Helvetica').fontSize(15).fillColor(lilac)
+  doc.font('Helvetica').fontSize(15).fillColor(mist)
     .text(profile.role[locale],margin,doc.y+12,{width:330});
   drawPortrait(doc,pageWidth-margin-70,190,portrait);
 
@@ -378,11 +378,11 @@ async function drawProjects(doc: Document, {profile, projects}: Portfolio, local
   const bandHeight = 104;
 
   doc.rect(0,0,pageWidth,bandHeight).fill(navy);
-  doc.rect(margin,34,26,3).fill(orange);
+  doc.rect(margin,34,26,3).fill(highlight);
   doc.font('Helvetica-Bold').fontSize(24).fillColor('#ffffff').text(t('Portafolio de proyectos','Project portfolio'),margin,46);
-  doc.font('Helvetica').fontSize(9.5).fillColor(lilac)
+  doc.font('Helvetica').fontSize(9.5).fillColor(mist)
     .text(t('Selección de proyectos. Todos los proyectos están en ','A selection of projects. Every project is at '),margin,doc.y+4,{continued:!!profile.website});
-  if (profile.website) doc.font('Helvetica-Bold').fillColor(orange).text(shortUrl(profile.website),{link:profile.website});
+  if (profile.website) doc.font('Helvetica-Bold').fillColor(highlight).text(shortUrl(profile.website),{link:profile.website});
   doc.y = bandHeight+22;
 
   const padding = 14;
@@ -424,7 +424,7 @@ async function drawProjects(doc: Document, {profile, projects}: Portfolio, local
       .text(project.description[locale],textX,doc.y+5,{width:textWidth,lineGap:1.8});
     let featureY = doc.y+5;
     for (const feature of project.features[locale]) {
-      doc.circle(textX+2,featureY+4,1.5).fill(orange);
+      doc.circle(textX+2,featureY+4,1.5).fill(highlight);
       doc.font('Helvetica').fontSize(8.4).fillColor(ink).text(feature,textX+9,featureY,{width:textWidth-9,lineGap:1.5});
       featureY = doc.y+3;
     }
