@@ -222,7 +222,7 @@
 .cropper::backdrop { background: #07131ab8; }
 .cropper h2 { font-size: 1.35rem; }
 .cropper p { margin-block: 6px 14px; color: var(--muted); font-size: .86rem; line-height: 1.5; }
-.cropFrame { position: relative; width: min(100%, 300px, 46dvh); margin-inline: auto; overflow: hidden; border-radius: 150px 150px 22px 22px; background: linear-gradient(#d5f5f0, #bfe3fa); }
+.cropFrame { position: relative; width: min(100%, 300px, 46dvh); margin-inline: auto; overflow: hidden; border-radius: 150px 150px 22px 22px; background: linear-gradient(#eceef0, #d6dade); }
 .cropFrame canvas { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
 .cropFrame canvas:active { cursor: grabbing; }
 .cropFrame canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
