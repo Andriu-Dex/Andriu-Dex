@@ -8,7 +8,7 @@
     "website": "https://andriu-dex.vercel.app",
     "location": "Ambato, Ecuador",
     "phone": "+593 96 900 8396",
-    "photo": "/uploads/retrato-9c72d5e1-7f93-4898-a7dc-47c75f81d35a.webp",
+    "photo": "/uploads/retrato-7a059882-eb37-4111-a8dc-83bc711616a2.webp",
     "role": {
       "es": "Desarrollador de software",
       "en": "Software Developer"
@@ -25,14 +25,22 @@
       "es": "Ingeniería de Software, Universidad Técnica de Ambato (7.º semestre aprobado, graduación prevista en 2027)",
       "en": "Software Engineering degree, Universidad Técnica de Ambato (7th semester completed, expected graduation 2027)"
     },
+    "languages": {
+      "es": "Español (nativo) · Inglés B1 (Universidad Técnica de Ambato)",
+      "en": "Spanish (native) · English B1 (Universidad Técnica de Ambato)"
+    },
+    "availability": {
+      "es": "Disponible para trabajo remoto, presencial o híbrido",
+      "en": "Open to remote, on-site or hybrid work"
+    },
     "experience": [
       {
         "organization": "Restaurante Mateos",
-        "period": "09/2026 – 12/2026",
         "title": {
           "es": "Desarrollador de software independiente",
           "en": "Freelance Software Developer"
         },
+        "period": "09/2026 – 12/2026",
         "description": {
           "es": "Desarrollé RestGest Mateos, el sistema web del restaurante, de principio a fin: levantamiento de requisitos, diseño, código y despliegue. React y NestJS con Prisma sobre PostgreSQL y Docker.",
           "en": "Built RestGest Mateos, the restaurant’s web system, end to end: requirements gathering, design, code and deployment. React and NestJS with Prisma on PostgreSQL and Docker."
@@ -40,11 +48,11 @@
       },
       {
         "organization": "FISEI, Universidad Técnica de Ambato",
-        "period": "10/2026 – 12/2026",
         "title": {
           "es": "Desarrollador de software",
           "en": "Software Developer"
         },
+        "period": "10/2026 – 12/2026",
         "description": {
           "es": "Desarrollé UTAPED en solitario: un sistema para elaborar, revisar secuencialmente, firmar y archivar planes de trabajo e informes académicos de la facultad. Java, Spring Boot y PostgreSQL, con pruebas de integración y de extremo a extremo.",
           "en": "Built UTAPED on my own: a system for drafting, sequentially reviewing, signing and archiving the faculty’s academic work plans and reports. Java, Spring Boot and PostgreSQL, with integration and end-to-end tests."
@@ -52,15 +60,32 @@
       },
       {
         "organization": "Junta de Agua y Riego La Jones, Patate",
-        "period": "08/2026 – 11/2026",
         "title": {
           "es": "Desarrollador de software (vinculación con la sociedad, en equipo)",
           "en": "Software Developer (community outreach project, team)"
         },
+        "period": "08/2026 – 11/2026",
         "description": {
           "es": "Participé en el sistema de gestión de la junta: padrón de socios con lotes georreferenciados, turnos de riego sin solapamientos, asambleas con asistencia y multas automáticas, y caja con comprobantes en PDF. Angular, Node.js, Express y MySQL.",
           "en": "Contributed to the board’s management system: member registry with geolocated plots, conflict-free irrigation schedules, meetings with attendance and automatic fines, and a cash desk issuing PDF receipts. Angular, Node.js, Express and MySQL."
         }
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Introduction to Internet of Things",
+        "issuer": "Cisco Networking Academy",
+        "date": "2024"
+      },
+      {
+        "name": "Emerging Research Frontiers in Computer Science, Electronics, and Industrial Engineering (CSEI 2023, 40 h)",
+        "issuer": "Universidad Técnica de Ambato, FISEI",
+        "date": "2023"
+      },
+      {
+        "name": "Introducción a la Programación con Java (20 h)",
+        "issuer": "Club de Software UTA",
+        "date": "2022"
       }
     ],
     "skills": [
@@ -126,31 +151,6 @@
           "OpenCV",
           "ESP32"
         ]
-      }
-    ],
-    "languages": {
-      "es": "Español (nativo) · Inglés B1 (Universidad Técnica de Ambato)",
-      "en": "Spanish (native) · English B1 (Universidad Técnica de Ambato)"
-    },
-    "availability": {
-      "es": "Disponible para trabajo remoto, presencial o híbrido",
-      "en": "Open to remote, on-site or hybrid work"
-    },
-    "certifications": [
-      {
-        "name": "Introduction to Internet of Things",
-        "issuer": "Cisco Networking Academy",
-        "date": "2024"
-      },
-      {
-        "name": "Emerging Research Frontiers in Computer Science, Electronics, and Industrial Engineering (CSEI 2023, 40 h)",
-        "issuer": "Universidad Técnica de Ambato, FISEI",
-        "date": "2023"
-      },
-      {
-        "name": "Introducción a la Programación con Java (20 h)",
-        "issuer": "Club de Software UTA",
-        "date": "2022"
       }
     ]
   },
