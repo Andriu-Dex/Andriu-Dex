@@ -20,7 +20,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Public site */
 body:has(.site) { background: #07131a; }
-:root[data-theme="light"] body:has(.site) { background: #f7f8f9; }
+:root[data-theme="light"] body:has(.site) { background: #e7ebea; }
 .site {
   --bg: #07131a;
   --glass: #0a1922d9;
@@ -53,30 +53,30 @@ body:has(.site) { background: #07131a; }
   overflow-x: clip;
 }
 :root[data-theme="light"] .site {
-  --ink: #15191e;
-  --paper: #ffffff;
-  --surface: #ffffff;
-  --surface-warm: #eef0f2;
-  --line: #dde1e5;
-  --muted: #555e68;
-  --blue: #0f4c5c;
-  --sky: #0f4c5c;
-  --gradient: linear-gradient(100deg, #0f4c5c, #0f4c5c);
-  --bg: #f7f8f9;
-  --glass: #ffffffe6;
-  --deep: #ffffff;
-  --grid: #15191e08;
-  --tag-ink: #333c45;
+  --ink: #10242b;
+  --paper: #f6f7f5;
+  --surface: #f6f7f5;
+  --surface-warm: #dde5e4;
+  --line: #c6d2d2;
+  --muted: #43565d;
+  --blue: #0d5563;
+  --sky: #9a4f1f;
+  --gradient: linear-gradient(100deg, #0d5563, #137a78);
+  --bg: #e7ebea;
+  --glass: #f6f7f5e8;
+  --deep: #edf0ee;
+  --grid: #10242b0a;
+  --tag-ink: #1d3b43;
   --on-gradient: #ffffff;
-  --hero-a: #ffffff;
-  --hero-b: #ffffff;
-  --visual-a: #e9ecef;
-  --visual-b: #dfe3e7;
+  --hero-a: #0d3a46;
+  --hero-b: #0a2a34;
+  --visual-a: #12616b;
+  --visual-b: #0a2f3b;
   --glow-a: transparent;
   --glow-b: transparent;
-  --accent-soft: #f1f3f4;
-  --accent-line: #d5dade;
-  --portrait: linear-gradient(#eceef0, #d6dade);
+  --accent-soft: #0d556312;
+  --accent-line: #0d556333;
+  --portrait: linear-gradient(#d9e6e4, #a9c4c3);
   color-scheme: light;
 }
 .wrap { width: min(1180px, 100% - clamp(36px, 8vw, 130px)); margin-inline: auto; }
@@ -234,7 +234,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .header { margin-bottom: -108px; }
   .header-inner { flex-wrap: wrap; row-gap: 2px; padding: 9px 12px; }
   .header nav { order: 3; width: 100%; justify-content: space-between; gap: 0; }
-  .header nav a { padding: 5px 6px; font-size: .78rem; }
+  .header nav a { padding: 5px 4px; font-size: .74rem; white-space: nowrap; }
   .hero { padding-top: 160px; }
   .hero-inner, .case, .about { grid-template-columns: minmax(0, 1fr); }
   .portrait { order: -1; width: min(64%, 250px); }
@@ -250,4 +250,65 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   html { scroll-behavior: auto; }
   .status::before, .portrait figcaption, .marquee ul { animation: none; }
   .marquee { overflow-x: auto; }
+}
+
+/* Light mode: deep petrol blocks and one colour per project, so the page is not a wall of white. */
+:root[data-theme="light"] .site :is(.hero, .marquee, .contact) {
+  --ink: #eef6f5;
+  --muted: #b5cbcd;
+  --blue: #5ee0cd;
+  --sky: #7dd3fc;
+  --line: #ffffff26;
+  --surface: #ffffff0f;
+  --surface-warm: #ffffff1c;
+  --glass: #0a2a34e6;
+  --grid: #ffffff0d;
+  --gradient: linear-gradient(100deg, #5ee0cd, #7dd3fc);
+  --on-gradient: #06262c;
+  --glow-a: #2a9d9b4d;
+  --glow-b: #d9904a33;
+  --accent-line: #5ee0cd4d;
+  color: var(--ink);
+}
+:root[data-theme="light"] .site .hero { background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); }
+:root[data-theme="light"] .site .marquee { border-color: #d9904a80; background: #081f27; }
+:root[data-theme="light"] .site .marquee li::before { color: #e3a266; }
+:root[data-theme="light"] .site .contact { background: radial-gradient(70% 90% at 50% 0%, var(--glow-a), transparent), linear-gradient(160deg, var(--hero-a), var(--hero-b)); }
+
+/* Full-width tinted bands. */
+:root[data-theme="light"] .site :is(#experience, #documents) { margin-top: clamp(80px, 10vw, 130px); padding-bottom: clamp(64px, 8vw, 100px); background: #d7e0df; box-shadow: 0 0 0 100vmax #d7e0df; clip-path: inset(0 -100vmax); }
+:root[data-theme="light"] .site #documents { margin-top: 0; }
+:root[data-theme="light"] .site #about { padding-bottom: clamp(64px, 8vw, 100px); }
+
+:root[data-theme="light"] .site :is(.case, .card, .panel, .timeline li) { box-shadow: 0 1px 2px #10242b0f, 0 14px 34px #10242b12; }
+:root[data-theme="light"] .site .case { border-top: 4px solid var(--blue); }
+:root[data-theme="light"] .site .case:nth-of-type(4n+2) { --blue: #2c6244; --visual-a: #3b7a56; --visual-b: #183d2b; }
+:root[data-theme="light"] .site .case:nth-of-type(4n+3) { --blue: #8a3d29; --visual-a: #a2523a; --visual-b: #4f2117; }
+:root[data-theme="light"] .site .case:nth-of-type(4n) { --blue: #37437f; --visual-a: #4a569b; --visual-b: #1f2752; }
+:root[data-theme="light"] .site .case:nth-of-type(n) .tags li { border-color: var(--blue); background: transparent; color: var(--blue); }
+:root[data-theme="light"] .site :is(.case-visual, .card-visual) { --ink: #f2f8f7; --line: #ffffff40; --glass: #ffffff14; color: var(--ink); }
+:root[data-theme="light"] .site .case-visual { background: linear-gradient(150deg, var(--visual-a), var(--visual-b)); }
+
+/* CSS-only motion: entrance, scroll progress, timeline drawing and screenshot settle. */
+.progress { position: fixed; inset: 0 0 auto; z-index: 4; height: 3px; background: var(--gradient); transform-origin: left; transform: scaleX(0); }
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+@keyframes grow-x { to { transform: scaleX(1); } }
+@keyframes draw-y { from { scale: 1 0; } }
+@keyframes settle { from { translate: 0 34px; rotate: -2deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner > div > *, .portrait, .stats > div { animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .hero-inner > div > :nth-child(2) { animation-delay: .08s; }
+  .hero-inner > div > :nth-child(3) { animation-delay: .16s; }
+  .hero-inner > div > :nth-child(4) { animation-delay: .24s; }
+  .hero-inner > div > :nth-child(5) { animation-delay: .32s; }
+  .portrait { animation-delay: .2s; }
+  .stats > div:nth-child(1) { animation-delay: .38s; }
+  .stats > div:nth-child(2) { animation-delay: .46s; }
+  .stats > div:nth-child(3) { animation-delay: .54s; }
+  @supports (animation-timeline: view()) {
+    .progress { animation: grow-x linear both; animation-timeline: scroll(root); }
+    .timeline::before { transform-origin: top; animation: draw-y linear both; animation-timeline: view(); animation-range: entry 20% cover 60%; }
+    .case-visual > * { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
 }

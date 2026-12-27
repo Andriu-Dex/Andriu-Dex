@@ -45,6 +45,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
 
   return <div className="site">
     <a className="skip" href="#content">{t('Saltar al contenido', 'Skip to content')}</a>
+    <div className="progress" aria-hidden="true"/>
     <header className="header">
       <div className="wrap header-inner">
         <a className="brand" href={'/'+lang}><span aria-hidden="true">AD</span>{name}</a>
