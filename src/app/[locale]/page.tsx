@@ -1,316 +1,222 @@
-import Link from 'next/link';
 import {stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import Image from 'next/image';
 import {profile, projects} from '@/data/content';
+import {Icon} from './Icon';
 import {ResumePreview} from './ResumePreview';
-import about from './About.module.css';
-import closing from './Closing.module.css';
-import journey from './Journey.module.css';
-
-const whatsapp = 'https://wa.me/593969008396';
 
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   const lang = locale === 'en' ? 'en' : 'es';
   const es = lang === 'es';
-  const {name, github, email} = profile;
+  const {name, github, email, linkedin, phone} = profile;
   const localPhoto = await stat(join(process.cwd(), 'public', 'profile.webp')).catch(() => null);
   const photo = profile.photo?.startsWith('/uploads/')
     ? profile.photo
     : localPhoto ? '/profile.webp?v='+localPhoto.mtimeMs : undefined;
   const t = (spanish: string, english: string) => es ? spanish : english;
-  const cv = '/cv/' + lang;
+  const external = {target: '_blank', rel: 'noopener noreferrer'};
+  const cases = projects.filter(project => project.caseStudy?.problem[lang]);
+  const others = projects.filter(project => !cases.includes(project));
+  const tools = [...new Set(profile.skills.flatMap(skill => skill.tools))];
   const navigation = [
-    ['projects', t('Proyectos', 'Work')],
-    ['about', t('Sobre mí', 'About')],
+    ['work', t('Proyectos', 'Work')],
     ['experience', t('Trayectoria', 'Experience')],
-    ['skills', t('Habilidades', 'Skills')],
+    ['about', t('Sobre mí', 'About')],
+    ['documents', t('Documentos', 'Documents')],
     ['contact', t('Contacto', 'Contact')],
   ];
+  const socials = [
+    {icon: 'github' as const, label: 'GitHub', href: github},
+    ...(linkedin ? [{icon: 'linkedin' as const, label: 'LinkedIn', href: linkedin}] : []),
+    ...(phone ? [{icon: 'whatsapp' as const, label: 'WhatsApp', href: 'https://wa.me/'+phone.replace(/\D/g, '')}] : []),
+  ];
 
-  return <>
+  const links = (project: typeof projects[number]) => <p className="links">
+    {project.demo && <a className="chip-link primary" href={project.demo} {...external}>{t('Ver demo', 'Live demo')}<span className="sr-only"> {project.title}</span><Icon name="arrow"/></a>}
+    <a className="chip-link" href={project.repoUrl || github+'/'+project.repo} {...external}><Icon name="github"/>{t('Código', 'Code')}<span className="sr-only"> {project.title}</span></a>
+  </p>;
+  const tags = (items: string[]) => <ul className="tags">{items.map(tag => <li key={tag}>{tag}</li>)}</ul>;
+  const heading = (id: string, eyebrow: string, title: string) => <div className="section-head">
+    <p className="eyebrow">{eyebrow}</p>
+    <h2 id={id}>{title}</h2>
+  </div>;
+
+  return <div className="site">
     <a className="skip" href="#content">{t('Saltar al contenido', 'Skip to content')}</a>
-    <div className="progress" aria-hidden="true"/>
     <header className="header">
       <div className="wrap header-inner">
-        <a className="brand" href={'/'+locale}><span aria-hidden="true">A/</span> {name}</a>
+        <a className="brand" href={'/'+lang}><span aria-hidden="true">AD</span>{name}</a>
         <nav aria-label={t('Navegación principal', 'Main navigation')}>
           {navigation.map(([id, label]) => <a key={id} href={'#'+id}>{label}</a>)}
         </nav>
-        <div className="language-switch" role="group" aria-label={t('Idioma del portafolio','Portfolio language')}>
-          <a href="/es" hrefLang="es" lang="es" aria-current={es ? 'page' : undefined}>Español</a>
-          <a href="/en" hrefLang="en" lang="en" aria-current={es ? undefined : 'page'}>English</a>
+        <div className="language-switch" role="group" aria-label={t('Idioma del portafolio', 'Portfolio language')}>
+          {/* Plain links: a full reload keeps <html lang> in sync with the route. */}
+          {(['es', 'en'] as const).map(code => <a key={code} href={'/'+code} hrefLang={code} lang={code}
+            aria-label={code === 'es' ? 'Español' : 'English'} aria-current={code === lang ? 'page' : undefined}>{code.toUpperCase()}</a>)}
         </div>
       </div>
     </header>
+
     <main id="content">
       <section className="hero">
         <div className="wrap hero-inner">
-          <div className="intro">
-            <p className="role">{profile.role[lang]}</p>
-            <h1>{name}</h1>
+          <div>
+            {profile.availability && <p className="status">{profile.availability[lang]}</p>}
+            <h1><span className="hello">{t('Hola, soy', 'Hi, I’m')} {name}</span><span className="gradient">{profile.role[lang]}</span></h1>
             <p className="lede">{profile.intro[lang]}</p>
             <div className="actions">
-              <a className="button orange" href="#projects">{t('Ver proyectos', 'Explore work')} <span aria-hidden="true">↓</span></a>
-              <a className="button outline" href={cv} download>{t('Descargar CV', 'Download résumé')} <span aria-hidden="true">↧</span></a>
+              <a className="button solid" href="#work">{t('Ver proyectos', 'Explore work')}</a>
+              <a className="button" href={'/cv/'+lang} download><Icon name="download"/>{t('Descargar CV', 'Download résumé')}</a>
               <ResumePreview locale={lang}/>
             </div>
-            <dl className="hero-facts">
-              <div><dt>{projects.length}</dt><dd>{t('proyectos publicados','published projects')}</dd></div>
-              <div><dt>{profile.experience.length}</dt><dd>{t('sistemas para organizaciones reales','systems for real organizations')}</dd></div>
-              <div><dt>{projects.filter(project => project.demo).length}</dt><dd>{t('demos en línea','live demos')}</dd></div>
+            <ul className="socials">
+              {socials.map(social => <li key={social.icon}><a href={social.href} aria-label={social.label} title={social.label} {...external}><Icon name={social.icon}/></a></li>)}
+              <li><a href={'mailto:'+email} aria-label={t('Correo', 'Email')} title={email}><Icon name="mail"/></a></li>
+            </ul>
+          </div>
+          {photo && <figure className="portrait">
+            <div className="portrait-frame">
+              <Image src={photo} alt={t('Retrato de ', 'Portrait of ')+name} width={800} height={900} priority unoptimized/>
+            </div>
+            {profile.location && <figcaption>{profile.location}</figcaption>}
+          </figure>}
+        </div>
+        <dl className="wrap stats">
+          <div><dt>{t('proyectos publicados', 'published projects')}</dt><dd>{projects.length}</dd></div>
+          <div><dt>{t('organizaciones atendidas', 'organizations served')}</dt><dd>{profile.experience.length}</dd></div>
+          <div><dt>{t('demos en línea', 'live demos')}</dt><dd>{projects.filter(project => project.demo).length}</dd></div>
+        </dl>
+      </section>
+
+      <div className="marquee" aria-hidden="true">
+        {[0, 1].map(copy => <ul key={copy}>{tools.map(tool => <li key={tool}>{tool}</li>)}</ul>)}
+      </div>
+
+      <section className="wrap section" id="work" aria-labelledby="work-heading">
+        {heading('work-heading', t('Lo que he construido', 'What I have built'), t('Proyectos destacados', 'Featured work'))}
+        {cases.map((project, index) => <article className="case reveal" key={project.repo}>
+          <div className="case-visual">
+            {project.image
+              ? <Image src={project.image} alt={t('Captura de ', 'Screenshot of ')+project.title}
+                  width={1600} height={900} priority={index === 0} sizes="(max-width: 900px) 100vw, 620px"/>
+              : <ol className="stack" aria-label={t('Arquitectura', 'Architecture')}>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ol>}
+          </div>
+          <div className="case-body">
+            <p className="eyebrow">{project.summary[lang]}</p>
+            <h3>{project.title}</h3>
+            <dl className="story">
+              {([
+                [t('Problema', 'Problem'), project.caseStudy!.problem[lang]],
+                [t('Mi trabajo', 'My work'), project.caseStudy!.work[lang]],
+                [t('Resultado', 'Outcome'), project.caseStudy!.result[lang]],
+              ]).map(([label, text]) => text && <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
             </dl>
+            <details className="technical">
+              <summary>{t('Bloque técnico', 'Technical details')}</summary>
+              <ul>{project.features[lang].map(feature => <li key={feature}>{feature}</li>)}</ul>
+            </details>
+            {tags(project.tags)}
+            {links(project)}
           </div>
-          {projects.length > 0 && (
-            <aside className="work-index" aria-labelledby="work-index-heading">
-              <div className="work-index-inner">
-                <h2 id="work-index-heading">{t('Explora mi trabajo', 'Explore my work')}</h2>
-                <ul>
-                  {projects.slice(0,3).map(project => (
-                    <li key={project.repo}>
-                      <a href={'#project-'+project.repo}>
-                        {project.image && <Image className="index-thumb" src={project.image} alt="" width={160} height={100} sizes="80px"/>}
-                        <span className="index-text">
-                          <strong>{project.title}</strong>
-                          <span className="index-summary">{project.summary[lang]}</span>
-                        </span>
-                        <span className="index-arrow" aria-hidden="true">↗</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+        </article>)}
+
+        {others.length > 0 && <>
+          <h3 className="subhead">{t('Más proyectos', 'More projects')}</h3>
+          <ul className="grid">
+            {others.map(project => <li className="card reveal" key={project.repo}>
+              <div className="card-visual">
+                {project.image
+                  ? <Image src={project.image} alt="" width={860} height={540} sizes="(max-width: 900px) 100vw, 380px"/>
+                  : <span aria-hidden="true">{project.symbol}</span>}
               </div>
-            </aside>
-          )}
-        </div>
+              <div className="card-body">
+                <p className="eyebrow">{project.summary[lang]}</p>
+                <h4>{project.title}</h4>
+                <p className="muted">{project.description[lang]}</p>
+                {tags(project.tags)}
+                {links(project)}
+              </div>
+            </li>)}
+          </ul>
+        </>}
       </section>
 
-      <section className="wrap section" id="projects">
-        <div className="section-head">
-          <h2>{t('Proyectos seleccionados', 'Selected work')}</h2>
-          <a className="section-link" href={github+'?tab=repositories'} target="_blank" rel="noopener noreferrer">{t('Todos en GitHub', 'All on GitHub')} <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="projects">
-          {projects.map((project, index) => <article className={'project project-'+(index === 0 ? 0 : index % 2 ? 1 : 2)}
-            id={'project-'+project.repo} key={project.repo} data-project={project.repo} tabIndex={-1}>
-            {project.image ? <div className="project-art project-shot">
-              <div className="browser">
-                <div className="browser-bar" aria-hidden="true">
-                  <i/><i/><i/>
-                  <span>{(project.demo || github+'/'+project.repo).replace(/^https:\/\/(www\.)?/,'')}</span>
-                </div>
-                <Image src={project.image} alt={t('Captura de ','Screenshot of ')+project.title}
-                  width={1600} height={900} sizes={index === 0 ? '(max-width: 760px) 100vw, 640px' : '(max-width: 760px) 100vw, 560px'}/>
-              </div>
-              <ol className="flow-chips" aria-label={t('Flujo de trabajo', 'Workflow')}>
-                {project.workflow[lang].split('→').map((step, position) => <li key={position}>{step.trim()}</li>)}
-              </ol>
-            </div> : <div className="project-art">
-              <div className="project-mark" aria-hidden="true"><i/><i/><i/></div>
-              <div className="project-flow">
-                <p>{t('Flujo de trabajo', 'Workflow')}</p>
-                <ol>
-                  {project.workflow[lang].split('→').map((step, position) => (
-                    <li key={position}>{step.trim()}</li>
-                  ))}
-                </ol>
-              </div>
-            </div>}
-            <div className="project-body">
-              {index === 0 && <p className="project-featured">{t('Proyecto destacado', 'Featured project')}</p>}
-              <h3>{project.title}</h3>
-              <p className="project-summary">{project.summary[lang]}</p>
-              <p>{project.description[lang]}</p>
-              <details className="project-details">
-                <summary>{t('Detalles técnicos', 'Technical details')}</summary>
-                <ul>{project.features[lang].map(feature => <li key={feature}>{feature}</li>)}</ul>
-              </details>
-              <ul className="tags">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-              <div className="project-links">
-              {project.demo && <a className="text-link" href={project.demo} target="_blank" rel="noopener noreferrer">{t('Ver demo', 'Live demo')} <span className="sr-only">{project.title}</span> <span aria-hidden="true">↗</span></a>}
-              <a className="text-link" href={github+'/'+project.repo} target="_blank" rel="noopener noreferrer">{t('Ver repositorio', 'View repository')} <span className="sr-only">{project.title}</span> <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>)}
-        </div>
+      <section className="wrap section" id="experience" aria-labelledby="experience-heading">
+        {heading('experience-heading', t('Dónde he aportado', 'Where I have contributed'), t('Trayectoria', 'Experience'))}
+        <ol className="timeline">
+          {profile.experience.map(entry => <li className="reveal" key={entry.organization+entry.period}>
+            <p className="period">{entry.period}</p>
+            <h3>{entry.organization}</h3>
+            <p className="position">{entry.title[lang]}</p>
+            <p className="muted">{entry.description[lang]}</p>
+          </li>)}
+        </ol>
+        {profile.certifications.length > 0 && <>
+          <h3 className="subhead">{t('Cursos y certificaciones', 'Courses and certifications')}</h3>
+          <ul className="grid">
+            {profile.certifications.map(entry => <li className="panel" key={entry.name}>
+              <p className="period">{entry.date}</p>
+              <h4>{entry.name}</h4>
+              <p className="muted">{entry.issuer}</p>
+            </li>)}
+          </ul>
+        </>}
       </section>
 
-      <section className={`section ${about.section}`} id="about" aria-labelledby="about-heading">
-        <div className={`wrap ${about.layout}`}>
-          <div className={about.opening}>
-            <p className={about.label}>{t('Sobre mí', 'About me')}</p>
-            <h2 id="about-heading">{t('Diseño y desarrollo sistemas de software', 'I design and build software systems')}</h2>
-          </div>
-
-          <figure className={about.identity}>
-            <div className={about.portraitStage}>
-              <div className={about.portraitFrame}>
-                {photo ? (
-                  <Image className={about.portrait} src={photo} alt={t('Retrato de ', 'Portrait of ')+name}
-                    width={800} height={800} unoptimized/>
-                ) : (
-                  <div className={about.placeholder} role="img" aria-label={t('Silueta de perfil provisional', 'Temporary profile silhouette')}/>
-                )}
-              </div>
-            </div>
-            <figcaption className={about.caption}>
-              <strong>{name}</strong>
-              {profile.location && <span>{profile.location}</span>}
-              {process.env.NODE_ENV === 'development' && <Link className="text-link" href="/admin">{t('Editar perfil', 'Edit profile')}</Link>}
-            </figcaption>
-          </figure>
-
-          <div className={about.details}>
-            <p className={about.bio}>{profile.bio[lang]}</p>
-            <dl className={about.facts}>
-              <div><dt>{t('Formación','Education')}</dt><dd>{profile.education[lang]}</dd></div>
-              {profile.languages && <div><dt>{t('Idiomas','Languages')}</dt><dd>{profile.languages[lang]}</dd></div>}
-              {profile.availability && <div><dt>{t('Modalidad','Work arrangement')}</dt><dd>{profile.availability[lang]}</dd></div>}
-            </dl>
-            <div className={about.resume}>
-              {[
-                ['cv', t('Currículum', 'Résumé')],
-                ['folder', t('Carpeta para imprimir', 'Printable folder')],
-              ].map(([path, label]) => <div className={about.download} key={path}>
-                <h3>{label}</h3>
-                <div className={about.downloads}>
-                  <a lang="es" href={`/${path}/es`} download aria-label={`${label}: Español`}>Español <span aria-hidden="true">↓</span></a>
-                  <a lang="en" href={`/${path}/en`} download aria-label={`${label}: English`}>English <span aria-hidden="true">↓</span></a>
-                </div>
-              </div>)}
-            </div>
-          </div>
+      <section className="wrap section" id="about" aria-labelledby="about-heading">
+        {heading('about-heading', t('Quién soy', 'Who I am'), t('Sobre mí', 'About me'))}
+        <div className="about">
+          <p className="bio">{profile.bio[lang]}</p>
+          <dl>
+            <div className="panel"><dt>{t('Formación', 'Education')}</dt><dd>{profile.education[lang]}</dd></div>
+            {profile.languages && <div className="panel"><dt>{t('Idiomas', 'Languages')}</dt><dd>{profile.languages[lang]}</dd></div>}
+          </dl>
         </div>
+        <ul className="grid skills">
+          {profile.skills.map(skill => <li className="panel reveal" key={skill.title.es}>
+            <h4>{skill.title[lang]}</h4>
+            <p className="muted">{skill.description[lang]}</p>
+            {tags(skill.tools)}
+          </li>)}
+        </ul>
       </section>
 
-      {(profile.experience.length > 0 || profile.certifications.length > 0) && (
-        <section className={`section ${journey.section}`} id="experience" aria-labelledby="experience-heading">
-          <div className={`wrap ${journey.layout}`}>
-            <div className={journey.heading}>
-              <h2 id="experience-heading">{t('Trayectoria','Experience')}</h2>
-              <p>{t('Proyectos para clientes reales, la universidad y la comunidad, junto con mi formación complementaria.',
-                'Work for real clients, my university and the community, alongside my additional training.')}</p>
-            </div>
-            {profile.experience.length > 0 && <ol className={journey.timeline}>
-              {profile.experience.map(entry => <li key={entry.organization+entry.period}>
-                <p className={journey.period}>{entry.period}</p>
-                <h3>{entry.title[lang]}</h3>
-                <p className={journey.organization}>{entry.organization}</p>
-                <p>{entry.description[lang]}</p>
-              </li>)}
-            </ol>}
-            {profile.certifications.length > 0 && <aside className={journey.certifications} aria-labelledby="certifications-heading">
-              <h3 id="certifications-heading">{t('Cursos y certificaciones','Courses and certifications')}</h3>
-              <ul>
-                {profile.certifications.map(entry => <li key={entry.name}>
-                  <strong>{entry.name}</strong>
-                  <span>{entry.issuer} · {entry.date}</span>
-                </li>)}
-              </ul>
-            </aside>}
-          </div>
-        </section>
-      )}
-
-      <section className={`section ${closing.capabilities}`} id="skills" aria-labelledby="skills-heading">
-        <div className="wrap">
-          <div className={closing.skillsHeading}>
-            <h2 id="skills-heading">{t('Habilidades técnicas','Technical skills')}</h2>
-            <p>{t('De una interfaz editorial a un prototipo de visión por computadora. Así aplico las tecnologías en mis proyectos.',
-              'From publishing interfaces to a computer vision prototype. Here’s how I use these technologies in my projects.')}</p>
-          </div>
-          <div className={closing.skillsList}>
-            {profile.skills.map(skill => {
-              const evidence = projects
-                .map(project => ({project, matches:project.tags.filter(tag=>skill.tools.includes(tag)).length}))
-                .sort((first,second)=>second.matches-first.matches)[0];
-              return <article className={closing.skill} key={skill.title.es}>
-                <h3>{skill.title[lang]}</h3>
-                <div>
-                  <p>{skill.description[lang]}</p>
-                  <ul className="tags">{skill.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
-                </div>
-                {evidence && evidence.matches > 0 && <a className={closing.evidence} href={'#project-'+evidence.project.repo}>
-                  <span>{t('En práctica','In practice')}<strong>{evidence.project.title}</strong></span>
-                  <span aria-hidden="true">↗</span>
-                </a>}
-              </article>;
-            })}
-          </div>
-        </div>
+      <section className="wrap section" id="documents" aria-labelledby="documents-heading">
+        {heading('documents-heading', t('Para descargar o imprimir', 'To download or print'), t('Documentos', 'Documents'))}
+        <ul className="documents">
+          {[
+            ['cv', t('Currículum', 'Résumé'), t('Perfil, experiencia, formación y habilidades en PDF.', 'Profile, experience, education and skills as a PDF.')],
+            ['folder', t('Carpeta para imprimir', 'Printable folder'), t('Portada, currículum y proyectos con capturas y códigos QR.', 'Cover, résumé and projects with screenshots and QR codes.')],
+          ].map(([path, label, text]) => <li className="panel" key={path}>
+            <h3>{label}</h3>
+            <p className="muted">{text}</p>
+            <p className="links">
+              {([['es', 'Español'], ['en', 'English']] as const).map(([code, language]) => <a className="chip-link" key={code} lang={code}
+                href={`/${path}/${code}`} download aria-label={`${label}: ${language}`}><Icon name="download"/>{language}</a>)}
+            </p>
+          </li>)}
+        </ul>
       </section>
 
-      <section className={`section ${closing.contact}`} id="contact" aria-labelledby="contact-heading">
-        <div className={`wrap ${closing.contactFrame}`}>
-          <div>
-            <h2 id="contact-heading">{t('Hablemos','Let’s talk')}</h2>
-            <p>{t('Si tienes un proyecto, estás formando un equipo o quieres comentar alguno de mis repositorios, cuéntame qué estás preparando.',
-              'If you’re planning a project, building a team or want to discuss one of my repositories, tell me what you’re working on.')}</p>
-          </div>
-          <div className={closing.contactLinks}>
-            <a className={closing.email} href={'mailto:'+email}>
-              <span className={closing.contactLabel}>
-                <svg className={closing.contactIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                  <rect x="3" y="5" width="18" height="14" rx="2"/>
-                  <path d="m3 7 9 6 9-6"/>
-                </svg>
-                <span><strong>{t('Escríbeme por correo','Send me an email')}</strong><span className={closing.emailAddress}>{email}</span></span>
-              </span>
-              <span className={closing.contactArrow} aria-hidden="true">↗</span>
-            </a>
-            <a className={closing.contactOption} href={whatsapp} target="_blank" rel="noopener noreferrer">
-              <span className={closing.contactLabel}>
-                <svg className={closing.contactIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                </svg>
-                {t('Hablemos por WhatsApp','Chat on WhatsApp')}
-              </span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            {profile.linkedin && <a className={closing.contactOption} href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-              <span className={closing.contactLabel}>
-                <svg className={closing.contactIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-                {t('Conectemos en LinkedIn','Connect on LinkedIn')}
-              </span>
-              <span aria-hidden="true">↗</span>
-            </a>}
-            <a className={closing.contactOption} href={github} target="_blank" rel="noopener noreferrer">
-              <span className={closing.contactLabel}>
-                <svg className={closing.contactIcon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                </svg>
-                {t('Visita mi perfil de GitHub','Visit my GitHub profile')}
-              </span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+      <section className="wrap section" id="contact" aria-labelledby="contact-heading">
+        <div className="contact">
+          <h2 id="contact-heading">{t('¿Construimos algo juntos?', 'Shall we build something?')}</h2>
+          <p>{t('Si tienes un proyecto, buscas sumar a alguien a tu equipo o quieres comentar mi trabajo, escríbeme.',
+            'If you have a project, are hiring or want to talk about my work, write to me.')}</p>
+          <a className="button solid email" href={'mailto:'+email}><Icon name="mail"/>{email}</a>
+          <p className="links">
+            {socials.map(social => <a className="chip-link" key={social.icon} href={social.href} {...external}><Icon name={social.icon}/>{social.label}</a>)}
+          </p>
         </div>
       </section>
     </main>
-    <footer className={closing.footer}>
-      <div className={`wrap ${closing.footerInner}`}>
-        <div className={closing.footerIdentity}>
-          <a className="brand" href={'/'+locale}><span aria-hidden="true">A/</span> {name}</a>
-          <p>{profile.role[lang]}</p>
-        </div>
-        <div className={closing.footerGroup}>
-          <h2>{t('Portafolio','Portfolio')}</h2>
-          <ul>
-            {navigation.map(([id,label])=><li key={id}><a href={'#'+id}>{label}</a></li>)}
-          </ul>
-        </div>
-        <div className={closing.footerGroup}>
-          <h2>{t('Currículum','Résumé')}</h2>
-          <ul>
-            <li><a lang="es" href="/cv/es" download aria-label="Descargar CV en español">Español <span aria-hidden="true">↓</span></a></li>
-            <li><a lang="en" href="/cv/en" download aria-label="Download résumé in English">English <span aria-hidden="true">↓</span></a></li>
-          </ul>
-        </div>
-        <a className={closing.up} href="#content">{t('Volver arriba','Back to top')} <span aria-hidden="true">↑</span></a>
+
+    <footer className="footer">
+      <div className="wrap">
+        <span>{name} · {profile.role[lang]}</span>
+        <a href="#content">{t('Volver arriba', 'Back to top')} <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
-  </>;
+  </div>;
 }

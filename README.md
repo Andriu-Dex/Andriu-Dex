@@ -1,6 +1,6 @@
 # Andriu Dex
 
-Desarrollador de software y estudiante de Ingeniería de Software en la Universidad Técnica de Ambato (Ecuador). Construyo aplicaciones web completas: levanto requisitos, modelo datos, programo frontend y backend, y despliego.
+Ingeniero de Software de la Universidad Técnica de Ambato (Ecuador). Construyo aplicaciones web completas: levanto requisitos, modelo datos, programo frontend y backend, y despliego.
 
 - **Portafolio:** [andriu-dex.vercel.app](https://andriu-dex.vercel.app)
 - **Currículum:** [Español](https://andriu-dex.vercel.app/cv/es) · [English](https://andriu-dex.vercel.app/cv/en)

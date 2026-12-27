@@ -15,7 +15,7 @@ export function ResumePreview({locale}: {locale: ContentLocale}) {
 
   return <>
     <button
-      className={`button outline ${styles.trigger}`}
+      className={`button ${styles.trigger}`}
       type="button"
       aria-haspopup="dialog"
       onClick={() => {

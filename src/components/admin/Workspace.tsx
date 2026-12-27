@@ -207,6 +207,11 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
                 <div className="editor-pair"><Field label="Símbolo de portada" value={project.symbol} change={symbol=>update({...project,symbol})}/>
                   <Field label="Demo en línea" type="url" value={project.demo ?? ''} change={demo=>update({...project,demo})} optional/></div>
                 <Field label="Captura para el portafolio impreso (ruta en public, p. ej. /projects/dexflow.webp)" value={project.image ?? ''} change={image=>update({...project,image})} optional/>
+                <Field label="Enlace del repositorio (solo si no está en tu cuenta)" type="url" value={project.repoUrl ?? ''} change={repoUrl=>update({...project,repoUrl})} optional/>
+                {([['problem','Caso de estudio: problema (vacío = lista compacta)'],['work','Caso de estudio: mi trabajo'],['result','Caso de estudio: resultado']] as const).map(([key,label])=>{
+                  const caseStudy = project.caseStudy ?? {problem:bilingual(),work:bilingual(),result:bilingual()};
+                  return <Translation key={key} label={label} value={caseStudy[key]} change={value=>update({...project,caseStudy:{...caseStudy,[key]:value}})} multiline/>;
+                })}
                 <label><input type="checkbox" checked={project.inResume !== false} onChange={event=>update({...project,inResume:event.target.checked})}/> <span>Incluir en el CV</span></label>
                 <Translation label="Flujo de trabajo" value={project.workflow} change={workflow=>update({...project,workflow})}/>
                 <Translation label="Subtítulo" value={project.summary} change={summary=>update({...project,summary})}/>

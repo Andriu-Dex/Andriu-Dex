@@ -26,7 +26,7 @@ const translate = (locale: ContentLocale) => (es: string, en: string) => locale 
 const displayName = (profile: Portfolio['profile']) => profile.legalName || profile.name;
 const shortUrl = (url: string) => url.replace(/^https:\/\/(?:www\.)?/,'').replace(/\/$/,'');
 const repositoryUrl = (profile: Portfolio['profile'], project: Project) =>
-  profile.github.replace(/\/$/,'')+'/'+project.repo;
+  project.repoUrl || profile.github.replace(/\/$/,'')+'/'+project.repo;
 const qrCode = (url: string) => QRCode.toBuffer(url,{margin:1,width:320,errorCorrectionLevel:'M'});
 
 async function readPublicImage(path: string, allowed: RegExp) {
@@ -319,9 +319,7 @@ async function drawCover(doc: Document, {profile}: Portfolio, locale: ContentLoc
   doc.font('Helvetica-Bold').fontSize(38).fillColor('#ffffff')
     .text(name,margin,128,{width:330,lineGap:1});
   doc.font('Helvetica').fontSize(15).fillColor(lilac)
-    .text(t('Estudiante de Ingeniería de Software','Software Engineering Student'),margin,doc.y+12,{width:330});
-  doc.font('Helvetica-Bold').fontSize(11).fillColor(orange)
-    .text(profile.role[locale],margin,doc.y+6,{width:330});
+    .text(profile.role[locale],margin,doc.y+12,{width:330});
   drawPortrait(doc,pageWidth-margin-70,190,portrait);
 
   let y = bandHeight+44;

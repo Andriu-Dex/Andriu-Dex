@@ -22,13 +22,13 @@
   max-height: none;
   margin: auto;
   padding: clamp(13px, 2.5vw, 24px);
-  border: 1px solid #ded4fb;
+  border: 1px solid var(--line);
   border-radius: 15px;
-  background: #f9f6ff;
-  color: #21194a;
+  background: var(--paper);
+  color: var(--ink);
 }
 .dialog[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 12px; }
-.dialog::backdrop { background: #140e39bb; }
+.dialog::backdrop { background: #1b1a1fbb; }
 :global(html):has(.dialog[open]) { overflow: hidden; }
 
 .heading, .toolbar, .links, .language { display: flex; align-items: center; gap: 10px; }
@@ -38,29 +38,29 @@
 .language { font-size: .85rem; font-weight: 650; }
 .language select, .close {
   padding: 7px 9px;
-  border: 1px solid #c9beea;
+  border: 1px solid var(--line);
   border-radius: 6px;
   color: inherit;
-  background: white;
+  background: var(--paper);
   font: inherit;
   font-size: .85rem;
 }
 .close { cursor: pointer; font-weight: 650; }
-.close:hover { background: #eee8fd; }
-.openPdf { color: #4a3c79; font-size: .83rem; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.close:hover { background: var(--surface-warm); }
+.openPdf { color: var(--blue); font-size: .83rem; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
 .download {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 8px 11px;
   border-radius: 7px;
-  background: var(--orange);
-  color: #211331;
+  background: var(--ink);
+  color: var(--paper);
   font-size: .86rem;
   font-weight: 750;
 }
-.download:hover { background: #ffc29c; }
-.viewer { width: 100%; height: 100%; border: 1px solid #ded4fb; border-radius: 8px; background: white; }
+.download:hover { background: var(--blue); }
+.viewer { width: 100%; height: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 
 @media (max-width: 520px) {
   .dialog { width: calc(100vw - 14px); height: calc(100dvh - 14px); }

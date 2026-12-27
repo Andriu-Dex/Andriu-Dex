@@ -6,6 +6,8 @@ const tags = z.array(line(45)).max(16);
 const details = z.array(line(400)).max(12);
 // Optional fields arrive as '' from the editor's empty inputs.
 const blank = z.literal('');
+// Case study text may be left empty in the editor.
+const optionalText = z.object({es:z.string().trim().max(600), en:z.string().trim().max(600)});
 const optionalLink = z.url({protocol:/^https$/}).max(300).or(blank).optional();
 
 export const portfolioSchema = z.object({
@@ -37,6 +39,10 @@ export const portfolioSchema = z.object({
     title: line(), repo: line(100).regex(/^[a-zA-Z0-9_.-]+$/), symbol: line(10),
     workflow: localized(180), summary: localized(180), description: localized(630),
     features: z.object({es: details, en: details}), tags, demo: optionalLink,
+    // Overrides the repository link when it is not under the profile's GitHub account.
+    repoUrl: optionalLink,
+    // A project with a problem statement is shown as a full case study.
+    caseStudy: z.object({problem: optionalText, work: optionalText, result: optionalText}).optional(),
     // false keeps the project on the website only.
     inResume: z.boolean().optional(),
     // Screenshot for the printed portfolio, served from public/projects.

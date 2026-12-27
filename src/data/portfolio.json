@@ -10,34 +10,22 @@
     "phone": "+593 96 900 8396",
     "photo": "/uploads/retrato-9c72d5e1-7f93-4898-a7dc-47c75f81d35a.webp",
     "role": {
-      "es": "Desarrollador de software",
-      "en": "Software Developer"
+      "es": "Ingeniero de Software",
+      "en": "Software Engineer"
     },
     "intro": {
       "es": "Diseño y construyo aplicaciones web, desde la interfaz hasta los datos que la hacen funcionar.",
       "en": "I design and build web apps, from the interface to the data that powers it."
     },
     "bio": {
-      "es": "Estudiante de Ingeniería de Software en la Universidad Técnica de Ambato. Desarrollo aplicaciones web completas: levanto requisitos, modelo datos, programo frontend y backend, y despliego. He construido sistemas para un restaurante, para la facultad FISEI y para una junta de agua y riego, además de proyectos propios como CASEFlow AI y GeoRutex.",
-      "en": "Software Engineering student at Universidad Técnica de Ambato. I build full web applications: I gather requirements, model data, write frontend and backend code, and deploy. I have built systems for a restaurant, for the FISEI faculty and for a community water and irrigation board, as well as my own projects such as CASEFlow AI and GeoRutex."
+      "es": "Ingeniero de Software graduado de la Universidad Técnica de Ambato. Desarrollo aplicaciones web completas: levanto requisitos, modelo datos, programo frontend y backend, y despliego. He construido sistemas para un restaurante, para la facultad FISEI y para una junta de agua y riego, además de proyectos propios como CASEFlow AI y GeoRutex.",
+      "en": "Software Engineer, graduated from Universidad Técnica de Ambato. I build full web applications: I gather requirements, model data, write frontend and backend code, and deploy. I have built systems for a restaurant, for the FISEI faculty and for a community water and irrigation board, as well as my own projects such as CASEFlow AI and GeoRutex."
     },
     "education": {
-      "es": "Ingeniería de Software, Universidad Técnica de Ambato (7.º semestre aprobado, graduación prevista en 2027)",
-      "en": "Software Engineering degree, Universidad Técnica de Ambato (7th semester completed, expected graduation 2027)"
+      "es": "Ingeniería de Software, Universidad Técnica de Ambato (carrera finalizada)",
+      "en": "Software Engineering, Universidad Técnica de Ambato (degree completed)"
     },
     "experience": [
-      {
-        "organization": "Restaurante Mateos",
-        "period": "09/2026 – 12/2026",
-        "title": {
-          "es": "Desarrollador de software independiente",
-          "en": "Freelance Software Developer"
-        },
-        "description": {
-          "es": "Desarrollé RestGest Mateos, el sistema web del restaurante, de principio a fin: levantamiento de requisitos, diseño, código y despliegue. React y NestJS con Prisma sobre PostgreSQL y Docker.",
-          "en": "Built RestGest Mateos, the restaurant’s web system, end to end: requirements gathering, design, code and deployment. React and NestJS with Prisma on PostgreSQL and Docker."
-        }
-      },
       {
         "organization": "FISEI, Universidad Técnica de Ambato",
         "period": "10/2026 – 12/2026",
@@ -48,6 +36,18 @@
         "description": {
           "es": "Desarrollé UTAPED en solitario: un sistema para elaborar, revisar secuencialmente, firmar y archivar planes de trabajo e informes académicos de la facultad. Java, Spring Boot y PostgreSQL, con pruebas de integración y de extremo a extremo.",
           "en": "Built UTAPED on my own: a system for drafting, sequentially reviewing, signing and archiving the faculty’s academic work plans and reports. Java, Spring Boot and PostgreSQL, with integration and end-to-end tests."
+        }
+      },
+      {
+        "organization": "Restaurante Mateos",
+        "period": "09/2026 – 12/2026",
+        "title": {
+          "es": "Desarrollador de software independiente",
+          "en": "Freelance Software Developer"
+        },
+        "description": {
+          "es": "Desarrollé RestGest Mateos, el sistema web del restaurante, de principio a fin: levantamiento de requisitos, diseño, código y despliegue. React y NestJS con Prisma sobre PostgreSQL y Docker.",
+          "en": "Built RestGest Mateos, the restaurant’s web system, end to end: requirements gathering, design, code and deployment. React and NestJS with Prisma on PostgreSQL and Docker."
         }
       },
       {
@@ -70,11 +70,12 @@
           "en": "Frontend"
         },
         "description": {
-          "es": "Diseño interfaces web y flujos editoriales con formularios, validación y estados de revisión.",
-          "en": "I design web interfaces and publishing workflows with forms, validation and review states."
+          "es": "Interfaces web con formularios, validación y estados claros.",
+          "en": "Web interfaces with forms, validation and clear states."
         },
         "tools": [
           "React",
+          "Angular",
           "Next.js",
           "TypeScript",
           "CSS"
@@ -86,30 +87,47 @@
           "en": "Backend"
         },
         "description": {
-          "es": "Modelo datos e implemento permisos, reglas de negocio e integraciones entre servicios.",
-          "en": "I model data and implement permissions, business rules and integrations between services."
+          "es": "APIs, permisos y reglas de negocio.",
+          "en": "APIs, permissions and business rules."
         },
         "tools": [
           "Node.js",
-          "Python",
-          "PostgreSQL",
+          "NestJS",
+          "Express",
           "Java",
-          "Spring Boot"
+          "Spring Boot",
+          "Python"
         ]
       },
       {
         "title": {
-          "es": "Herramientas",
-          "en": "Tooling"
+          "es": "Datos",
+          "en": "Data"
         },
         "description": {
-          "es": "Versiono cambios y preparo entornos reproducibles para instalar, probar y revisar los proyectos.",
-          "en": "I track changes and build repeatable environments for installing, testing and reviewing projects."
+          "es": "Modelado relacional y acceso a datos.",
+          "en": "Relational modelling and data access."
+        },
+        "tools": [
+          "PostgreSQL",
+          "MySQL",
+          "Prisma"
+        ]
+      },
+      {
+        "title": {
+          "es": "Calidad y entrega",
+          "en": "Quality and delivery"
+        },
+        "description": {
+          "es": "Pruebas, control de versiones y entornos reproducibles.",
+          "en": "Testing, version control and repeatable environments."
         },
         "tools": [
           "Git",
-          "GitHub",
-          "Docker"
+          "GitHub Actions",
+          "Docker",
+          "Vitest"
         ]
       },
       {
@@ -118,11 +136,10 @@
           "en": "Computer vision"
         },
         "description": {
-          "es": "Prototipo flujos de captura y reconocimiento facial, con pruebas de cámara y hardware.",
-          "en": "I prototype facial capture and recognition workflows, with camera and hardware testing."
+          "es": "Prototipos de captura y reconocimiento facial.",
+          "en": "Facial capture and recognition prototypes."
         },
         "tools": [
-          "Python",
           "OpenCV",
           "ESP32"
         ]
@@ -156,38 +173,6 @@
   },
   "projects": [
     {
-      "title": "CASEFlow AI",
-      "repo": "caseflow-ai",
-      "symbol": "ƒ",
-      "workflow": {
-        "es": "Requisitos → Diseño → Código",
-        "en": "Requirements → Design → Code"
-      },
-      "summary": {
-        "es": "Del requisito al software",
-        "en": "From requirements to software"
-      },
-      "description": {
-        "es": "Plataforma de ingeniería que conecta requisitos, diseño y generación de aplicaciones con trazabilidad entre etapas.",
-        "en": "An engineering platform connecting requirements, design and application generation with traceability across stages."
-      },
-      "features": {
-        "es": [
-          "Organiza requisitos, diseño y generación de aplicaciones en un flujo con trazabilidad.",
-          "Admite varios proyectos y espacios de trabajo. La integración con proveedores de IA es opcional."
-        ],
-        "en": [
-          "Connects requirements, design and application generation in a traceable workflow.",
-          "Supports multiple projects and workspaces. Integration with AI providers is optional."
-        ]
-      },
-      "tags": [
-        "TypeScript",
-        "Docker"
-      ],
-      "image": "/projects/caseflow-ai.webp"
-    },
-    {
       "title": "UTAPED",
       "repo": "utaped",
       "symbol": "U",
@@ -219,7 +204,166 @@
         "PostgreSQL",
         "Docker"
       ],
-      "image": "/projects/utaped.webp"
+      "image": "/projects/utaped.webp",
+      "caseStudy": {
+        "problem": {
+          "es": "La facultad necesitaba elaborar, revisar, firmar y archivar sus planes de trabajo e informes académicos en un solo lugar.",
+          "en": "The faculty needed to draft, review, sign and archive its academic work plans and reports in one place."
+        },
+        "work": {
+          "es": "Desarrollé el sistema en solitario con Java, Spring Boot y PostgreSQL.",
+          "en": "I built the system on my own with Java, Spring Boot and PostgreSQL."
+        },
+        "result": {
+          "es": "Un flujo con revisión secuencial y firma de documentos, respaldado por pruebas de integración y de extremo a extremo.",
+          "en": "A workflow with sequential review and document signing, backed by integration and end-to-end tests."
+        }
+      }
+    },
+    {
+      "title": "Junta de Agua La Jones",
+      "repo": "sistema-control-agua-riego",
+      "repoUrl": "https://github.com/kiramman-mp3/sistema-control-agua-riego",
+      "symbol": "J",
+      "workflow": {
+        "es": "Padrón → Turnos → Cobros",
+        "en": "Registry → Schedules → Payments"
+      },
+      "summary": {
+        "es": "Administración de una junta de riego",
+        "en": "Irrigation board administration"
+      },
+      "description": {
+        "es": "Sistema de gestión para la Junta de Agua y Riego La Jones, en Patate.",
+        "en": "Management system for the La Jones water and irrigation board in Patate."
+      },
+      "caseStudy": {
+        "problem": {
+          "es": "La junta necesitaba administrar socios, lotes, turnos de riego, asambleas y cobros de forma centralizada.",
+          "en": "The board needed to manage members, plots, irrigation turns, meetings and payments in one system."
+        },
+        "work": {
+          "es": "Participé en el desarrollo en equipo, como proyecto de vinculación con la sociedad.",
+          "en": "I contributed as part of a team, in a university community outreach project."
+        },
+        "result": {
+          "es": "Padrón con lotes georreferenciados, turnos sin solapamientos, multas automáticas por inasistencia y comprobantes en PDF.",
+          "en": "A registry with geolocated plots, conflict-free turns, automatic absence fines and PDF receipts."
+        }
+      },
+      "features": {
+        "es": [
+          "Frontend en Angular y API en Node.js con Express sobre MySQL.",
+          "La captura usa datos de demostración."
+        ],
+        "en": [
+          "Angular frontend and a Node.js/Express API on MySQL.",
+          "The screenshot uses demo data."
+        ]
+      },
+      "tags": [
+        "Angular",
+        "Node.js",
+        "Express",
+        "MySQL"
+      ],
+      "image": "/projects/junta-la-jones.webp",
+      "inResume": false
+    },
+    {
+      "title": "RestGest Mateos",
+      "repo": "rest-gest-mateos",
+      "symbol": "R",
+      "workflow": {
+        "es": "Acceso → Roles → Sucursales",
+        "en": "Sign-in → Roles → Branches"
+      },
+      "summary": {
+        "es": "Gestión para un restaurante",
+        "en": "Restaurant management"
+      },
+      "description": {
+        "es": "Sistema web para la gestión operativa y administrativa de Restaurante Mateos.",
+        "en": "Web system for the operations and administration of Restaurante Mateos."
+      },
+      "caseStudy": {
+        "problem": {
+          "es": "El restaurante necesitaba un sistema propio, con permisos distintos según la persona y la sucursal.",
+          "en": "The restaurant needed its own system, with permissions that depend on the person and the branch."
+        },
+        "work": {
+          "es": "Construí el sistema como monorepo: interfaz en React, API en NestJS y base de datos PostgreSQL con Prisma.",
+          "en": "I built the system as a monorepo: a React interface, a NestJS API and a PostgreSQL database with Prisma."
+        },
+        "result": {
+          "es": "Acceso seguro, roles de administrador y personal, gestión de usuarios y sucursales, e integración continua con pruebas.",
+          "en": "Secure sign-in, administrator and staff roles, user and branch management, and continuous integration with tests."
+        }
+      },
+      "features": {
+        "es": [
+          "Sesiones con JWT en cookies HttpOnly, revocables, y contraseñas protegidas con Argon2id.",
+          "Acceso por roles validado en el backend, API documentada con OpenAPI y pipeline en GitHub Actions."
+        ],
+        "en": [
+          "Revocable JWT sessions in HttpOnly cookies, with Argon2id password hashing.",
+          "Role-based access enforced in the backend, OpenAPI documentation and a GitHub Actions pipeline."
+        ]
+      },
+      "tags": [
+        "React",
+        "NestJS",
+        "Prisma",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "inResume": false
+    },
+    {
+      "title": "CASEFlow AI",
+      "repo": "caseflow-ai",
+      "symbol": "ƒ",
+      "workflow": {
+        "es": "Requisitos → Diseño → Código",
+        "en": "Requirements → Design → Code"
+      },
+      "summary": {
+        "es": "Del requisito al software",
+        "en": "From requirements to software"
+      },
+      "description": {
+        "es": "Plataforma de ingeniería que conecta requisitos, diseño y generación de aplicaciones con trazabilidad entre etapas.",
+        "en": "An engineering platform connecting requirements, design and application generation with traceability across stages."
+      },
+      "features": {
+        "es": [
+          "Organiza requisitos, diseño y generación de aplicaciones en un flujo con trazabilidad.",
+          "Admite varios proyectos y espacios de trabajo. La integración con proveedores de IA es opcional."
+        ],
+        "en": [
+          "Connects requirements, design and application generation in a traceable workflow.",
+          "Supports multiple projects and workspaces. Integration with AI providers is optional."
+        ]
+      },
+      "tags": [
+        "TypeScript",
+        "Docker"
+      ],
+      "image": "/projects/caseflow-ai.webp",
+      "caseStudy": {
+        "problem": {
+          "es": "Entre los requisitos, el diseño y el código es fácil perder el porqué de cada decisión.",
+          "en": "Between requirements, design and code, the reason behind each decision is easily lost."
+        },
+        "work": {
+          "es": "Creé una plataforma que conecta las tres etapas en un mismo flujo de trabajo.",
+          "en": "I built a platform that connects the three stages in a single workflow."
+        },
+        "result": {
+          "es": "Cada artefacto se puede rastrear hasta su origen. Admite varios proyectos y la integración con IA es opcional.",
+          "en": "Every artifact can be traced back to its source. It supports multiple projects, and AI integration is optional."
+        }
+      }
     },
     {
       "title": "GeoRutex",
