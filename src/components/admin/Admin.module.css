@@ -222,11 +222,11 @@
 .cropper::backdrop { background: #07131ab8; }
 .cropper h2 { font-size: 1.35rem; }
 .cropper p { margin-block: 6px 14px; color: var(--muted); font-size: .86rem; line-height: 1.5; }
-.cropFrame { position: relative; width: min(100%, 300px, 46dvh); margin-inline: auto; overflow: hidden; border-radius: 150px 150px 22px 22px; background: linear-gradient(#eceef0, #d6dade); }
+.cropFrame { position: relative; width: min(100%, 300px, 46dvh); margin-inline: auto; overflow: hidden; border-radius: 14px; background: linear-gradient(#eceef0, #d6dade); }
 .cropFrame canvas { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
 .cropFrame canvas:active { cursor: grabbing; }
 .cropFrame canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-.cropFrame span { position: absolute; inset: 0 0 auto; aspect-ratio: 1; border: 2px dashed #07131a80; border-radius: 50%; pointer-events: none; }
+.cropFrame span { position: absolute; inset: 0; border: 2px dashed #07131a80; border-radius: 50%; box-shadow: 0 0 0 100px #07131a40; pointer-events: none; }
 .cropper label { display: flex; align-items: center; gap: 12px; margin-block: 16px; font-size: .86rem; font-weight: 650; }
 .cropper input[type="range"] { flex: 1; accent-color: var(--accent); }
 .cropActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }

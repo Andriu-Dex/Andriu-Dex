@@ -3,9 +3,9 @@
 import {useEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
 import styles from './Admin.module.css';
 
-// Same proportion as the portrait arch on the site; the résumé uses the top square.
+// Square output: the site and the résumé both show it inside a circle.
 const width = 800;
-const height = 940;
+const height = 800;
 
 export function PhotoCropper({src, onApply, onCancel}: {src: string; onApply: (file: File) => void; onCancel: () => void}) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -64,7 +64,7 @@ export function PhotoCropper({src, onApply, onCancel}: {src: string; onApply: (f
 
   return <dialog ref={dialog} className={styles.cropper} aria-labelledby="cropper-title" onClose={onCancel}>
     <h2 id="cropper-title">Ajustar foto</h2>
-    <p>Arrastra la imagen o usa las flechas del teclado. El círculo marca lo que aparece en el CV.</p>
+    <p>Arrastra la imagen o usa las flechas del teclado. El círculo marca lo que se verá en la web y en el CV.</p>
     {failed ? <p role="alert">No se pudo abrir la imagen.</p> : <div className={styles.cropFrame}>
       <canvas ref={canvas} width={width} height={height} tabIndex={0} aria-label="Posición de la foto" onKeyDown={nudge}
         onPointerDown={event => {drag.current = {x: event.clientX, y: event.clientY}; event.currentTarget.setPointerCapture(event.pointerId);}}

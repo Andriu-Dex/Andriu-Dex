@@ -15,10 +15,8 @@ function months(period: string) {
   return start && end ? end-start+1 : 0;
 }
 
-export default async function Home({params, searchParams}: {params: Promise<{locale: string}>; searchParams: Promise<{foto?: string}>}) {
+export default async function Home({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
-  // Temporary: ?foto=circulo compares the two portrait styles.
-  const orbit = (await searchParams).foto === 'circulo';
   const lang = locale === 'en' ? 'en' : 'es';
   const es = lang === 'es';
   const {name, github, email, linkedin, phone} = profile;
@@ -95,9 +93,9 @@ export default async function Home({params, searchParams}: {params: Promise<{loc
               <li><a href={'mailto:'+email} aria-label={t('Correo', 'Email')} title={email}><Icon name="mail"/></a></li>
             </ul>
           </div>
-          {photo && <figure className={orbit ? 'portrait portrait-orbit' : 'portrait portrait-pop'}>
+          {photo && <figure className="portrait">
             <Image src={photo} alt={t('Retrato de ', 'Portrait of ')+name} width={800} height={800} priority unoptimized/>
-            {orbit && <ul aria-hidden="true">{['React', 'Java', 'Node.js', 'PostgreSQL'].map(tool => <li key={tool}><TechIcon name={tool}/></li>)}</ul>}
+            <ul aria-hidden="true">{['React', 'Java', 'Node.js', 'PostgreSQL'].map(tool => <li key={tool}><TechIcon name={tool}/></li>)}</ul>
             {profile.location && <figcaption>{profile.location}</figcaption>}
           </figure>}
         </div>

@@ -135,7 +135,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .socials a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); transition: color .2s, border-color .2s, transform .2s; }
 .socials a:hover { color: var(--blue); border-color: var(--blue); transform: translateY(-3px); }
 
-.portrait { position: relative; justify-self: center; width: min(100%, 380px); }
+.portrait { position: relative; justify-self: center; }
 .portrait figcaption { position: absolute; left: -18px; bottom: 30px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); font-size: .85rem; font-weight: 600; animation: float 5s ease-in-out infinite; }
 
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 64px; }
@@ -234,7 +234,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .header nav a { padding: 5px 4px; font-size: .74rem; white-space: nowrap; }
   .hero { padding-top: 160px; }
   .hero-inner, .case, .about { grid-template-columns: minmax(0, 1fr); }
-  .portrait { order: -1; width: min(72%, 290px); }
+  .portrait { order: -1; width: min(72%, 270px); }
   .case:nth-of-type(even) .case-visual { order: 0; }
   .case-body { min-width: 0; }
   .case-visual { min-height: 0; }
@@ -311,22 +311,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
 }
 
-/* Portrait A: the cut-out stands out of a colour block. */
-.portrait-pop::before, .portrait-pop::after { content: ""; position: absolute; inset: 27% 0 0; border-radius: 34px; }
-.portrait-pop::before { background: var(--gradient); }
-.portrait-pop::after { inset: 33% -18px -18px 18px; border: 2px solid var(--blue); opacity: .45; }
-.portrait-pop img { position: relative; z-index: 1; width: 100%; height: auto; border-radius: 0 0 34px 34px; }
-.portrait figcaption { z-index: 2; }
-/* Portrait B: circle with a turning ring and floating technology logos. */
-.portrait-orbit { width: min(100%, 350px); aspect-ratio: 1; }
-.portrait-orbit::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--blue), transparent 35%, var(--sky) 60%, transparent 85%, var(--blue)); animation: spin 9s linear infinite; }
-.portrait-orbit img { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); object-fit: cover; object-position: top; border-radius: 50%; background: var(--portrait); }
-.portrait-orbit li { position: absolute; z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 16px; background: var(--glass); font-size: 1.35rem; color: var(--blue); animation: float 5s ease-in-out infinite; }
-.portrait-orbit li:nth-child(1) { top: 4%; left: -3%; }
-.portrait-orbit li:nth-child(2) { top: 14%; right: -6%; animation-delay: -1.2s; }
-.portrait-orbit li:nth-child(3) { bottom: 16%; left: -7%; animation-delay: -2.4s; }
-.portrait-orbit li:nth-child(4) { bottom: 3%; right: 2%; animation-delay: -3.6s; }
-.portrait-orbit figcaption { left: 50%; bottom: -18px; translate: -50% 0; white-space: nowrap; animation: none; }
+/* Portrait: circle with a turning ring and floating technology logos. */
+.portrait { width: min(100%, 350px); aspect-ratio: 1; }
+.portrait::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--blue), transparent 35%, var(--sky) 60%, transparent 85%, var(--blue)); animation: spin 9s linear infinite; }
+.portrait img { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); object-fit: cover; object-position: top; border-radius: 50%; background: var(--portrait); }
+.portrait li { position: absolute; z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 16px; background: var(--glass); font-size: 1.35rem; color: var(--blue); animation: float 5s ease-in-out infinite; }
+.portrait li:nth-child(1) { top: 4%; left: -3%; }
+.portrait li:nth-child(2) { top: 14%; right: -6%; animation-delay: -1.2s; }
+.portrait li:nth-child(3) { bottom: 16%; left: -7%; animation-delay: -2.4s; }
+.portrait li:nth-child(4) { bottom: 3%; right: 2%; animation-delay: -3.6s; }
+.portrait figcaption { left: 50%; bottom: -18px; translate: -50% 0; white-space: nowrap; animation: none; }
 
 /* Carousel */
 .carousel-tabs { position: relative; display: flex; gap: 10px; overflow-x: auto; padding-block: 2px 14px; scrollbar-width: none; }

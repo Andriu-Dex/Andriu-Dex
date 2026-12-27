@@ -33,7 +33,7 @@ export async function POST(request: Request) {
       const image = sharp(Buffer.from(await file.arrayBuffer()),{limitInputPixels:32_000_000});
       const {format} = await image.metadata();
       if (format !== 'jpeg' && format !== 'png' && format !== 'webp') return failure('Elige una foto JPEG, PNG o WebP.',400);
-      photo = {name:'retrato-'+randomUUID()+'.webp', bytes:await image.rotate().resize(800,940,{fit:'cover',position:'attention'}).webp({quality:86}).toBuffer()};
+      photo = {name:'retrato-'+randomUUID()+'.webp', bytes:await image.rotate().resize(800,800,{fit:'cover',position:'attention'}).webp({quality:86}).toBuffer()};
       data.profile.photo = '/uploads/'+photo.name;
     }
   } catch {
