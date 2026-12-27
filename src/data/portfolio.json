@@ -36,7 +36,13 @@
         "description": {
           "es": "Desarrollé UTAPED en solitario: un sistema para elaborar, revisar secuencialmente, firmar y archivar planes de trabajo e informes académicos de la facultad. Java, Spring Boot y PostgreSQL, con pruebas de integración y de extremo a extremo.",
           "en": "Built UTAPED on my own: a system for drafting, sequentially reviewing, signing and archiving the faculty’s academic work plans and reports. Java, Spring Boot and PostgreSQL, with integration and end-to-end tests."
-        }
+        },
+        "logo": "/logos/uta.png",
+        "tags": [
+          "Java",
+          "Spring Boot",
+          "PostgreSQL"
+        ]
       },
       {
         "organization": "Restaurante Mateos",
@@ -48,7 +54,15 @@
         "description": {
           "es": "Desarrollé RestGest Mateos, el sistema web del restaurante, de principio a fin: levantamiento de requisitos, diseño, código y despliegue. React y NestJS con Prisma sobre PostgreSQL y Docker.",
           "en": "Built RestGest Mateos, the restaurant’s web system, end to end: requirements gathering, design, code and deployment. React and NestJS with Prisma on PostgreSQL and Docker."
-        }
+        },
+        "logo": "/logos/restgest.svg",
+        "tags": [
+          "React",
+          "NestJS",
+          "Prisma",
+          "PostgreSQL",
+          "Docker"
+        ]
       },
       {
         "organization": "Junta de Agua y Riego La Jones, Patate",
@@ -60,7 +74,14 @@
         "description": {
           "es": "Participé en el sistema de gestión de la junta: padrón de socios con lotes georreferenciados, turnos de riego sin solapamientos, asambleas con asistencia y multas automáticas, y caja con comprobantes en PDF. Angular, Node.js, Express y MySQL.",
           "en": "Contributed to the board’s management system: member registry with geolocated plots, conflict-free irrigation schedules, meetings with attendance and automatic fines, and a cash desk issuing PDF receipts. Angular, Node.js, Express and MySQL."
-        }
+        },
+        "logo": "/logos/junta.png",
+        "tags": [
+          "Angular",
+          "Node.js",
+          "Express",
+          "MySQL"
+        ]
       }
     ],
     "skills": [
@@ -162,7 +183,8 @@
       {
         "name": "Emerging Research Frontiers in Computer Science, Electronics, and Industrial Engineering (CSEI 2023, 40 h)",
         "issuer": "Universidad Técnica de Ambato, FISEI",
-        "date": "2023"
+        "date": "2023",
+        "logo": "/logos/uta.png"
       },
       {
         "name": "Introducción a la Programación con Java (20 h)",
@@ -218,7 +240,8 @@
           "es": "Un flujo con revisión secuencial y firma de documentos, respaldado por pruebas de integración y de extremo a extremo.",
           "en": "A workflow with sequential review and document signing, backed by integration and end-to-end tests."
         }
-      }
+      },
+      "logo": "/logos/uta.png"
     },
     {
       "title": "Junta de Agua La Jones",
@@ -268,7 +291,8 @@
         "MySQL"
       ],
       "image": "/projects/junta-la-jones.webp",
-      "inResume": false
+      "inResume": false,
+      "logo": "/logos/junta.png"
     },
     {
       "title": "RestGest Mateos",
@@ -317,7 +341,8 @@
         "PostgreSQL",
         "Docker"
       ],
-      "inResume": false
+      "inResume": false,
+      "logo": "/logos/restgest.svg"
     },
     {
       "title": "CASEFlow AI",

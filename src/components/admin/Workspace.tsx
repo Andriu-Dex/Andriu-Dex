@@ -56,7 +56,7 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
   function prepare() {
     const clean = (values:string[])=>values.map(value=>value.trim()).filter(Boolean);
     return {
-      profile:{...profile,skills:profile.skills.map(skill=>({...skill,tools:clean(skill.tools)}))},
+      profile:{...profile,skills:profile.skills.map(skill=>({...skill,tools:clean(skill.tools)})),experience:profile.experience.map(entry=>({...entry,tags:clean(entry.tags ?? [])}))},
       projects:projects.map(project=>({...project,tags:clean(project.tags),features:{es:clean(project.features.es),en:clean(project.features.en)}})),
     };
   }
@@ -222,6 +222,7 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
                 <div className="editor-pair"><Field label="Símbolo de portada" value={project.symbol} change={symbol=>update({...project,symbol})}/>
                   <Field label="Demo en línea" type="url" value={project.demo ?? ''} change={demo=>update({...project,demo})} optional/></div>
                 <Field label="Captura para el portafolio impreso (ruta en public, p. ej. /projects/dexflow.webp)" value={project.image ?? ''} change={image=>update({...project,image})} optional/>
+                <Field label="Logo (ruta en public)" value={project.logo ?? ''} change={logo=>update({...project,logo})} optional/>
                 <Field label="Enlace del repositorio (solo si no está en tu cuenta)" type="url" value={project.repoUrl ?? ''} change={repoUrl=>update({...project,repoUrl})} optional/>
                 {([['problem','Caso de estudio: problema (vacío = lista compacta)'],['work','Caso de estudio: mi trabajo'],['result','Caso de estudio: resultado']] as const).map(([key,label])=>{
                   const caseStudy = project.caseStudy ?? {problem:bilingual(),work:bilingual(),result:bilingual()};
@@ -244,22 +245,25 @@ export function Workspace({initial,revision,local}: {initial:Portfolio;revision:
             <Translation label="Idiomas" value={profile.languages ?? bilingual()} change={languages=>updateProfile({languages})}/>
             <Translation label="Modalidad de trabajo" value={profile.availability ?? bilingual()} change={availability=>updateProfile({availability})}/>
             <Items title="Experiencia" items={profile.experience} heading={entry=>entry.organization}
-              create={()=>({organization:'',period:'',title:bilingual(),description:bilingual()})}
+              create={()=>({organization:'',period:'',title:bilingual(),description:bilingual(),logo:'',tags:[] as string[]})}
               change={experience=>{updateProfile({experience});clearPreview();}}>
               {(entry,update)=><>
                 <div className="editor-pair"><Field label="Organización" value={entry.organization} change={organization=>update({...entry,organization})}/>
                 <Field label="Período" value={entry.period} change={period=>update({...entry,period})}/></div>
+                <Field label="Logo (ruta en public, p. ej. /logos/uta.png)" value={entry.logo ?? ''} change={logo=>update({...entry,logo})} optional/>
+                <ListField label="Tecnologías" value={entry.tags ?? []} change={tags=>update({...entry,tags})}/>
                 <Translation label="Puesto" value={entry.title} change={title=>update({...entry,title})}/>
                 <Translation label="Descripción" value={entry.description} change={description=>update({...entry,description})} multiline/>
               </>}
             </Items>
             <Items title="Cursos y certificaciones" items={profile.certifications} heading={entry=>entry.name}
-              create={()=>({name:'',issuer:'',date:''})}
+              create={()=>({name:'',issuer:'',date:'',logo:''})}
               change={certifications=>{updateProfile({certifications});clearPreview();}}>
               {(entry,update)=><>
                 <Field label="Nombre" value={entry.name} change={name=>update({...entry,name})}/>
                 <div className="editor-pair"><Field label="Institución" value={entry.issuer} change={issuer=>update({...entry,issuer})}/>
                 <Field label="Fecha" value={entry.date} change={date=>update({...entry,date})}/></div>
+                <Field label="Logo (ruta en public)" value={entry.logo ?? ''} change={logo=>update({...entry,logo})} optional/>
               </>}
             </Items>
             <Items title="Habilidades" items={profile.skills} heading={skill=>skill.title.es}

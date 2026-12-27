@@ -8,6 +8,7 @@ const details = z.array(line(400)).max(12);
 const blank = z.literal('');
 // Case study text may be left empty in the editor.
 const optionalText = z.object({es:z.string().trim().max(600), en:z.string().trim().max(600)});
+const logo = z.string().regex(/^\/logos\/[a-zA-Z0-9_-]+\.(?:png|webp|svg)$/).or(z.literal('')).optional();
 const optionalLink = z.url({protocol:/^https$/}).max(300).or(blank).optional();
 
 export const portfolioSchema = z.object({
@@ -28,14 +29,15 @@ export const portfolioSchema = z.object({
     languages: localized(200).optional(),
     availability: localized(200).optional(),
     experience: z.array(z.object({
-      organization: line(), title: localized(150), period: line(100), description: localized(1000),
+      organization: line(), title: localized(150), period: line(100), description: localized(1000), logo, tags: tags.optional(),
     })).max(20).default([]),
     certifications: z.array(z.object({
-      name: line(200), issuer: line(), date: line(60),
+      name: line(200), issuer: line(), date: line(60), logo,
     })).max(20).default([]),
     skills: z.array(z.object({title: localized(100), description: localized(350), tools: tags})).max(12).default([]),
   }),
   projects: z.array(z.object({
+    logo,
     title: line(), repo: line(100).regex(/^[a-zA-Z0-9_.-]+$/), symbol: line(10),
     workflow: localized(180), summary: localized(180), description: localized(630),
     features: z.object({es: details, en: details}), tags, demo: optionalLink,

@@ -1,13 +1,24 @@
 import {stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import Image from 'next/image';
+import {Carousel} from '@/components/visual/Carousel';
+import {Illustration} from '@/components/visual/Illustration';
+import {TechIcon} from '@/components/visual/TechIcon';
 import {profile, projects} from '@/data/content';
 import {Icon} from './Icon';
 import {ResumePreview} from './ResumePreview';
 import {ThemeToggle} from './ThemeToggle';
 
-export default async function Home({params}: {params: Promise<{locale: string}>}) {
+// Months covered by a "MM/YYYY – MM/YYYY" period, counting both ends.
+function months(period: string) {
+  const [start, end] = [...period.matchAll(/(\d{2})\/(\d{4})/g)].map(match => Number(match[2])*12+Number(match[1]));
+  return start && end ? end-start+1 : 0;
+}
+
+export default async function Home({params, searchParams}: {params: Promise<{locale: string}>; searchParams: Promise<{foto?: string}>}) {
   const {locale} = await params;
+  // Temporary: ?foto=circulo compares the two portrait styles.
+  const orbit = (await searchParams).foto === 'circulo';
   const lang = locale === 'en' ? 'en' : 'es';
   const es = lang === 'es';
   const {name, github, email, linkedin, phone} = profile;
@@ -37,7 +48,11 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
     {project.demo && <a className="chip-link primary" href={project.demo} {...external}>{t('Ver demo', 'Live demo')}<span className="sr-only"> {project.title}</span><Icon name="arrow"/></a>}
     <a className="chip-link" href={project.repoUrl || github+'/'+project.repo} {...external}><Icon name="github"/>{t('Código', 'Code')}<span className="sr-only"> {project.title}</span></a>
   </p>;
-  const tags = (items: string[]) => <ul className="tags">{items.map(tag => <li key={tag}>{tag}</li>)}</ul>;
+  const tags = (items: string[]) => <ul className="tags">{items.map(tag => <li key={tag}><TechIcon name={tag}/>{tag}</li>)}</ul>;
+  // eslint-disable-next-line @next/next/no-img-element -- small local logo, no optimization needed
+  const logo = (src?: string) => src ? <span className="logo"><img src={src} alt="" loading="lazy"/></span> : null;
+  // The visible number counts up in CSS; screen readers get the plain value.
+  const figure = (value: number) => <dd><span className="sr-only">{value}</span><span className="count" aria-hidden="true" style={{'--to': value} as React.CSSProperties}/></dd>;
   const heading = (id: string, eyebrow: string, title: string) => <div className="section-head">
     <p className="eyebrow">{eyebrow}</p>
     <h2 id={id}>{title}</h2>
@@ -80,36 +95,37 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
               <li><a href={'mailto:'+email} aria-label={t('Correo', 'Email')} title={email}><Icon name="mail"/></a></li>
             </ul>
           </div>
-          {photo && <figure className="portrait">
-            <div className="portrait-frame">
-              <Image src={photo} alt={t('Retrato de ', 'Portrait of ')+name} width={800} height={900} priority unoptimized/>
-            </div>
+          {photo && <figure className={orbit ? 'portrait portrait-orbit' : 'portrait portrait-pop'}>
+            <Image src={photo} alt={t('Retrato de ', 'Portrait of ')+name} width={800} height={800} priority unoptimized/>
+            {orbit && <ul aria-hidden="true">{['React', 'Java', 'Node.js', 'PostgreSQL'].map(tool => <li key={tool}><TechIcon name={tool}/></li>)}</ul>}
             {profile.location && <figcaption>{profile.location}</figcaption>}
           </figure>}
         </div>
         <dl className="wrap stats">
-          <div><dt>{t('proyectos publicados', 'published projects')}</dt><dd>{projects.length}</dd></div>
-          <div><dt>{t('organizaciones atendidas', 'organizations served')}</dt><dd>{profile.experience.length}</dd></div>
-          <div><dt>{t('demos en línea', 'live demos')}</dt><dd>{projects.filter(project => project.demo).length}</dd></div>
+          <div><dt>{t('proyectos publicados', 'published projects')}</dt>{figure(projects.length)}</div>
+          <div><dt>{t('organizaciones atendidas', 'organizations served')}</dt>{figure(profile.experience.length)}</div>
+          <div><dt>{t('demos en línea', 'live demos')}</dt>{figure(projects.filter(project => project.demo).length)}</div>
         </dl>
       </section>
 
       <div className="marquee" aria-hidden="true">
-        {[0, 1].map(copy => <ul key={copy}>{tools.map(tool => <li key={tool}>{tool}</li>)}</ul>)}
+        {[0, 1].map(copy => <ul key={copy}>{tools.map(tool => <li key={tool}><TechIcon name={tool}/>{tool}</li>)}</ul>)}
       </div>
 
       <section className="wrap section" id="work" aria-labelledby="work-heading">
         {heading('work-heading', t('Lo que he construido', 'What I have built'), t('Proyectos destacados', 'Featured work'))}
-        {cases.map((project, index) => <article className="case reveal" key={project.repo}>
+        <Carousel labels={{region: t('Proyectos destacados', 'Featured work'), previous: t('Proyecto anterior', 'Previous project'), next: t('Proyecto siguiente', 'Next project'), pause: t('Pausar avance automático', 'Pause autoplay'), play: t('Reanudar avance automático', 'Resume autoplay')}}
+          slides={cases.map(project => ({title: project.title, image: project.logo || project.image || undefined, symbol: project.symbol, contain: !!project.logo}))}>
+        {cases.map((project, index) => <article className="case" key={project.repo}>
           <div className="case-visual">
             {project.image
               ? <Image src={project.image} alt={t('Captura de ', 'Screenshot of ')+project.title}
                   width={1600} height={900} priority={index === 0} sizes="(max-width: 900px) 100vw, 620px"/>
-              : <ol className="stack" aria-label={t('Arquitectura', 'Architecture')}>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ol>}
+              : <ol className="stack" aria-label={t('Arquitectura', 'Architecture')}>{project.tags.map(tag => <li key={tag}><TechIcon name={tag}/>{tag}</li>)}</ol>}
           </div>
           <div className="case-body">
             <p className="eyebrow">{project.summary[lang]}</p>
-            <h3>{project.title}</h3>
+            <h3>{logo(project.logo)}{project.title}</h3>
             <dl className="story">
               {([
                 [t('Problema', 'Problem'), project.caseStudy!.problem[lang]],
@@ -125,6 +141,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
             {links(project)}
           </div>
         </article>)}
+        </Carousel>
 
         {others.length > 0 && <>
           <h3 className="subhead">{t('Más proyectos', 'More projects')}</h3>
@@ -133,7 +150,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
               <div className="card-visual">
                 {project.image
                   ? <Image src={project.image} alt="" width={860} height={540} sizes="(max-width: 900px) 100vw, 380px"/>
-                  : <span aria-hidden="true">{project.symbol}</span>}
+                  : <Illustration name={project.repo} fallback={project.symbol}/>}
               </div>
               <div className="card-body">
                 <p className="eyebrow">{project.summary[lang]}</p>
@@ -150,18 +167,31 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       <section className="wrap section" id="experience" aria-labelledby="experience-heading">
         {heading('experience-heading', t('Dónde he aportado', 'Where I have contributed'), t('Trayectoria', 'Experience'))}
         <ol className="timeline">
-          {profile.experience.map(entry => <li className="reveal" key={entry.organization+entry.period}>
-            <p className="period">{entry.period}</p>
-            <h3>{entry.organization}</h3>
-            <p className="position">{entry.title[lang]}</p>
-            <p className="muted">{entry.description[lang]}</p>
-          </li>)}
+          {profile.experience.map(entry => {
+            const [summary, ...rest] = entry.description[lang].split('. ');
+            const length = months(entry.period);
+            return <li className="reveal" key={entry.organization+entry.period}>
+              {logo(entry.logo)}
+              <div>
+                <p className="period">{entry.period}{length > 0 && <span>{length} {t('meses', 'months')}</span>}</p>
+                <h3>{entry.organization}</h3>
+                <p className="position">{entry.title[lang]}</p>
+                <p className="muted">{summary.replace(/\.$/, '')}.</p>
+                {rest.length > 0 && <details className="technical">
+                  <summary>{t('Ver más', 'Read more')}</summary>
+                  <p className="muted">{rest.join('. ')}</p>
+                </details>}
+                {entry.tags && tags(entry.tags)}
+              </div>
+            </li>;
+          })}
         </ol>
         {profile.certifications.length > 0 && <>
           <h3 className="subhead">{t('Cursos y certificaciones', 'Courses and certifications')}</h3>
           <ul className="grid">
-            {profile.certifications.map(entry => <li className="panel" key={entry.name}>
-              <p className="period">{entry.date}</p>
+            {profile.certifications.map(entry => <li className="panel badge reveal" key={entry.name}>
+              {logo(entry.logo) ?? <span className="logo" aria-hidden="true">{entry.issuer.includes('Cisco') ? <TechIcon name="Cisco"/> : <Icon name="code"/>}</span>}
+              <p className="year">{entry.date}</p>
               <h4>{entry.name}</h4>
               <p className="muted">{entry.issuer}</p>
             </li>)}
@@ -193,7 +223,8 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
           {[
             ['cv', t('Currículum', 'Résumé'), t('Perfil, experiencia, formación y habilidades en PDF.', 'Profile, experience, education and skills as a PDF.')],
             ['folder', t('Carpeta para imprimir', 'Printable folder'), t('Portada, currículum y proyectos con capturas y códigos QR.', 'Cover, résumé and projects with screenshots and QR codes.')],
-          ].map(([path, label, text]) => <li className="panel" key={path}>
+          ].map(([path, label, text]) => <li className="panel reveal" key={path}>
+            <div className={'sheet sheet-'+path} aria-hidden="true"><i/><i/><i/></div>
             <h3>{label}</h3>
             <p className="muted">{text}</p>
             <p className="links">
